@@ -8,3 +8,12 @@
 ## A completar na primeira arte
 
 Ler o manual e as 3 a 5 artes mais recentes, depois preencher aqui: cores, fontes, logo, estrutura das peças e tom.
+
+## 3º Encontro de Líderes 2026 (02 e 03/12, São Paulo)
+
+- Identidade: https://quero-encontro-lideres-2026.vercel.app/
+- Cores: Noite `#040A08` · Verde Quero+ `#00805B` · Brilho `#0FD090` · Amarelo `#FFDD00` · Menta `#CFEFE2`
+- Fonte: Ubuntu (Light na frase, Bold no destaque, Medium em datas/rótulos)
+- Grafismo: colunas de luz com degradê de borda dura, nunca sobre o texto
+- Stories em vídeo: skill `story-maker` (logos, fontes e cartela em `.claude/skills/story-maker/assets/`)
+- Drive dos stories: pasta "Quero+ Crédito" `1Dw4NrYebNXKjMQW1JmxngcaZfQSGwBe6` (01 Brutos / 02 Finalizados / 03 Músicas / LUT)
