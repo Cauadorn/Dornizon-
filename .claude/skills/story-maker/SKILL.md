@@ -90,9 +90,32 @@ Obs.: o script aceita fotos misturadas no vídeo, mas os stories são só vídeo
 
 - **Padronização automática entre ambientes** (sempre ligada): cada clipe é analisado (~10 quadros) e ganha um LUT próprio 33³ aplicado em 16 bits antes do estilo: tira parte da dominante de cor (menos em ambiente escuro, pra noite continuar quente), acerta preto/branco, puxa a exposição pro alvo (mediana 0,40) sem lavar o preto e iguala a saturação. Ambiente escuro ganha redução de ruído leve (`hqdn3d`). `--cor-ref <clipe>` iguala todos a um clipe modelo; `--forca-cor 0.5` suaviza; `--sem-padronizar` desliga.
 - Depois vem o tratamento do estilo (`leve`, `quente`, `fria`, `contraste`, `pb`) ou a LUT da pasta do Drive.
-- **Qualidade máxima** (padrão): escala lanczos com arredondamento preciso, H.264 High `preset medium`, CRF 17, `tune film`, aq-mode 3, até 20 Mb/s, nitidez leve no fim (o Instagram amolece). `--qualidade rapida` volta pro veryfast/CRF 19. Story de 15 s ≈ 25 s de edição.
+- **Qualidade máxima** (padrão): escala lanczos com arredondamento preciso, H.264 High `preset faster`, CRF 17 (medium dava +50% de tempo pra 0,1% de ganho), `tune film`, aq-mode 3, até 20 Mb/s, nitidez leve no fim (o Instagram amolece). `--qualidade rapida` volta pro veryfast/CRF 19. Story de 15 s ≈ 25 s de edição.
 - **No Instagram do Cauã**: Perfil → ☰ → Configurações e privacidade → Uso de dados e qualidade de mídia → ativar **Carregar com a mais alta qualidade**. Sem isso o Instagram comprime demais.
 - **Na gravação** (Blackmagic Camera): travar balanço de branco por ambiente (não deixar no automático), exposição travada no rosto, ISO baixo; a padronização corrige o resto.
+
+## Efeitos sonoros (`assets/sfx/`, 46 efeitos, Mixkit, licença livre)
+
+O que as refs fazem (análise dos cortes): **clique seco no corte** (obturador/estalo) é o mais comum; **grave de impacto** no corte (Flexfunds 18/18, By The Way, Cerimonialista); **riser** antes da virada (Cerimonialista 12, Psychiatry 5); whoosh quase não aparece. Por isso o motor NÃO usa o whoosh genérico em tudo:
+
+| Acontecimento | Efeito (rodízio entre variantes) |
+|---|---|
+| chicote (`whip`) | ar rápido, varrida curta, vácuo, whoosh stutter |
+| rampa de aceleração | riser de trailer, fita rebobinando, riser espacial (o clímax cai no corte) |
+| zoom | impacto de zoom, grave curto, grave futurista |
+| flash de luz | obturador forte / vintage / Nikon |
+| mergulho no preto | impacto de coração, sub batendo |
+| abertura strobe | um clique de câmera em cada flash |
+| congelado (`destaque`) | obturador + batida de coração |
+| colunas | slide tecnológico em cada coluna |
+| letreiro em neon | zumbido e glitch elétrico em cada piscada, energia ligando, brilho na faixa de luz |
+| acender (letreiro filmado) | interruptor de luz + estalos elétricos |
+| vinheta | brilho de abertura |
+| `--sfx-happy` | agulha no vinil + brinde de taças |
+| `--sfx intenso` | + grave/clique em 1 de cada 3 cortes secos |
+
+Regras: no mínimo 0,9 s entre efeitos de transição (riser precisa de 2 s livres); com fala, efeitos a 60%; `--sfx nao` desliga; `--vol-sfx 0.7` abaixa. Cada arquivo tem o pico nivelado em -2 dB e o ponto de impacto medido em `assets/sfx/pontos.json`.
+Também no banco (pra usar à mão): paparazzi com flashes (credenciamento/tapete), aplausos de auditório, gelo no copo, garrafas, vinil desacelerando/parando, DJ swipe, fita esticando, glitch digital/texto, zumbido elétrico de fundo.
 
 ## Aberturas
 

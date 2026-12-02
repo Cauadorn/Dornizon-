@@ -19,6 +19,7 @@ VINHETA = os.path.join(SKILL, "assets", "vinheta.mov")   # colunas de luz animad
 LUZ = os.path.join(SKILL, "assets", "luz.png")
 LETREIRO = os.path.join(SKILL, "assets", "abertura-letreiro.mov")  # selo acendendo em neon + luz atravessando (2,3 s)           # vazamento de luz nas cores da ID
 VIN_DUR, VIN_SOBRE = 78 / 30, 0.55                       # duração da vinheta / quanto ela entra por cima do vídeo
+SFX = os.path.join(SKILL, "assets", "sfx")
 FOTO_EXT = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"}
 
 W, H, FPS = 1080, 1920, 30
@@ -566,7 +567,23 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
             f.append("[voz][musd]amix=inputs=2:duration=first:normalize=0[amix]")
     else:
         f.append("[acp]anull[amix]")
-    f.append("[amix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    sfx = getattr(args, "sfx_ev", []) if com_video else []
+    if sfx:
+        labs = []
+        for n_, (th, arq, g, pt) in enumerate(sfx):
+            ini = th - pt                      # alinha o impacto do efeito ao instante pedido
+            off = max(0.0, -ini)
+            ms = int(max(0.0, ini) * 1000)
+            si_ = extra; extra += 1
+            entradas += ["-i", arq]
+            f.append(f"[{si_}:a]atrim=start={off:.3f}:end={off + 3.5:.3f},asetpts=PTS-STARTPTS,"
+                     f"aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.3f},"
+                     f"afade=t=out:st={3.2:.2f}:d=0.3,adelay={ms}:all=1[sx{n_}]")
+            labs.append(f"[sx{n_}]")
+        f.append("[amix]" + "".join(labs) + f"amix=inputs={len(labs) + 1}:duration=first:normalize=0[amix2]")
+        f.append("[amix2]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    else:
+        f.append("[amix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
 
     if not com_video:
         return entradas, f, None, "[aout]", dur_total
@@ -674,6 +691,77 @@ def escolher_estilo(tipo, nomes):
     return e
 
 
+# Efeitos sonoros por acontecimento (variantes em rodízio). Padrão tirado das refs: clique seco e grave
+# no corte, riser antes da virada; whoosh só no chicote. Ganho relativo (a trilha toca a ~0,9).
+SFX_MAPA = {
+    "whip":     (["ar-ar-transicao-rapida", "ar-varrida-curta", "ar-ar-zoom-vacuo", "ar-whoosh-stutter"], 0.55),
+    "rampa":    (["riser-riser-trailer", "fita-fita-rebobinando-rapido", "riser-riser-espacial-stutter"], 0.5),
+    "zoom":     (["grave-impacto-zoom", "grave-grave-curto", "grave-grave-futurista"], 0.6),
+    "flash":    (["clique-obturador-forte", "clique-obturador-vintage", "clique-obturador-nikon"], 0.55),
+    "preto":    (["grave-coracao-impacto", "grave-sub-batendo"], 0.55),
+    "corte":    (["grave-grave-curto", "clique-obturador-antigo", "grave-sub-batendo"], 0.4),
+    "strobe":   (["clique-obturador-nikon", "clique-obturador-antigo", "clique-clique-camera-classica"], 0.4),
+    "freeze":   (["clique-obturador-forte", "grave-batida-coracao"], 0.6),
+    "colunas":  (["ar-slide-tecnologia"], 0.35),
+    "vinheta":  (["brilho-brilho-abertura", "grave-impacto-cinema-profundo"], 0.55),
+    "letreiro": (["neon-neon-zumbido-glitch", "neon-neon-glitch-curto", "neon-energia-ligando", "brilho-brilho-hibrido"], 0.5),
+    "acender":  (["neon-interruptor-luz", "neon-neon-glitch-curto"], 0.55),
+    "happy":    (["vinil-agulha-no-vinil", "happy-tacas-brindando", "vinil-dj-swipe", "happy-gelo-no-copo"], 0.5),
+}
+
+
+def planejar_sfx(args, pecas):
+    """Lista de (instante_do_impacto, arquivo, ganho). O ponto de impacto de cada efeito vem de sfx/pontos.json."""
+    if args.sfx == "nao":
+        return []
+    try:
+        pontos = json.load(open(os.path.join(SFX, "pontos.json")))
+    except Exception:
+        pontos = {}
+    cont, ev = {}, []
+
+    def add(tipo, t, ganho=1.0, var=None):
+        nomes, g = SFX_MAPA[tipo]
+        i = cont.get(tipo, 0) if var is None else var
+        cont[tipo] = i + 1
+        arq = nomes[i % len(nomes)] + ".mp3"
+        fala = 0.6 if getattr(args, "tem_fala", False) else 1.0
+        ev.append((t, os.path.join(SFX, arq), g * ganho * fala * args.vol_sfx, pontos.get(arq, 0.0)))
+
+    t, n_corte, ult = 0.0, 0, [-9.0]
+    for k, p in enumerate(pecas):
+        if p.get("bw") and p["d"] < 0.2:
+            add("strobe", t)
+        if k == 0 and p.get("colunas"):
+            for i in range(3):
+                add("colunas", t + 0.12 * i + 0.1)
+        if p.get("freeze"):
+            add("freeze", t + 0.02, var=0); add("freeze", t + 0.05, 0.7, var=1)
+        t += p["d"]
+        if k + 1 < len(pecas):
+            tr = p.get("tout")
+            if tr in ("whip", "zoom", "flash", "preto", "rampa"):
+                # sem exagero: pelo menos 0,9 s entre efeitos de transição (riser precisa de 2 s livres)
+                folga = 2.0 if tr == "rampa" else 0.9
+                if t - ult[0] >= folga or tr == "flash":
+                    add(tr, t); ult[0] = t
+            elif args.sfx == "intenso" and not pecas[k + 1].get("bw"):
+                n_corte += 1
+                if n_corte % 3 == 0:
+                    add("corte", t)
+    if args.abertura == "letreiro":
+        for i, tt in enumerate((0.10, 0.24, 0.36)):
+            add("letreiro", tt, 0.8, var=i % 2)
+        add("letreiro", 0.46, var=2); add("letreiro", 0.72, 0.8, var=3)
+    if getattr(args, "acender", False):
+        add("acender", 0.10, var=0); add("acender", 0.24, 0.8, var=1); add("acender", 0.36, 0.8, var=1)
+    if args.vinheta:
+        add("vinheta", t - VIN_SOBRE + 0.6, var=0)
+    if args.sfx_happy:
+        add("happy", 0.0, var=0); add("happy", 0.15, 0.8, var=1)
+    return ev
+
+
 def preparar_foto(path, tmp):
     """HEIC/WEBP/JPG do iPhone -> JPG na orientação certa."""
     from PIL import Image, ImageOps
@@ -725,6 +813,10 @@ def main():
     ap.add_argument("--abertura", choices=["strobe", "letreiro"],
                     help="strobe: flashes P&B de 0,1 s | letreiro: selo acende em neon com luz atravessando")
     ap.add_argument("--acender", action="store_true", help="o 1º plano (letreiro filmado) acende piscando como neon")
+    ap.add_argument("--sfx", choices=["auto", "intenso", "nao"], default="auto",
+                    help="efeitos sonoros nas transições/aberturas (intenso: + grave em 1 de cada 3 cortes secos)")
+    ap.add_argument("--vol-sfx", type=float, default=1.0)
+    ap.add_argument("--sfx-happy", action="store_true", help="abre com agulha no vinil + brinde de taças")
     ap.add_argument("--assinatura", choices=["selo", "logo", "nenhuma"], default="selo")
     ap.add_argument("--assinatura-y", type=int, default=300, help="distância da assinatura até a base")
     ap.add_argument("--vinheta", "--cartela", dest="vinheta", action="store_true",
@@ -918,6 +1010,8 @@ def main():
         t_freeze = sum(p["d"] for p in pecas[:i])
     if estilo:
         print("estilo:", estilo)
+    args.tem_fala = tem_fala
+    args.sfx_ev = planejar_sfx(args, pecas)
 
     if args.vol_musica is None:
         args.vol_musica = 0.9 if args.mudo or args.aftermovie else 0.22
@@ -971,7 +1065,7 @@ def main():
         entradas, f, vout, aout, dur = montar(args, pecas, fontes_info, com_video=True,
                                               musica_seg=args.musica_inicio if args.musica else None)
         cortes = pontos_divisao(dur, args.max, palavras)
-        preset = "ultrafast" if args.rapido else ("medium" if args.qualidade == "maxima" else "veryfast")
+        preset = "ultrafast" if args.rapido else ("faster" if args.qualidade == "maxima" else "veryfast")
         enc = ["-c:v", "libx264", "-preset", preset, "-crf", "17" if args.qualidade == "maxima" else "19",
                "-tune", "film", "-x264-params", "aq-mode=3",
                "-maxrate", "20M", "-bufsize", "40M", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",

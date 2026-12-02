@@ -29,3 +29,9 @@ Dá pra combinar: "story com legenda, acelera 1.2, música 2".
 - **abre com o letreiro** → o logo do evento acende em neon e uma luz atravessa
 - **acende o letreiro** → quando o vídeo começa no letreiro de verdade, ele acende piscando
 - **música de happy hour** (ou "happy hour 9", "HH14") → músicas em 03 Músicas/Happy Hour (house, disco, funk, lounge)
+
+## Efeitos sonoros (já entram sozinhos nas transições)
+- **mais efeitos** → grave/clique também em alguns cortes secos
+- **sem efeitos** / **efeitos baixos**
+- **abre com vinil** → agulha no vinil + brinde (happy hour)
+- **paparazzi**, **aplausos**, **brinde**, **gelo no copo** → efeito específico num momento
