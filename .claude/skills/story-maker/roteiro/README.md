@@ -1,5 +1,7 @@
 # Roteiro do Dia 3 (03/12) — só referência
 
+Roteiro revisado (só vídeo, com estilo/música/texto por story): `dia3-revisado.md`.
+
 `roteiro-dia3.pdf` foi mandado pelo Cauã **só pra eu ver o que acontece no dia**. As regras dele (5–8 s, até 6 palavras, fotos etc.) **não valem**: segue o padrão da skill (~15 s, pode passar um pouco; todo story é **vídeo editado**; foto vai como foto normal, sem edição).
 
 Momentos e locais (pra capítulos, textos e ordem):

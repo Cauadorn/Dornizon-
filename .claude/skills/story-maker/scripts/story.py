@@ -987,17 +987,21 @@ def main():
     if modo and modo != "corte":
         rampa_ok = not tem_fala
         seq = SEQS.get(modo, SEQS["mix"]) if rampa_ok else MIX_FALA
-        j = 0
+        j, t_acum, ult_rampa = 0, 0.0, -99.0
         for k in range(len(pecas) - 1):
             a_, b_ = pecas[k], pecas[k + 1]
+            t_acum += a_["d"]
             if a_.get("bw") and b_.get("bw"):
                 continue
             if a_.get("colunas") or (tem_fala and a_["src"] == b_["src"]):
                 continue  # dentro do strobe ou corte de silêncio: seco
             t = seq[j % len(seq)] if modo in SEQS else modo
             j += 1
-            if t == "rampa" and (not rampa_ok or fontes_info[a_["src"]][3] or fontes_info[b_["src"]][3]):
-                t = "whip"
+            if t == "rampa" and (not rampa_ok or fontes_info[a_["src"]][3] or fontes_info[b_["src"]][3]
+                                 or t_acum - ult_rampa < 12.0):   # pesquisa: no máx. 2 rampas a cada 30 s
+                t = "whip" if modo == "mix" else "corte"
+            if t == "rampa":
+                ult_rampa = t_acum
             if t != "corte":
                 a_["tout"] = t; b_["tin"] = t
 
