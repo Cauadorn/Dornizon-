@@ -206,9 +206,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def eventos_legenda(palavras, caixa_alta=True):
     linhas = []
-    for g in grupos(palavras):
+    gs = grupos(palavras)
+    for gi, g in enumerate(gs):
         txt = [ass_esc(w[2].upper() if caixa_alta else w[2]) for w in g]
         fim_grupo = g[-1][1] + 0.15
+        if gi + 1 < len(gs):
+            fim_grupo = min(fim_grupo, gs[gi + 1][0][0])
         for i, w in enumerate(g):
             ini = w[0] if i else g[0][0]
             fim = g[i + 1][0] if i + 1 < len(g) else fim_grupo
@@ -285,9 +288,9 @@ def fx_chain(fx, n):
         return (f",zoompan=z='1.5-0.5*pow(on/{n},0.5)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}"
                 ",gblur=sigma=3")
     if fx == "flash_out":
-        return f",eq=brightness='0.5*pow(t/{HF:.4f},2)':eval=frame"
+        return f",fade=t=out:st={HF * 0.55:.4f}:d={HF * 0.45:.4f}:color=0xEAFBF3"
     if fx == "flash_in":
-        return f",eq=brightness='0.5*(1-t/{HF:.4f})':eval=frame"
+        return f",fade=t=in:st=0:d={HF * 0.6:.4f}:color=0xEAFBF3"
     return ""
 
 
@@ -333,12 +336,15 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                 if p.get("bw"):
                     c += ",hue=s=0,eq=contrast=1.15"
                 c += ",format=yuv420p"
-                if fx == "flash_in":
+                if fx in ("flash_in", "flash_out"):
+                    # vazamento de luz da ID entrando (saída) ou saindo (entrada) por cima do clarão
                     li = extra; extra += 1
                     entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{HF + 0.2:.3f}", "-i", LUZ]
+                    fd = "in" if fx == "flash_out" else "out"
+                    xx = f"-160+160*t/{HF:.3f}" if fx == "flash_out" else f"-160*t/{HF:.3f}"
                     f.append(c + f"[{lab}b]")
-                    f.append(f"[{li}:v]format=rgba,fade=t=out:st=0:d={HF:.3f}:alpha=1[{lab}l]")
-                    f.append(f"[{lab}b][{lab}l]overlay=x='-160*t/{HF:.3f}':y=0:shortest=1,format=yuv420p[{lab}]")
+                    f.append(f"[{li}:v]format=rgba,fade=t={fd}:st=0:d={HF:.3f}:alpha=1[{lab}l]")
+                    f.append(f"[{lab}b][{lab}l]overlay=x='{xx}':y=0:shortest=1,format=yuv420p[{lab}]")
                 else:
                     f.append(c + f"[{lab}]")
                 subs.append(f"[{lab}]")
@@ -593,6 +599,11 @@ def main():
         args.musica_inicio = melhor_trecho(args.musica, sum(p["d"] for p in pecas) + 3)
     args.musica_inicio = float(args.musica_inicio or 0.0)
 
+    if os.environ.get("STORY_DEBUG"):
+        t = 0.0
+        for k, p in enumerate(pecas):
+            print(f"{k:2d} t={t:6.3f} d={p['d']:.3f} src={p['src']} a={p['a']:.2f} in={p.get('tin')} out={p.get('tout')} partes={partes(p)}")
+            t += p["d"]
     palavras = []
     try:
         if args.legenda or args.texto:
@@ -623,7 +634,7 @@ def main():
         cortes = pontos_divisao(dur, args.max, palavras) if not args.vinheta else []
         enc = ["-c:v", "libx264", "-preset", "ultrafast" if args.rapido else "veryfast", "-crf", "19",
                "-maxrate", "14M", "-bufsize", "28M", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
-               "-r", str(FPS), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+               "-fps_mode", "cfr", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{dur:.3f}"]
         if cortes:
             enc += ["-force_key_frames", ",".join(str(c) for c in cortes)]
@@ -632,14 +643,21 @@ def main():
            + ["-filter_complex", ";".join(f), "-map", vout, "-map", aout] + enc + [alvo])
         saidas = [args.saida]
         if cortes:
+            # corta no quadro-chave forçado mais próximo de cada ponto (cópia direta, sem reencode)
+            r = sh(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time,flags",
+                    "-of", "csv=p=0", alvo])
+            kfs = [float(l.split(",")[0]) for l in r.stdout.splitlines() if ",K" in l]
+            pts = [min(kfs, key=lambda k: abs(k - c)) for c in cortes]
+            limites = [0.0] + pts + [None]
             base, ext = os.path.splitext(args.saida)
-            padrao = f"{base}-parte%d{ext}"
-            sh(["ffmpeg", "-y", "-v", "error", "-i", alvo, "-c", "copy", "-map", "0", "-f", "segment",
-                "-segment_times", ",".join(str(c) for c in cortes), "-reset_timestamps", "1",
-                "-segment_start_number", "1", "-segment_format_options", "movflags=+faststart", padrao])
-            pasta = os.path.dirname(base) or "."
-            saidas = sorted(os.path.join(pasta, n) for n in os.listdir(pasta)
-                            if re.match(re.escape(os.path.basename(base)) + r"-parte\d+" + re.escape(ext) + "$", n))
+            saidas = []
+            for i in range(len(limites) - 1):
+                out = f"{base}-parte{i + 1}{ext}"
+                cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{limites[i]:.4f}", "-i", alvo]
+                if limites[i + 1] is not None:
+                    cmd += ["-t", f"{limites[i + 1] - limites[i]:.4f}"]
+                sh(cmd + ["-c", "copy", "-map", "0", "-movflags", "+faststart", "-avoid_negative_ts", "make_zero", out])
+                saidas.append(out)
         trans = [p.get("tout") for p in pecas if p.get("tout")]
         if trans:
             print("transições:", " ".join(trans))

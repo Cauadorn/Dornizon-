@@ -63,7 +63,7 @@ Trilhas das refs são **só referência de ritmo** (direitos autorais). Para pos
 | `rampa` | acelera 2,5x→6x com desfoque de movimento na saída e desacelera na entrada | IBEVAR, Creative Conf |
 | `whip` | chicote: a imagem corre pro lado com desfoque horizontal | IBEVAR |
 | `zoom` | zoom rápido de saída/entrada com leve desfoque | — |
-| `flash` | clarão + vazamento de luz verde/amarelo da ID (`assets/luz.png`) | Cerimonialista |
+| `flash` | a luz verde/amarela da ID (`assets/luz.png`) cresce, estoura em branco-menta por 2 quadros e revela a próxima cena | Cerimonialista |
 | `corte` | seco | todas |
 
 `--transicao mix` (padrão com 2+ clipes e no aftermovie) alterna rampa/corte/whip/zoom/flash. Com fala, a rampa vira whip (não distorce a voz) e cortes de pausa ficam secos.
@@ -92,6 +92,7 @@ Pasta do cliente: **Quero+ Crédito** `1Dw4NrYebNXKjMQW1JmxngcaZfQSGwBe6`
 - `01 Brutos` `1AqDAKvK3CwROljeGF1rWvnn98-OHJryg` — o Cauã joga os vídeos do iPhone aqui
 - `02 Finalizados` `1T8GEITclt_6RTEFbNfQcvkyTHu5uyztO` — entregar aqui
 - `03 Músicas` `1lPl3vRjFae9rQpT7iMGQgLLFkAwnXCVV` — trilhas dele
+  - `Referências Pinterest` `1T0mYNyzLGje_xMCxyY8x2K0Z1fqWewat` — as 9 trilhas das refs (`refN Nome (bpm).m4a`)
 - `LUT` `13tUjm8vL6Y0Ce137HZYZ_PJ2QDJxsOxA` — se tiver `.cube`, aplicar com `--lut`
 
 Baixar: `search_files` com `parentId = '<01 Brutos>'` e `orderBy: modifiedTime desc`, pegar o mais recente (ou o nome que ele disser) → `download_file_content` salva o binário em `tool-results/...bin`; copiar para o scratchpad com a extensão certa.
@@ -134,6 +135,9 @@ Nome: `AAAA-MM-DD HHhMM <comando> <assunto> 1080x1920.mp4` (ex.: `2026-12-03 10h
 | **prévia** | `--rapido` (encode ultrafast, só pra olhar) |
 
 Combina livre: "story com legenda, acelera 1.2, música" = `--silencio --legenda --vel 1.2 --musica X`.
+
+Divisão em partes: o vídeo inteiro é gerado com quadro-chave forçado nos pontos de corte e cada parte sai por cópia direta (sem reencode).
+Depuração: `STORY_DEBUG=1` imprime a tabela de peças (tempo, origem, transições).
 
 ## Tempos medidos (container, 4 CPUs)
 
