@@ -86,6 +86,14 @@ Se o pedido já disser tudo, não perguntar.
 
 Obs.: o script aceita fotos misturadas no vídeo, mas os stories são só vídeo. Edição de fotos é outro fluxo (exemplos a receber).
 
+## Cor e qualidade (padrão em todo story)
+
+- **Padronização automática entre ambientes** (sempre ligada): cada clipe é analisado (~10 quadros) e ganha um LUT próprio 33³ aplicado em 16 bits antes do estilo: tira parte da dominante de cor (menos em ambiente escuro, pra noite continuar quente), acerta preto/branco, puxa a exposição pro alvo (mediana 0,40) sem lavar o preto e iguala a saturação. Ambiente escuro ganha redução de ruído leve (`hqdn3d`). `--cor-ref <clipe>` iguala todos a um clipe modelo; `--forca-cor 0.5` suaviza; `--sem-padronizar` desliga.
+- Depois vem o tratamento do estilo (`leve`, `quente`, `fria`, `contraste`, `pb`) ou a LUT da pasta do Drive.
+- **Qualidade máxima** (padrão): escala lanczos com arredondamento preciso, H.264 High `preset medium`, CRF 17, `tune film`, aq-mode 3, até 20 Mb/s, nitidez leve no fim (o Instagram amolece). `--qualidade rapida` volta pro veryfast/CRF 19. Story de 15 s ≈ 25 s de edição.
+- **No Instagram do Cauã**: Perfil → ☰ → Configurações e privacidade → Uso de dados e qualidade de mídia → ativar **Carregar com a mais alta qualidade**. Sem isso o Instagram comprime demais.
+- **Na gravação** (Blackmagic Camera): travar balanço de branco por ambiente (não deixar no automático), exposição travada no rosto, ISO baixo; a padronização corrige o resto.
+
 ## Aberturas
 
 - `--abertura letreiro` (`assets/abertura-letreiro.mov`, 2,3 s, fonte `vinheta/letreiro.html`): o selo "Líderes" **acende piscando como neon** sobre o vídeo escurecido, uma faixa de luz atravessa o letreiro e ele se abre revelando a cena. Ref do Cauã: Reel Money20/20 Middle East (instagram.com/reel/DdR33MyAWIC — "amei esse início brilhando o letreiro"; o vídeo não baixa sem login, só a capa).
@@ -134,6 +142,7 @@ Pasta do cliente: **Quero+ Crédito** `1Dw4NrYebNXKjMQW1JmxngcaZfQSGwBe6`
 - `02 Finalizados` `1T8GEITclt_6RTEFbNfQcvkyTHu5uyztO` — entregar aqui
 - `03 Músicas` `1lPl3vRjFae9rQpT7iMGQgLLFkAwnXCVV` — trilhas dele
   - `Referências Pinterest` `1T0mYNyzLGje_xMCxyY8x2K0Z1fqWewat` — as 9 trilhas das refs (`refN Nome (bpm).m4a`)
+- `04 Referências` `1DSyzuA9umxJGCyPEN_4xf3ALja4P4BeX` — vídeos de referência que ele baixar ou gravar da tela (Instagram não baixa daqui)
 - `LUT` `13tUjm8vL6Y0Ce137HZYZ_PJ2QDJxsOxA` — se tiver `.cube`, aplicar com `--lut`
 
 Baixar: `search_files` com `parentId = '<01 Brutos>'` e `orderBy: modifiedTime desc`, pegar o mais recente (ou o nome que ele disser) → `download_file_content` salva o binário em `tool-results/...bin`; copiar para o scratchpad com a extensão certa.

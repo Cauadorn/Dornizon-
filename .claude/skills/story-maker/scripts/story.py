@@ -140,6 +140,71 @@ def melhor_trecho(musica, dur):
     return float(np.argmax(soma) * 0.25)
 
 
+# ---------------------------------------------------------------- cor (padronização entre ambientes)
+ALVO_COR = dict(mediana=0.40, preto=0.02, branco=0.965, croma=0.19)
+
+
+def analisar_cor(path, dur):
+    """Amostra ~10 quadros e mede balanço de branco, níveis, exposição e saturação."""
+    import numpy as np
+    fps = max(0.2, min(2.0, 10.0 / max(dur, 1.0)))
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={fps:.3f},scale=180:320",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 3).astype(np.float32) / 255.0
+    if len(x) < 1000:
+        return None
+    y = x @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    mx, mn = x.max(1), x.min(1)
+    meio = (y > 0.12) & (y < 0.88) & ((mx - mn) < 0.35)
+    ref = x[meio] if meio.sum() > 500 else x
+    m = ref.mean(0)
+    ganhos = m.mean() / np.maximum(m, 1e-3)
+    escuro = float(np.median(y)) < 0.25
+    ganhos = 1 + (0.25 if escuro else 0.45) * (ganhos - 1)   # tira parte da dominante, mantém o clima (noite fica quente)
+    ganhos = np.clip(ganhos, 0.92, 1.09)
+    xw = np.clip(x * ganhos, 0, 1)
+    yw = xw @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    p_lo, p_hi = np.percentile(yw, 0.5), np.percentile(yw, 99.5)
+    croma = (xw.max(1) - xw.min(1))[(yw > 0.15) & (yw < 0.85)]
+    return dict(ganhos=ganhos.tolist(), preto=float(p_lo), branco=float(p_hi),
+                mediana=float(np.median(yw)), croma=float(croma.mean()) if len(croma) else 0.2)
+
+
+def cube_cor(st, out, forca=1.0):
+    """Gera um .cube 33³ que leva o clipe ao ALVO_COR (níveis, exposição, saturação, balanço de branco)."""
+    import numpy as np
+    a = ALVO_COR
+    g = np.array(st["ganhos"], dtype=np.float64)
+    g = 1 + forca * (g - 1)
+    b = min(st["preto"], 0.12)                           # não esmaga preto que já está bom
+    w = max(st["branco"], 0.6)
+    b_alvo = a["preto"] if st["preto"] > a["preto"] else st["preto"]
+    w_alvo = a["branco"] if st["branco"] < a["branco"] else st["branco"]
+    esc = min((w_alvo - b_alvo) / max(w - b, 1e-3), 1.45)
+    med = (st["mediana"] - b) * esc + b_alvo
+    med = min(max(med, 0.05), 0.95)
+    gama = np.log(a["mediana"]) / np.log(med)
+    gama = float(np.clip(1 + 0.5 * forca * (gama - 1), 0.84, 1.18))
+    sat = float(np.clip(1 + 0.6 * forca * (a["croma"] / max(st["croma"] * esc, 1e-3) - 1), 0.92, 1.12))
+    n = 33
+    v = np.linspace(0, 1, n)
+    bb, gg, rr = np.meshgrid(v, v, v, indexing="ij")    # r varia mais rápido no .cube
+    c = np.stack([rr, gg, bb], -1).reshape(-1, 3) * g
+    c = (c - b) * esc + b_alvo
+    c = np.clip(c, 0, 1)
+    c = c ** gama
+    if gama < 1:  # segura o preto denso (evita o aspecto lavado ao clarear)
+        toe = b_alvo + 0.06
+        c = np.where(c < toe, c * (c / toe) ** (1 - gama) , c)
+    yy = (c @ np.array([0.2126, 0.7152, 0.0722]))[:, None]
+    c = np.clip(yy + (c - yy) * sat, 0, 1)
+    with open(out, "w") as fh:
+        fh.write(f"LUT_3D_SIZE {n}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n")
+        fh.write("\n".join(f"{r:.6f} {g_:.6f} {b_:.6f}" for r, g_, b_ in c))
+        fh.write("\n")
+    return dict(gama=round(gama, 3), sat=round(sat, 3), esc=round(esc, 3), ganhos=[round(x, 3) for x in g])
+
+
 # ---------------------------------------------------------------- legenda
 def transcrever(wav, modelo="small"):
     from faster_whisper import WhisperModel
@@ -362,7 +427,18 @@ def fx_chain(fx, n):
     return ""
 
 
-def colunas_chain(k, p, fontes_info):
+def cor_clipe(args, si):
+    """Correção própria do clipe (ruído em ambiente escuro + LUT de padronização em 16 bits)."""
+    c = ""
+    if si in getattr(args, "ruido", set()):
+        c += ",hqdn3d=1.5:1.2:5:5"
+    cube = getattr(args, "cubes", {}).get(si)
+    if cube:
+        c += f",format=gbrp16le,lut3d=file='{cube}':interp=tetrahedral"
+    return c
+
+
+def colunas_chain(k, p, fontes_info, args=None):
     """Três colunas de vídeo (eco das colunas de luz da ID) entrando em sequência, alternando cima/baixo."""
     d = p["d"]; nfr = max(1, round(d * FPS))
     cw, gap = 352, 12
@@ -370,7 +446,8 @@ def colunas_chain(k, p, fontes_info):
     cur = f"[cbg{k}]"
     for i, (si, a) in enumerate(p["colunas"]):
         f.append(f"[{si}:v]trim=start={a:.4f}:end={a + d + 0.2:.4f},setpts=PTS-STARTPTS,"
-                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},crop={cw}:{H}:{(W - cw) // 2}:0,"
+                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},crop={cw}:{H}:{(W - cw) // 2}:0"
+                 f"{cor_clipe(args, si)},"
                  f"fps={FPS},tpad=stop_mode=clone:stop_duration=1,format=yuv420p[cc{k}_{i}]")
         sinal = "-" if i % 2 == 0 else ""
         t0 = 0.12 * i
@@ -394,7 +471,7 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
         _, _, has_audio, foto = fontes_info[si]
         d = p["d"]
         if com_video and p.get("colunas"):
-            f += colunas_chain(k, p, fontes_info)
+            f += colunas_chain(k, p, fontes_info, args)
             vlab.append(f"[v{k}]")
         if com_video and not p.get("colunas"):
             subs, cons, quadro0 = [], 0.0, 0
@@ -419,7 +496,9 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     c = f"[{si}:v]trim=start={s0:.4f}:end={s1:.4f},setpts=(PTS-STARTPTS)/{sp:.4f}"
                     if mult > 2:
                         c += f",tmix=frames={int(min(6, mult))}"
-                    c += f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H}"
+                    c += (f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int"
+                          f",crop={W}:{H}")
+                    c += cor_clipe(args, si)
                     z = p.get("zoom", 1.0)
                     if z != 1.0:
                         c += f",crop={int(W / z) // 2 * 2}:{int(H / z) // 2 * 2},scale={W}:{H}:flags=lanczos"
@@ -493,7 +572,7 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
         return entradas, f, None, "[aout]", dur_total
 
     v = "[vc]"
-    f.append(f"{v}null{cor_filtro(args)}[vg]"); v = "[vg]"
+    f.append(f"{v}null{cor_filtro(args)}" + (",unsharp=5:5:0.35:5:5:0" if args.nitidez else "") + "[vg]"); v = "[vg]"
     if getattr(args, "acender", False):
         # letreiro filmado acendendo: pisca como neon e estoura um brilho que vai baixando
         f.append(f"{v}split[am][ab]")
@@ -652,6 +731,11 @@ def main():
                     help="fecha com a vinheta animada do evento (colunas de luz + selo)")
     ap.add_argument("--cor", choices=["leve", "quente", "fria", "contraste", "pb", "nenhuma"], default=None)
     ap.add_argument("--lut", help="arquivo .cube (substitui a cor leve)")
+    ap.add_argument("--sem-padronizar", action="store_true", help="não iguala a cor entre os clipes")
+    ap.add_argument("--forca-cor", type=float, default=1.0, help="força da padronização (0–1,3)")
+    ap.add_argument("--cor-ref", help="iguala a exposição/saturação de todos a este clipe (o 'clipe modelo')")
+    ap.add_argument("--sem-nitidez", dest="nitidez", action="store_false")
+    ap.add_argument("--qualidade", choices=["maxima", "rapida"], default="maxima")
     ap.add_argument("--max", type=float, default=15, help="divide em partes de até S segundos (0 = não divide)")
     ap.add_argument("--duracao", type=float, help="duração alvo do aftermovie")
     ap.add_argument("--modelo", default="small", help="modelo do whisper (tiny/base/small)")
@@ -668,6 +752,29 @@ def main():
             d, a = probe(c)
             fontes_info.append((c, d, a, False))
     tem_fala = any(x[2] for x in fontes_info) and not args.mudo and not args.aftermovie
+
+    # padronização de cor: analisa cada vídeo em paralelo e gera um LUT próprio
+    args.cubes, args.ruido = {}, set()
+    if not args.sem_padronizar and not args.lut:
+        from concurrent.futures import ThreadPoolExecutor
+        vids = [(i, x) for i, x in enumerate(fontes_info) if not x[3]]
+        if args.cor_ref:
+            d_ref, _ = probe(args.cor_ref)
+            st_ref = analisar_cor(args.cor_ref, d_ref)
+            if st_ref:
+                ALVO_COR.update(mediana=min(max(st_ref["mediana"], 0.25), 0.55), croma=st_ref["croma"])
+        with ThreadPoolExecutor(4) as ex:
+            sts = list(ex.map(lambda ix: analisar_cor(ix[1][0], ix[1][1] or 5), vids))
+        for (i, x), st in zip(vids, sts):
+            if not st:
+                continue
+            cb = os.path.join(tmp, f"cor{i}.cube")
+            info = cube_cor(st, cb, args.forca_cor)
+            args.cubes[i] = cb
+            if st["mediana"] < 0.22:
+                args.ruido.add(i)
+            if os.environ.get("STORY_DEBUG"):
+                print("cor", os.path.basename(x[0]), {k: round(v, 3) if isinstance(v, float) else v for k, v in st.items()}, info)
     vel = args.vel
 
     # estilo: preenche só o que não foi pedido explicitamente
@@ -864,8 +971,10 @@ def main():
         entradas, f, vout, aout, dur = montar(args, pecas, fontes_info, com_video=True,
                                               musica_seg=args.musica_inicio if args.musica else None)
         cortes = pontos_divisao(dur, args.max, palavras)
-        enc = ["-c:v", "libx264", "-preset", "ultrafast" if args.rapido else "veryfast", "-crf", "19",
-               "-maxrate", "14M", "-bufsize", "28M", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
+        preset = "ultrafast" if args.rapido else ("medium" if args.qualidade == "maxima" else "veryfast")
+        enc = ["-c:v", "libx264", "-preset", preset, "-crf", "17" if args.qualidade == "maxima" else "19",
+               "-tune", "film", "-x264-params", "aq-mode=3",
+               "-maxrate", "20M", "-bufsize", "40M", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
                "-fps_mode", "cfr", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{dur:.3f}"]
         if cortes:
