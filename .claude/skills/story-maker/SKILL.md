@@ -50,7 +50,7 @@ Pinterest (vídeos + folha de quadros em `referencias/pinterest/`, áudio em `re
 | Cerimonialista | https://pin.it/2vlvYewSZ | **abertura em flashes P&B de 0,1 s**, vazamento de luz laranja/verde |
 | TikTok Awards | https://pin.it/2zxTohPz6 | vlog falado, legendinha discreta, planos longos |
 
-Todas as trilhas estão em `referencias/trilhas/` (ref1–ref9, .m4a).
+Trilhas das refs em `referencias/trilhas/` (ref1–ref8, só música; a ref9 era fala e foi apagada).
 
 Linguagem comum: cor quente e cinematográfica, muito detalhe + reação, marca discreta, quase nenhum texto. Sugestões extras para o evento: abrir com plano do telão/backdrop, inserir "cartela" do evento no fim, usar o crachá/kit como detalhe, close de aplauso na virada da música.
 
@@ -102,10 +102,32 @@ Obs.: o script aceita fotos misturadas no vídeo, mas os stories são só vídeo
 
 ## Músicas de happy hour
 
-Trilhas tiradas de vídeos do Pinterest (só música, sem fala; sem palavrão) em `referencias/trilhas/happy-hour/` e no Drive `03 Músicas/Happy Hour` (`1MEmZ8jQ0eX0PngAt70wbkRIjXeTHZTmR`):
-hh1 Party Friends 123 bpm 9 s · hh2 Party Friends 129 bpm 25 s · hh3 Barzinho Noite 136 bpm 9 s · hh4 Barzinho Noite 92 bpm 16 s · hh5 Evento Empresarial 117 bpm 18 s · hh6 After Party Club 136 bpm 7 s · hh7 Party Friends 108 bpm 9 s.
-Trilha curta: o script repete em loop; prefira as de 16–25 s pra story de 15 s. **Não gerar música por IA** (regra do Cauã): sempre salvar trilhas de vídeos que ele mandar ou que eu achar no Pinterest. Pra postar sem risco de o Instagram silenciar, dá pra trocar pelo adesivo de música do próprio Instagram.
-Como garimpar no Pinterest: busca na web → páginas `pinterest.com/ideas/...` e `/pin/<id>/` trazem o MP4 no HTML (`v1.pinimg.com/videos/...`); muitos pins de "happy hour" são convites mudos (-91 dB), então medir volume e batida antes de salvar. Links mandados pelo Cauã funcionam 100%.
+**Regra do Cauã: só música de verdade (faixa produzida, limpa). Nunca gerar por IA e nunca tirar áudio de vídeo com gente falando, gritando ou cantando junto.** Antes de salvar qualquer trilha tirada de vídeo, rodar o whisper: se tiver voz/plateia, descartar.
+
+Fonte: **Mixkit** (Envato) — músicas de artistas, licença gratuita com uso comercial, sem crédito obrigatório (https://mixkit.co/license/#musicFree). Drive: `03 Músicas/Happy Hour` (`16wuH_JV7uFWKwzdrMdP2f_ubIUGZJNkk`). No container, baixar na hora: `curl -s -o hhNN.mp3 <url>`. "Trecho forte" = onde o script começa sozinho (`--musica-inicio auto`).
+
+| Cód. | Música | Artista | Gênero | Duração | Trecho forte | MP3 |
+|---|---|---|---|---|---|---|
+| HH01 | Deep Urban | Eugenio Mininni | Deep House | 4:49 | 167 s | `https://assets.mixkit.co/music/623/623.mp3` |
+| HH02 | Cat Walk | Arulo | House | 2:04 | 29 s | `https://assets.mixkit.co/music/371/371.mp3` |
+| HH03 | House Vibez | Lily J | House | 1:51 | 30 s | `https://assets.mixkit.co/music/745/745.mp3` |
+| HH04 | Deep House | Arulo | Deep House | 2:37 | 15 s | `https://assets.mixkit.co/music/196/196.mp3` |
+| HH05 | Summer Dream | Eugenio Mininni | House | 2:56 | 42 s | `https://assets.mixkit.co/music/628/628.mp3` |
+| HH06 | A Night to Remember | Michael Ramir C. | House | 1:41 | 3 s | `https://assets.mixkit.co/music/864/864.mp3` |
+| HH07 | The Clique | Michael Ramir C. | House | 1:50 | 15 s | `https://assets.mixkit.co/music/1156/1156.mp3` |
+| HH08 | Friday Routine | Michael Ramir C. | Dance | 1:41 | 69 s | `https://assets.mixkit.co/music/1062/1062.mp3` |
+| HH09 | Disco Ain't Old School | Michael Ramir C. | Disco | 1:38 | 24 s | `https://assets.mixkit.co/music/935/935.mp3` |
+| HH10 | Life is a Dream | Michael Ramir C. | Disco | 1:39 | 13 s | `https://assets.mixkit.co/music/837/837.mp3` |
+| HH11 | Funkee Monkeee | Michael Ramir C. | Funk | 1:38 | 14 s | `https://assets.mixkit.co/music/1140/1140.mp3` |
+| HH12 | Dry Gin | Michael Ramir C. | Funk | 1:49 | 6 s | `https://assets.mixkit.co/music/868/868.mp3` |
+| HH13 | Midnight Funk | Michael Ramir C. | Funk Pop | 1:47 | 35 s | `https://assets.mixkit.co/music/1147/1147.mp3` |
+| HH14 | Groovy Jazz | Francisco Alvear | Lounge | 2:16 | 24 s | `https://assets.mixkit.co/music/646/646.mp3` |
+| HH15 | Funk Jazz | Francisco Alvear | Lounge | 2:16 | 13 s | `https://assets.mixkit.co/music/643/643.mp3` |
+| HH16 | Hip Latin Jazz Groove | Alejandro Magaña | Latin Jazz | 1:49 | 26 s | `https://assets.mixkit.co/music/112/112.mp3` |
+| HH17 | House One | Francisco Alvear | Chill House | 1:56 | 30 s | `https://assets.mixkit.co/music/662/662.mp3` |
+| HH18 | My Last Mojito | Michael Ramir C. | Reggae | 2:02 | 7 s | `https://assets.mixkit.co/music/814/814.mp3` |
+
+HH01 não está no Drive (11 MB, acima do limite do conector); baixar pelo link. Mais faixas: páginas `mixkit.co/free-stock-music/<gênero>/` têm a lista em JSON-LD (nome, artista, duração, MP3). Música famosa/remix de hit: só pelo adesivo de música do próprio Instagram (não dá pra baixar legalmente).
 
 ## Estilos (pra nenhum story sair igual)
 
@@ -184,7 +206,7 @@ Nome: `AAAA-MM-DD HHhMM <comando> <assunto> 1080x1920.mp4` (ex.: `2026-12-03 10h
 | **abre com flash** | `--abertura strobe` |
 | **abre com o letreiro** / "letreiro brilhando" | `--abertura letreiro` |
 | **acende o letreiro** (vídeo começa no letreiro filmado) | `--acender` |
-| **música de happy hour** | `--musica referencias/trilhas/happy-hour/hh2...` (ou hh4/hh5) |
+| **música de happy hour** / "happy hour 9" | baixar HHNN da tabela e `--musica hhNN.mp3` |
 | **sem selo** / "com logo" | `--assinatura nenhuma` / `--assinatura logo` |
 | **sem cor** / "com a LUT" | `--cor nenhuma` / `--lut <arquivo.cube>` |
 | **inteiro** / "não divide" | `--max 0` |
