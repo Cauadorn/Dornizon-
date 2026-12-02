@@ -152,6 +152,12 @@ Fonte: **Mixkit** (Envato) — músicas de artistas, licença gratuita com uso c
 
 HH01 não está no Drive (11 MB, acima do limite do conector); baixar pelo link. Mais faixas: páginas `mixkit.co/free-stock-music/<gênero>/` têm a lista em JSON-LD (nome, artista, duração, MP3). Música famosa/remix de hit: só pelo adesivo de música do próprio Instagram (não dá pra baixar legalmente).
 
+## Mashup / "tradução remixada" (estilo do Eduardo no Reel da CREDFRANCO Japaratinga)
+
+O que o Cauã chama de "tradução"/"remixada": **mashup** — pedaço de um clássico brasileiro (ex.: "Morena Tropicana", Alceu Valença — "da manga rosa quero o gosto e o sumo") + reggae + eletrônica, emendados com virada.
+`scripts/mashup.py musica1 musica2 musica3 -o trilha.m4a --dur 15 --virada scratch|fita|riser|seco [--inicios 30,12,55]` → pega o trecho mais forte de cada uma, corta na batida, nivela o volume (-14 LUFS cada), cruza em 0,25 s e põe a virada (vinil/fita/riser do banco de efeitos) em cada emenda. Depois: `story.py ... --musica trilha.m4a --musica-inicio 0`.
+**Música famosa não se baixa daqui** (sem fonte legal). Ou o Cauã manda o arquivo (ex.: pedir pro Eduardo o MP3 do mix/das faixas que ele usa) e eu monto o mashup, ou ele põe a música pelo adesivo de música do Instagram. Story com música famosa embutida pode ser silenciado pelo Instagram.
+
 ## Estilos (pra nenhum story sair igual)
 
 `--estilo auto` (padrão) faz rodízio e não repete os últimos estilos do mesmo tipo (`historico.json`). Pode forçar com `--estilo <nome>`; qualquer opção pedida explicitamente vence o estilo.

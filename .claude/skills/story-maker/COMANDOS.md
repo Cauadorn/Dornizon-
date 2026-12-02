@@ -35,3 +35,7 @@ Dá pra combinar: "story com legenda, acelera 1.2, música 2".
 - **sem efeitos** / **efeitos baixos**
 - **abre com vinil** → agulha no vinil + brinde (happy hour)
 - **paparazzi**, **aplausos**, **brinde**, **gelo no copo** → efeito específico num momento
+
+## Mashup (mistura de músicas)
+- **mashup com X, Y e Z** → um pedaço de cada música, na batida, com scratch de vinil na virada
+- **mashup com fita** / **com riser** / **seco** → troca a virada
