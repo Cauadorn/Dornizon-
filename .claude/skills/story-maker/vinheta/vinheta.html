@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:U;src:url(../assets/fonts/Ubuntu-Medium.ttf)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+#bg{position:absolute;inset:0;background:#040A08;opacity:0}
+.b{position:absolute;width:108px}
+.t{top:0;transform-origin:top}
+.u{bottom:0;transform-origin:bottom}
+#selo{position:absolute;left:177px;top:700px;width:726px}
+#data{position:absolute;top:1040px;width:100%;text-align:center;font:500 31px U;letter-spacing:7px;color:#CFEFE2}
+#logo{position:absolute;left:470px;top:1525px;width:140px}
+</style></head><body>
+<div id=bg></div>
+<!-- colunas de cima (luz descendo) -->
+<div class="b t" data-d=0.00 style="left:0;height:672px;background:linear-gradient(#040A08,#00805B 55%,#CFEFE2)"></div>
+<div class="b t" data-d=0.05 style="left:108px;height:470px;background:linear-gradient(#CFEFE2,#0FD090 30%,#00805B 65%,#040A08)"></div>
+<div class="b t" data-d=0.10 style="left:216px;height:350px;background:linear-gradient(#0FD090,#00805B 55%,#040A08)"></div>
+<div class="b t" data-d=0.14 style="left:324px;width:432px;height:230px;background:linear-gradient(#0FD090,#00805B 45%,#040A08)"></div>
+<div class="b t" data-d=0.10 style="left:756px;height:350px;background:linear-gradient(#0FD090,#00805B 55%,#040A08)"></div>
+<div class="b t" data-d=0.05 style="left:864px;height:470px;background:linear-gradient(#CFEFE2,#0FD090 30%,#00805B 65%,#040A08)"></div>
+<div class="b t" data-d=0.00 style="left:972px;height:672px;background:linear-gradient(#040A08,#00805B 55%,#CFEFE2)"></div>
+<!-- colunas de baixo (luz subindo) -->
+<div class="b u" data-d=0.03 style="left:0;height:820px;background:linear-gradient(#040A08,#00805B 60%,#0FD090)"></div>
+<div class="b u" data-d=0.08 style="left:108px;height:660px;background:linear-gradient(#040A08,#00805B 35%,#0FD090 80%,#FFDD00)"></div>
+<div class="b u" data-d=0.12 style="left:216px;height:480px;background:linear-gradient(#040A08,#00805B 45%,#0FD090 85%,#CFEFE2)"></div>
+<div class="b u" data-d=0.12 style="left:756px;height:480px;background:linear-gradient(#040A08,#00805B 45%,#0FD090 85%,#CFEFE2)"></div>
+<div class="b u" data-d=0.08 style="left:864px;height:660px;background:linear-gradient(#040A08,#00805B 35%,#0FD090 80%,#FFDD00)"></div>
+<div class="b u" data-d=0.03 style="left:972px;height:820px;background:linear-gradient(#040A08,#00805B 60%,#0FD090)"></div>
+<img id=selo src="../assets/logos/selo-encontro-lideres.svg">
+<div id=data>2 E 3 DE DEZEMBRO</div>
+<img id=logo src="../assets/logos/quero-logo-branco.svg">
+<script>
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const cl=x=>Math.min(1,Math.max(0,x));
+window.render=t=>{
+  document.querySelectorAll('.b').forEach(e=>{const d=+e.dataset.d; e.style.transform=`scaleY(${ease((t-d)/0.5)})`;
+    e.style.filter=`brightness(${1+0.12*Math.sin((t-1.2)*3)*cl((t-1)/0.5)})`});
+  document.getElementById('bg').style.opacity=ease((t-0.3)/0.35);
+  const s=document.getElementById('selo'); s.style.opacity=ease((t-0.55)/0.4); s.style.transform=`translateY(${40*(1-ease((t-0.55)/0.5))}px)`;
+  const dt=document.getElementById('data'); dt.style.opacity=ease((t-0.85)/0.4); dt.style.letterSpacing=(7+10*(1-ease((t-0.85)/0.6)))+'px';
+  document.getElementById('logo').style.opacity=ease((t-1.0)/0.4);
+};
+</script></body></html>

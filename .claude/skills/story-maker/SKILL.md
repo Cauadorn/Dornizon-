@@ -43,9 +43,48 @@ Pinterest (vídeos + folha de quadros em `referencias/pinterest/`, áudio em `re
 | Perplan 360 (evento corporativo) | https://pin.it/7r7G1J3KQ | **a mais próxima da Quero+**: luz verde, plateia, palco, crachá, aplauso, close de reação; corte a cada **~1,4 s**; trilha 81 bpm |
 | Baile do BB / Santa Lolla | https://pin.it/6Ahb3727b | detalhes (pés, bolsa, taça), retrato olhando pra câmera, motion blur como transição, assinatura fina no fim; corte ~0,6 s; 123 bpm |
 
+| IBEVAR-FIA | https://pin.it/YzQUXgyyz | **chicote com desfoque**, flash de luz, câmera inclinada, corte ~0,7 s |
+| Flexfunds (institucional) | https://pin.it/4t7kpZxJd | movimentos suaves, detalhes (brinde, crachá, comida), corte ~2,1 s |
+| Psychiatry Journey | https://pin.it/1Z6vklpF4 | corte cravado a cada 1 s, plateia + palestrante, cor fria |
+| Creative Conf | https://pin.it/1frojEBL4 | palco com luz azul, corte ~0,7 s, giro rápido com desfoque na plateia |
+| Cerimonialista | https://pin.it/2vlvYewSZ | **abertura em flashes P&B de 0,1 s**, vazamento de luz laranja/verde |
+| TikTok Awards | https://pin.it/2zxTohPz6 | vlog falado, legendinha discreta, planos longos |
+
+Todas as trilhas estão em `referencias/trilhas/` (ref1–ref9, .m4a).
+
 Linguagem comum: cor quente e cinematográfica, muito detalhe + reação, marca discreta, quase nenhum texto. Sugestões extras para o evento: abrir com plano do telão/backdrop, inserir "cartela" do evento no fim, usar o crachá/kit como detalhe, close de aplauso na virada da música.
 
 Trilhas das refs são **só referência de ritmo** (direitos autorais). Para postar com música dessas, adicionar pelo adesivo de música do próprio Instagram. Trilha própria: as que o Cauã subir em "03 Músicas", ou gerar com Freepik/Magnific (`audio_music_generate`).
+
+## Transições e ritmo (nem todo story tem legenda: o ritmo é que segura)
+
+| Tipo | O que faz | Ref |
+|---|---|---|
+| `rampa` | acelera 2,5x→6x com desfoque de movimento na saída e desacelera na entrada | IBEVAR, Creative Conf |
+| `whip` | chicote: a imagem corre pro lado com desfoque horizontal | IBEVAR |
+| `zoom` | zoom rápido de saída/entrada com leve desfoque | — |
+| `flash` | clarão + vazamento de luz verde/amarelo da ID (`assets/luz.png`) | Cerimonialista |
+| `corte` | seco | todas |
+
+`--transicao mix` (padrão com 2+ clipes e no aftermovie) alterna rampa/corte/whip/zoom/flash. Com fala, a rampa vira whip (não distorce a voz) e cortes de pausa ficam secos.
+`--abertura strobe`: 6 flashes P&B de 0,1 s no início.
+`--vinheta`: vinheta animada (`assets/vinheta.mov`, 2,6 s, fonte em `vinheta/vinheta.html`): as colunas de luz crescem por cima da última cena, fundo escurece, selo sobe, data abre, logo entra. **Opcional**; o selo pequeno vai na maioria.
+Música: `--musica-inicio auto` (padrão) pega o trecho mais forte; no aftermovie os cortes caem na batida.
+
+## Storytelling do dia
+
+Os stories contam o dia em sequência (chegada → credenciamento → abertura → palestras → intervalos → happy hour → encerramento). Quando o Cauã mandar o roteiro, registrar em `roteiro/` com a lista de momentos e, a cada vídeo, nomear `Story NN – momento`, manter o mesmo padrão visual e variar o ritmo entre stories seguidos.
+
+## Perguntas rápidas (antes de editar)
+
+Uma única `AskUserQuestion` com até 4 perguntas, opção recomendada primeiro, só do que não estiver no pedido:
+1. Legenda? (sim / não)
+2. Vinheta no fim? (não / sim)
+3. Música? (trilha X das refs / suas músicas / sem música)
+4. Ritmo? (dinâmico: transições + aceleração / calmo: cortes secos)
+Se o pedido já disser tudo, não perguntar.
+
+Obs.: o script aceita fotos misturadas no vídeo, mas os stories são só vídeo. Edição de fotos é outro fluxo (exemplos a receber).
 
 ## Drive
 
@@ -77,16 +116,18 @@ Nome: `AAAA-MM-DD HHhMM <comando> <assunto> 1080x1920.mp4` (ex.: `2026-12-03 10h
 |---|---|
 | **story limpo** | `--silencio` (corta pausas, cor leve, selo) |
 | **story com legenda** / "legenda" | `--silencio --legenda` |
-| **story completo** | `--silencio --legenda --zoom --cartela` |
+| **story completo** | `--silencio --legenda --zoom --vinheta` |
 | **corta o começo** / "começa em 3s" | `--inicio 3` (sem número: `--silencio` já tira o silêncio do início) |
 | **corta o fim** / "termina em 12s" / "tira 2s do fim" | `--fim 12` / `--tira-fim 2` |
 | **acelera 1.2x** | `--vel 1.2` |
 | **zoom** | `--zoom` (punch 1.0/1.12 alternado a cada corte) |
 | **texto: ...** | `--texto "Frase com *destaque*"` (`|` quebra linha); data/rótulo: `--apoio "2 e 3 de dezembro"`; só no começo: `--texto-tempo 0-3` |
 | **música** / "música X" | `--musica <arquivo>` (fundo a 22% com ducking na fala); sem fala: `--mudo` (90%) |
-| **junta esses clipes** | todos os clipes na ordem, corte seco; com "transição": `--transicao` (fade 0,25 s) |
-| **aftermovie** / "clipe do evento" | `--aftermovie --musica <trilha> --cartela` (cortes na batida, ≤15 s) |
-| **com cartela** / "fecha com o evento" | `--cartela` |
+| **junta esses clipes** | todos os clipes na ordem com `--transicao mix` (padrão); seco: `--transicao corte` |
+| **aftermovie** / "clipe do evento" | `--aftermovie --musica <trilha>` (+ `--abertura strobe`, `--vinheta`) |
+| **com vinheta** / "fecha com o evento" | `--vinheta` |
+| **dinâmico** / **calmo** | `--transicao mix` / `--transicao corte` |
+| **abre com flash** | `--abertura strobe` |
 | **sem selo** / "com logo" | `--assinatura nenhuma` / `--assinatura logo` |
 | **sem cor** / "com a LUT" | `--cor nenhuma` / `--lut <arquivo.cube>` |
 | **inteiro** / "não divide" | `--max 0` |

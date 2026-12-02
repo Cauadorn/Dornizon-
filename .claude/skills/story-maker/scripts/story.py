@@ -15,6 +15,10 @@ FONTES = os.path.join(SKILL, "assets", "fonts")
 SELO = os.path.join(SKILL, "assets", "logos", "selo-encontro-lideres.png")
 LOGO = os.path.join(SKILL, "assets", "logos", "quero-logo-branco.png")
 CARTELA = os.path.join(SKILL, "assets", "cartela-final.png")
+VINHETA = os.path.join(SKILL, "assets", "vinheta.mov")   # colunas de luz animadas + selo (com alfa)
+LUZ = os.path.join(SKILL, "assets", "luz.png")           # vazamento de luz nas cores da ID
+VIN_DUR, VIN_SOBRE = 78 / 30, 0.55                       # duração da vinheta / quanto ela entra por cima do vídeo
+FOTO_EXT = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"}
 
 W, H, FPS = 1080, 1920, 30
 # Cores da ID (formato ASS = &HAABBGGRR)
@@ -114,6 +118,25 @@ def batidas(musica, inicio=0.0, dur=60.0):
     fase = max(range(lag), key=lambda p: flux[p::lag].sum())
     t0 = fase / fps
     return [t0 + k * per for k in range(int((len(x) / sr - t0) / per) + 1)], per
+
+
+def melhor_trecho(musica, dur):
+    """Início do trecho de dur segundos com mais energia (o 'drop')."""
+    import numpy as np
+    sr = 8000
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", musica, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32)
+    blk = sr // 4
+    n = len(x) // blk
+    if n * 0.25 <= dur + 1:
+        return 0.0
+    e = np.sqrt((x[:n * blk].reshape(n, blk) ** 2).mean(axis=1))
+    w = int(dur / 0.25)
+    soma = np.convolve(e, np.ones(w), "valid")
+    # leve preferência pelo começo da música (intro curta é melhor que o fim)
+    soma = soma * (1 - 0.15 * np.arange(len(soma)) / len(soma))
+    return float(np.argmax(soma) * 0.25)
 
 
 # ---------------------------------------------------------------- legenda
@@ -219,98 +242,173 @@ def cor_filtro(args):
     return ",eq=contrast=1.05:saturation=1.07:gamma=0.98,colorbalance=rs=-0.02:gs=0.015:bs=0.005:rh=0.02:bh=-0.015"
 
 
+
+FX = ("whip", "zoom", "flash")
+MIX = ["rampa", "corte", "whip", "corte", "zoom", "rampa", "corte", "flash", "corte", "whip"]
+MIX_FALA = ["whip", "zoom", "flash", "whip"]
+HF = 5 / FPS          # duração de cada lado da transição (5 quadros)
+RP = 4 / FPS          # cada degrau da rampa de aceleração (4 quadros)
+
+
+def qf(x):
+    """arredonda para quadro inteiro."""
+    return round(x * FPS) / FPS
+
+
+def partes(p):
+    """Divide a peça em (dur_saida, multiplicador_vel, efeito) para cabeça, corpo e rabo."""
+    d, head, tail = p["d"], [], []
+    tin, tout = p.get("tin"), p.get("tout")
+    if tin == "rampa":
+        head = [(RP, 6.0, "rampa"), (RP, 2.5, "rampa")]
+    elif tin in FX:
+        head = [(HF, 1.0, tin + "_in")]
+    if tout == "rampa":
+        tail = [(RP, 2.5, "rampa"), (RP, 6.0, "rampa")]
+    elif tout in FX:
+        tail = [(HF, 1.0, tout + "_out")]
+    ho, to = sum(x[0] for x in head), sum(x[0] for x in tail)
+    if d - ho - to < 4 / FPS:
+        return [(d, 1.0, None)]
+    return head + [(qf(d - ho - to), 1.0, None)] + tail
+
+
+def fx_chain(fx, n):
+    if fx == "whip_out":
+        return f",scale=1350:2400,crop={W}:{H}:x='135+135*pow(t/{HF:.4f},2)':y=240,avgblur=sizeX=48:sizeY=1"
+    if fx == "whip_in":
+        return f",scale=1350:2400,crop={W}:{H}:x='135*pow(min(t/{HF:.4f},1),0.7)':y=240,avgblur=sizeX=40:sizeY=1"
+    if fx == "zoom_out":
+        return (f",zoompan=z='1+0.5*pow(on/{n},2)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}"
+                ",gblur=sigma=4")
+    if fx == "zoom_in":
+        return (f",zoompan=z='1.5-0.5*pow(on/{n},0.5)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}"
+                ",gblur=sigma=3")
+    if fx == "flash_out":
+        return f",eq=brightness='0.5*pow(t/{HF:.4f},2)':eval=frame"
+    if fx == "flash_in":
+        return f",eq=brightness='0.5*(1-t/{HF:.4f})':eval=frame"
+    return ""
+
+
 def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
-    """pecas: lista de dict(src, a, b, zoom). Devolve (filtro, mapas, duração)."""
+    """pecas: dict(src, a, d, vel, zoom, tin, tout, bw). Devolve (entradas, filtro, vout, aout, duração)."""
     entradas, f, vlab, alab = [], [], [], []
-    for i, (src, _dur, _aud) in enumerate(fontes_info):
-        entradas += ["-i", src]
-    n_src = len(fontes_info)
-    extra = n_src
-    vel = args.vel
+    for src, _dur, _aud, foto in fontes_info:
+        entradas += (["-loop", "1", "-framerate", str(FPS), "-i", src] if foto else ["-i", src])
+    extra = len(fontes_info)
     dur_total = 0.0
+    kb = 0  # contador de fotos para alternar o Ken Burns
     for k, p in enumerate(pecas):
         si = p["src"]
-        has_audio = fontes_info[si][2]
-        d = (p["b"] - p["a"]) / vel
-        dur_total += d
+        _, _, has_audio, foto = fontes_info[si]
+        d = p["d"]
         if com_video:
-            z = p.get("zoom", 1.0)
-            cw, ch = (f"{W}", f"{H}") if z == 1.0 else (f"{int(W / z) // 2 * 2}", f"{int(H / z) // 2 * 2}")
-            f.append(f"[{si}:v]trim={p['a']:.3f}:{p['b']:.3f},setpts=(PTS-STARTPTS)/{vel},"
-                     f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H},"
-                     + (f"crop={cw}:{ch},scale={W}:{H}:flags=lanczos," if z != 1.0 else "")
-                     + f"fps={FPS},settb=1/{FPS},setsar=1,format=yuv420p[v{k}]")
+            subs, cons, quadro0 = [], 0.0, 0
+            ntot = max(1, round(d * FPS))
+            if foto:
+                kb += 1
+            for j, (out, mult, fx) in enumerate(partes(p)):
+                nfr = max(1, round(out * FPS))
+                lab = f"p{k}_{j}"
+                if foto:
+                    z = (f"1+0.08*({quadro0}+on)/{ntot}" if kb % 2 else f"1.08-0.08*({quadro0}+on)/{ntot}")
+                    c = (f"[{si}:v]trim=end_frame={nfr},setpts=PTS-STARTPTS,"
+                         f"scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
+                         f"zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}")
+                else:
+                    sp = p["vel"] * mult
+                    s0 = p["a"] + cons
+                    s1 = s0 + out * sp
+                    cons += out * sp
+                    c = f"[{si}:v]trim=start={s0:.4f}:end={s1:.4f},setpts=(PTS-STARTPTS)/{sp:.4f}"
+                    if mult > 2:
+                        c += f",tmix=frames={int(min(6, mult))}"
+                    c += f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H}"
+                    z = p.get("zoom", 1.0)
+                    if z != 1.0:
+                        c += f",crop={int(W / z) // 2 * 2}:{int(H / z) // 2 * 2},scale={W}:{H}:flags=lanczos"
+                c += (f",fps={FPS},tpad=stop_mode=clone:stop_duration=1,trim=end_frame={nfr},setpts=PTS-STARTPTS"
+                      f",settb=1/{FPS},setsar=1" + fx_chain(fx, max(1, nfr - 1)))
+                if p.get("bw"):
+                    c += ",hue=s=0,eq=contrast=1.15"
+                c += ",format=yuv420p"
+                if fx == "flash_in":
+                    li = extra; extra += 1
+                    entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{HF + 0.2:.3f}", "-i", LUZ]
+                    f.append(c + f"[{lab}b]")
+                    f.append(f"[{li}:v]format=rgba,fade=t=out:st=0:d={HF:.3f}:alpha=1[{lab}l]")
+                    f.append(f"[{lab}b][{lab}l]overlay=x='-160*t/{HF:.3f}':y=0:shortest=1,format=yuv420p[{lab}]")
+                else:
+                    f.append(c + f"[{lab}]")
+                subs.append(f"[{lab}]")
+                quadro0 += nfr
+            if len(subs) == 1:
+                f.append(f"{subs[0]}null[v{k}]")
+            else:
+                f.append("".join(subs) + f"concat=n={len(subs)}:v=1:a=0[v{k}]")
             vlab.append(f"[v{k}]")
-        if has_audio and not args.mudo:
-            at = ",".join(atempo_chain(vel))
-            f.append(f"[{si}:a]atrim={p['a']:.3f}:{p['b']:.3f},asetpts=PTS-STARTPTS"
+        if has_audio and not args.mudo and not foto and not p.get("bw"):
+            at = ",".join(atempo_chain(p["vel"]))
+            f.append(f"[{si}:a]atrim={p['a']:.4f}:{p['a'] + d * p['vel']:.4f},asetpts=PTS-STARTPTS"
                      + (f",{at}" if at else "")
-                     + f",aformat=sample_rates=48000:channel_layouts=stereo,"
-                       f"afade=t=in:d=0.015,afade=t=out:st={max(0, d - 0.02):.3f}:d=0.02[a{k}]")
+                     + f",aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:{d:.4f},"
+                       f"afade=t=in:d=0.015,afade=t=out:st={max(0, d - 0.02):.4f}:d=0.02[a{k}]")
         else:
-            f.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{d:.3f}[a{k}]")
+            f.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{d:.4f}[a{k}]")
         alab.append(f"[a{k}]")
+        dur_total += d
 
     n = len(pecas)
-    xf = args.transicao and n > 1 and com_video
-    if xf:
-        td = 0.25
-        cur_v, cur_a, off = vlab[0], alab[0], (pecas[0]["b"] - pecas[0]["a"]) / vel
-        for k in range(1, n):
-            off -= td
-            f.append(f"{cur_v}{vlab[k]}xfade=transition={args.transicao}:duration={td}:offset={off:.3f}[xv{k}]")
-            f.append(f"{cur_a}{alab[k]}acrossfade=d={td}[xa{k}]")
-            cur_v, cur_a = f"[xv{k}]", f"[xa{k}]"
-            off += (pecas[k]["b"] - pecas[k]["a"]) / vel
-        dur_total = off
-        f.append(f"{cur_v}null[vc]"); f.append(f"{cur_a}anull[ac]")
+    if com_video:
+        f.append("".join(v + a for v, a in zip(vlab, alab)) + f"concat=n={n}:v=1:a=1[vc][ac]")
     else:
-        if com_video:
-            f.append("".join(v + a for v, a in zip(vlab, alab)) + f"concat=n={n}:v=1:a=1[vc][ac]")
-        else:
-            f.append("".join(alab) + f"concat=n={n}:v=0:a=1[ac]")
+        f.append("".join(alab) + f"concat=n={n}:v=0:a=1[ac]")
+
+    vin = com_video and args.vinheta
+    tot = dur_total + (VIN_DUR - VIN_SOBRE if vin else 0)
 
     # áudio: voz + música com ducking
+    f.append(f"[ac]apad=whole_dur={tot:.4f}[acp]")
     if args.musica and musica_seg is not None:
         mi = extra; extra += 1
-        entradas += ["-stream_loop", "-1", "-ss", str(musica_seg), "-i", args.musica]
-        fo = max(0, dur_total - 0.8)
-        f.append(f"[{mi}:a]atrim=0:{dur_total:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,"
-                 f"volume={args.vol_musica},afade=t=out:st={fo:.3f}:d=0.8[mus]")
+        entradas += ["-stream_loop", "-1", "-ss", f"{musica_seg:.3f}", "-i", args.musica]
+        fo = max(0, tot - 0.9)
+        f.append(f"[{mi}:a]atrim=0:{tot:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,"
+                 f"volume={args.vol_musica},afade=t=out:st={fo:.3f}:d=0.9[mus]")
         if args.mudo:
-            f.append("[ac]anullsink"); f.append("[mus]anull[amix]")
+            f.append("[acp]anullsink"); f.append("[mus]anull[amix]")
         else:
-            f.append("[ac]asplit=2[voz][sc]")
+            f.append("[acp]asplit=2[voz][sc]")
             f.append("[mus][sc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[musd]")
-            f.append(f"[voz][musd]amix=inputs=2:duration=first:normalize=0[amix]")
+            f.append("[voz][musd]amix=inputs=2:duration=first:normalize=0[amix]")
     else:
-        f.append("[ac]anull[amix]")
+        f.append("[acp]anull[amix]")
     f.append("[amix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
 
-    if com_video:
-        v = "[vc]"
-        f.append(f"{v}null{cor_filtro(args)}[vg]"); v = "[vg]"
-        if args.ass:
-            esc = args.ass.replace(":", "\\:").replace("'", "\\'")
-            f.append(f"{v}ass='{esc}':fontsdir='{FONTES}'[vs]"); v = "[vs]"
-        if args.assinatura != "nenhuma":
-            png = SELO if args.assinatura == "selo" else LOGO
-            lw = 210 if args.assinatura == "selo" else 150
-            li = extra; extra += 1
-            entradas += ["-loop", "1", "-i", png]
-            f.append(f"[{li}:v]scale={lw}:-1,format=rgba,colorchannelmixer=aa=0.92[lg]")
-            f.append(f"{v}[lg]overlay=(W-w)/2:H-h-{args.assinatura_y}:shortest=1[vl]"); v = "[vl]"
-        if args.cartela:
-            ci = extra; extra += 1
-            entradas += ["-loop", "1", "-t", "1.6", "-i", CARTELA]
-            f.append(f"[{ci}:v]scale={W}:{H},fps={FPS},settb=1/{FPS},format=yuv420p,setsar=1[cv]")
-            f.append(f"{v}fps={FPS},settb=1/{FPS}[vpre]"); v = "[vpre]"
-            f.append(f"{v}[cv]xfade=transition=fade:duration=0.35:offset={dur_total - 0.35:.3f}[vfin]"); v = "[vfin]"
-            f.append(f"[aout]apad=pad_dur=1.6[aout2]")
-            dur_total += 1.25
-            return entradas, f, v, "[aout2]", dur_total
-        return entradas, f, v, "[aout]", dur_total
-    return entradas, f, None, "[aout]", dur_total
+    if not com_video:
+        return entradas, f, None, "[aout]", dur_total
+
+    v = "[vc]"
+    f.append(f"{v}null{cor_filtro(args)}[vg]"); v = "[vg]"
+    if args.ass:
+        esc = args.ass.replace(":", "\\:").replace("'", "\\'")
+        f.append(f"{v}ass='{esc}':fontsdir='{FONTES}'[vs]"); v = "[vs]"
+    if args.assinatura != "nenhuma":
+        png = SELO if args.assinatura == "selo" else LOGO
+        lw = 210 if args.assinatura == "selo" else 150
+        li = extra; extra += 1
+        entradas += ["-loop", "1", "-framerate", str(FPS), "-i", png]
+        f.append(f"[{li}:v]scale={lw}:-1,format=rgba,colorchannelmixer=aa=0.92[lg]")
+        f.append(f"{v}[lg]overlay=(W-w)/2:H-h-{args.assinatura_y}:shortest=1[vl]"); v = "[vl]"
+    if vin:
+        vi = extra; extra += 1
+        entradas += ["-i", VINHETA]
+        off = dur_total - VIN_SOBRE
+        f.append(f"{v}tpad=stop_mode=clone:stop_duration={VIN_DUR:.3f}[vp]")
+        f.append(f"[{vi}:v]format=rgba,setpts=PTS-STARTPTS+{off:.4f}/TB[vn]")
+        f.append(f"[vp][vn]overlay=0:0:eof_action=pass,format=yuv420p[vfin]"); v = "[vfin]"
+    return entradas, f, v, "[aout]", tot
 
 
 def atempo_chain(v):
@@ -338,9 +436,23 @@ def pontos_divisao(dur, maxd, palavras):
     return cortes
 
 
+def preparar_foto(path, tmp):
+    """HEIC/WEBP/JPG do iPhone -> JPG na orientação certa."""
+    from PIL import Image, ImageOps
+    try:
+        import pillow_heif
+        pillow_heif.register_heif_opener()
+    except ImportError:
+        pass
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    out = os.path.join(tmp, f"foto{abs(hash(path))}.jpg")
+    im.save(out, quality=95)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Story Maker (Quero+)")
-    ap.add_argument("clipes", nargs="+")
+    ap.add_argument("clipes", nargs="+", help="vídeos e/ou fotos, na ordem")
     ap.add_argument("-o", "--saida", required=True)
     ap.add_argument("--inicio", help="corta o começo: começa em S segundos (ex.: 1.2)")
     ap.add_argument("--fim", help="termina em S segundos do clipe (ex.: 14)")
@@ -354,16 +466,19 @@ def main():
     ap.add_argument("--apoio", help="linha de apoio amarela abaixo do texto (ex.: '2 e 3 de dezembro')")
     ap.add_argument("--texto-tempo", default=None, help="janela do texto, ex.: 0-3 (padrão: vídeo todo)")
     ap.add_argument("--musica")
-    ap.add_argument("--musica-inicio", type=float, default=0.0)
+    ap.add_argument("--musica-inicio", default=None, help="segundos ou 'auto' (trecho mais forte)")
     ap.add_argument("--vol-musica", type=float, default=None)
     ap.add_argument("--mudo", action="store_true", help="tira o áudio original")
-    ap.add_argument("--transicao", nargs="?", const="fade", default=None,
-                    help="transição entre clipes (fade, smoothleft, smoothup, circleopen...)")
+    ap.add_argument("--transicao", default=None,
+                    help="mix (variado, padrão com 2+ arquivos) | rampa | whip | zoom | flash | corte")
     ap.add_argument("--aftermovie", action="store_true", help="cortes rápidos no ritmo (na batida se tiver música)")
     ap.add_argument("--corte", type=float, default=0.7, help="duração de cada corte no aftermovie sem música")
+    ap.add_argument("--foto-dur", type=float, default=2.0, help="tempo de cada foto fora do aftermovie")
+    ap.add_argument("--abertura", choices=["strobe"], help="abre com flashes P&B rápidos (0,1 s cada)")
     ap.add_argument("--assinatura", choices=["selo", "logo", "nenhuma"], default="selo")
     ap.add_argument("--assinatura-y", type=int, default=300, help="distância da assinatura até a base")
-    ap.add_argument("--cartela", action="store_true", help="fecha com a cartela do evento (1,6 s)")
+    ap.add_argument("--vinheta", "--cartela", dest="vinheta", action="store_true",
+                    help="fecha com a vinheta animada do evento (colunas de luz + selo)")
     ap.add_argument("--cor", choices=["leve", "nenhuma"], default="leve")
     ap.add_argument("--lut", help="arquivo .cube (substitui a cor leve)")
     ap.add_argument("--max", type=float, default=15, help="divide em partes de até S segundos (0 = não divide)")
@@ -373,37 +488,61 @@ def main():
     args = ap.parse_args()
     args.ass = None
 
+    tmp = tempfile.mkdtemp(prefix="story-")
     fontes_info = []
     for c in args.clipes:
-        d, a = probe(c)
-        fontes_info.append((c, d, a))
+        if os.path.splitext(c)[1].lower() in FOTO_EXT:
+            fontes_info.append((preparar_foto(c, tmp), None, False, True))
+        else:
+            d, a = probe(c)
+            fontes_info.append((c, d, a, False))
+    tem_fala = any(x[2] for x in fontes_info) and not args.mudo and not args.aftermovie
+    vel = args.vel
 
     ini = parse_tempo(args.inicio) or 0.0
     pecas = []
     if args.aftermovie:
         args.mudo = args.mudo or bool(args.musica)
         alvo = args.duracao or min(args.max or 15, 15)
+        if args.vinheta:
+            alvo -= VIN_DUR - VIN_SOBRE
         if args.musica:
+            if args.musica_inicio in (None, "auto"):
+                args.musica_inicio = melhor_trecho(args.musica, alvo + 3)
+            args.musica_inicio = float(args.musica_inicio)
             bts, per = batidas(args.musica, args.musica_inicio, alvo + 5)
             passo = 1 if per >= 0.42 else 2
             cortes = [b for b in bts[::passo] if b <= alvo + 0.01]
-            if bts and bts[0] > 0.05:
+            if bts and bts[0] > 0.02:
                 args.musica_inicio += bts[0]; cortes = [c - bts[0] for c in cortes]
-            durs = [cortes[i + 1] - cortes[i] for i in range(len(cortes) - 1)] or [args.corte]
         else:
-            durs = [args.corte] * int(alvo / args.corte)
-        # cada clipe entrega fatias seguidas do miolo (15%–85%)
-        pos = [d * 0.15 for _, d, _ in fontes_info]
+            cortes = [i * args.corte for i in range(int(alvo / args.corte) + 1)]
+        # durações em quadros inteiros, sem acumular erro
+        qs = [round(c * FPS) for c in cortes]
+        durs = [(qs[i + 1] - qs[i]) / FPS for i in range(len(qs) - 1)] or [args.corte]
+        pos = [(d or 0) * 0.15 for _, d, _, _ in fontes_info]
+        usadas, nxt = set(), 0
+        tem_video = any(x[1] for x in fontes_info)
         for k, d in enumerate(durs):
-            si = k % len(fontes_info)
-            fim_util = fontes_info[si][1] * 0.85
-            if pos[si] + d > fim_util:
-                pos[si] = fontes_info[si][1] * 0.15
-            a = pos[si]; b = min(a + d, fontes_info[si][1] - 0.05)
-            pecas.append(dict(src=si, a=a, b=b, zoom=1.0)); pos[si] = b + d * 1.5
+            # na ordem dos arquivos; cada foto entra uma vez só
+            for _ in range(len(fontes_info)):
+                si = nxt % len(fontes_info); nxt += 1
+                if fontes_info[si][1] is not None or si not in usadas or not tem_video:
+                    break
+            dsrc = fontes_info[si][1]
+            if dsrc is None:
+                usadas.add(si)
+                pecas.append(dict(src=si, a=0.0, d=d, vel=1.0)); continue
+            need = d * vel + 0.6  # folga para a rampa (consome mais fonte)
+            if pos[si] + need > dsrc * 0.9:
+                pos[si] = dsrc * 0.1
+            a = min(pos[si], max(0, dsrc - need))
+            pecas.append(dict(src=si, a=a, d=d, vel=vel)); pos[si] = a + need + d
         args.max = 0
     else:
-        for si, (src, d, _) in enumerate(fontes_info):
+        for si, (src, d, aud, foto) in enumerate(fontes_info):
+            if foto:
+                pecas.append(dict(src=si, a=0.0, d=qf(args.foto_dur), vel=1.0)); continue
             a = ini if si == 0 else 0.0
             b = d
             if si == len(fontes_info) - 1:
@@ -411,19 +550,51 @@ def main():
                     b = parse_tempo(args.fim)
                 b = b - args.tira_fim
             b = min(b, d)
-            trechos = falas(src, a, b) if args.silencio and fontes_info[si][2] else [(a, b)]
+            trechos = falas(src, a, b) if args.silencio and aud else [(a, b)]
             for t0, t1 in trechos:
-                pecas.append(dict(src=si, a=t0, b=t1))
+                pecas.append(dict(src=si, a=t0, d=qf((t1 - t0) / vel), vel=vel))
         if args.zoom:
             for k, p in enumerate(pecas):
                 p["zoom"] = 1.12 if k % 2 else 1.0
+
+    # abertura strobe: 6 flashes P&B de 0,1 s (no aftermovie ocupam a 1ª batida)
+    if args.abertura == "strobe":
+        nflash = 6
+        if args.aftermovie and pecas:
+            nflash = max(3, round(pecas[0]["d"] / 0.1)); pecas.pop(0)
+        fl = []
+        for i in range(nflash):
+            si = (i * 7 + 3) % len(fontes_info)
+            dsrc = fontes_info[si][1]
+            a = 0.0 if dsrc is None else dsrc * (0.2 + 0.6 * ((i * 0.37) % 1))
+            fl.append(dict(src=si, a=a, d=3 / FPS, vel=1.0, bw=True))
+        pecas = fl + pecas
+
+    # transições
+    modo = args.transicao or ("mix" if (args.aftermovie or len(fontes_info) > 1) else None)
+    if modo and modo != "corte":
+        rampa_ok = not tem_fala
+        seq = MIX if rampa_ok else MIX_FALA
+        j = 0
+        for k in range(len(pecas) - 1):
+            a_, b_ = pecas[k], pecas[k + 1]
+            if a_.get("bw") or (tem_fala and a_["src"] == b_["src"]):
+                continue  # dentro do strobe ou corte de silêncio: seco
+            t = seq[j % len(seq)] if modo == "mix" else modo
+            j += 1
+            if t == "rampa" and (not rampa_ok or fontes_info[a_["src"]][3] or fontes_info[b_["src"]][3]):
+                t = "whip"
+            if t != "corte":
+                a_["tout"] = t; b_["tin"] = t
+
     if args.vol_musica is None:
         args.vol_musica = 0.9 if args.mudo or args.aftermovie else 0.22
+    if args.musica and args.musica_inicio in (None, "auto"):
+        args.musica_inicio = melhor_trecho(args.musica, sum(p["d"] for p in pecas) + 3)
+    args.musica_inicio = float(args.musica_inicio or 0.0)
 
-    tmp = tempfile.mkdtemp(prefix="story-")
     palavras = []
     try:
-        # 1) legenda: renderiza só o áudio montado e transcreve
         if args.legenda or args.texto:
             ass_lines = []
             if args.legenda:
@@ -434,7 +605,7 @@ def main():
                 palavras = transcrever(wav, args.modelo)
                 ass_lines += eventos_legenda(palavras, not args.sem_caixa_alta)
             if args.texto:
-                _, _, _, _, dur = montar(args, pecas, fontes_info, com_video=False)
+                dur = sum(p["d"] for p in pecas)
                 if args.texto_tempo:
                     t0, t1 = [float(x) for x in args.texto_tempo.split("-")]
                 else:
@@ -447,10 +618,9 @@ def main():
                 with open(os.path.splitext(args.saida)[0] + ".txt", "w", encoding="utf-8") as fh:
                     fh.write(" ".join(w[2] for w in palavras) + "\n")
 
-        # 2) render final
         entradas, f, vout, aout, dur = montar(args, pecas, fontes_info, com_video=True,
                                               musica_seg=args.musica_inicio if args.musica else None)
-        cortes = pontos_divisao(dur, args.max, palavras)
+        cortes = pontos_divisao(dur, args.max, palavras) if not args.vinheta else []
         enc = ["-c:v", "libx264", "-preset", "ultrafast" if args.rapido else "veryfast", "-crf", "19",
                "-maxrate", "14M", "-bufsize", "28M", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
                "-r", str(FPS), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
@@ -458,8 +628,8 @@ def main():
         if cortes:
             enc += ["-force_key_frames", ",".join(str(c) for c in cortes)]
         alvo = args.saida if not cortes else os.path.join(tmp, "inteiro.mp4")
-        sh(["ffmpeg", "-y", "-v", "error"] + entradas + ["-filter_complex", ";".join(f),
-            "-map", vout, "-map", aout] + enc + [alvo])
+        sh(["ffmpeg", "-y", "-v", "error", "-filter_complex_threads", "4"] + entradas
+           + ["-filter_complex", ";".join(f), "-map", vout, "-map", aout] + enc + [alvo])
         saidas = [args.saida]
         if cortes:
             base, ext = os.path.splitext(args.saida)
@@ -467,11 +637,15 @@ def main():
             sh(["ffmpeg", "-y", "-v", "error", "-i", alvo, "-c", "copy", "-map", "0", "-f", "segment",
                 "-segment_times", ",".join(str(c) for c in cortes), "-reset_timestamps", "1",
                 "-segment_start_number", "1", "-segment_format_options", "movflags=+faststart", padrao])
-            saidas = sorted(x for x in (os.path.join(os.path.dirname(base) or ".", n) for n in os.listdir(os.path.dirname(base) or "."))
-                            if re.match(re.escape(os.path.basename(base)) + r"-parte\d+" + re.escape(ext) + "$", os.path.basename(x)))
-        for s in saidas:
-            d, _ = probe(s)
-            print(f"OK {s}  {d:.1f}s  {os.path.getsize(s) / 1e6:.1f} MB")
+            pasta = os.path.dirname(base) or "."
+            saidas = sorted(os.path.join(pasta, n) for n in os.listdir(pasta)
+                            if re.match(re.escape(os.path.basename(base)) + r"-parte\d+" + re.escape(ext) + "$", n))
+        trans = [p.get("tout") for p in pecas if p.get("tout")]
+        if trans:
+            print("transições:", " ".join(trans))
+        for s_ in saidas:
+            d_, _ = probe(s_)
+            print(f"OK {s_}  {d_:.1f}s  {os.path.getsize(s_) / 1e6:.1f} MB")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
