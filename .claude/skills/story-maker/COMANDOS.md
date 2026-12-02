@@ -18,3 +18,9 @@ Mande o vídeo (no chat ou na pasta "01 Brutos" do Drive) e escreva um destes:
 - **manda pro Drive** → sobe em "02 Finalizados" (já é o padrão)
 
 Dá pra combinar: "story com legenda, acelera 1.2, música 2".
+
+## Estilos (eu vario sozinho; peça um se quiser)
+- **energia** · **cinema** · **metrônomo** · **elegante** · **colunas** · **destaque**
+- Com fala: **legenda destacada** · **legenda discreta** · **cinema**
+- **capítulo: 14h Credenciamento** → cartão do momento do dia
+- **nome: Ana Souza, Diretora comercial** → nome e cargo na tela

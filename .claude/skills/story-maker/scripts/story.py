@@ -198,6 +198,11 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Legenda,Ubuntu,74,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},-1,0,0,0,100,100,0,0,1,0,3,2,90,90,470,1
 Style: Titulo,Ubuntu Light,78,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,2,8,90,90,330,1
 Style: Apoio,Ubuntu Medium,40,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,2,8,90,90,300,1
+Style: Discreta,Ubuntu Medium,46,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,2,2,120,120,520,1
+Style: CapRotulo,Ubuntu Medium,44,{AMARELO},{AMARELO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,9,0,1,0,2,5,90,90,0,1
+Style: CapTitulo,Ubuntu Light,96,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,3,5,90,90,0,1
+Style: Nome,Ubuntu,52,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},-1,0,0,0,100,100,0,0,1,0,2,7,0,0,0,1
+Style: Cargo,Ubuntu Medium,34,{BRILHO},{BRILHO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,2,0,1,0,2,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -221,6 +226,46 @@ def eventos_legenda(palavras, caixa_alta=True):
     return linhas
 
 
+def eventos_discreta(palavras):
+    """Legenda pequena, frase inteira, sem destaque (estilo vlog / ref TikTok Awards)."""
+    linhas = []
+    gs = grupos(palavras, maxp=7, maxc=34)
+    for gi, g in enumerate(gs):
+        fim = g[-1][1] + 0.2
+        if gi + 1 < len(gs):
+            fim = min(fim, gs[gi + 1][0][0])
+        txt = ass_esc(" ".join(w[2] for w in g))
+        linhas.append(f"Dialogue: 1,{ass_tempo(g[0][0])},{ass_tempo(fim)},Discreta,,0,0,0,,{{\\fad(80,80)}}{txt}")
+    return linhas
+
+
+def evento_capitulo(cap, ini=0.15, fim=2.4):
+    """'14h|Credenciamento' -> rótulo amarelo espaçado + título grande (capítulo do dia)."""
+    rot, _, tit = cap.partition("|")
+    if not tit:
+        rot, tit = "", rot
+    out = []
+    if rot:
+        out.append(f"Dialogue: 3,{ass_tempo(ini)},{ass_tempo(fim)},CapRotulo,,0,0,0,,"
+                   f"{{\\fad(200,250)\\pos(540,850)}}{ass_esc(rot).upper()}")
+    out.append(f"Dialogue: 3,{ass_tempo(ini + 0.12)},{ass_tempo(fim)},CapTitulo,,0,0,0,,"
+               f"{{\\fad(250,250)\\move(540,975,540,945,0,350)}}{ass_esc(tit)}")
+    return out
+
+
+def evento_nome(nome, ini, fim):
+    """'Fulano|Diretor comercial' -> nome + cargo com barra amarela, canto inferior esquerdo."""
+    n, _, c = nome.partition("|")
+    x, y = 120, 1180
+    out = [f"Dialogue: 3,{ass_tempo(ini)},{ass_tempo(fim)},Nome,,0,0,0,,"
+           f"{{\\fad(200,200)\\move({x - 30},{y},{x},{y},0,300)}}{ass_esc(n)}",
+           f"Dialogue: 3,{ass_tempo(ini + 0.1)},{ass_tempo(fim)},Cargo,,0,0,0,,"
+           f"{{\\fad(200,200)\\move({x - 30},{y + 66},{x},{y + 66},0,300)}}{ass_esc(c).upper()}",
+           f"Dialogue: 3,{ass_tempo(ini)},{ass_tempo(fim)},Cargo,,0,0,0,,"
+           f"{{\\fad(150,200)\\pos({x - 34},{y + 6})\\c{AMARELO}\\p1}}m 0 0 l 8 0 8 104 0 104{{\\p0}}"]
+    return out
+
+
 def evento_titulo(texto, ini, fim, apoio=None):
     """'Cada líder é uma *luz*' -> Ubuntu Light com o trecho *entre asteriscos* em Ubuntu Bold verde."""
     t = ass_esc(texto)
@@ -241,13 +286,31 @@ def cor_filtro(args):
         return f",lut3d=file='{args.lut}':interp=tetrahedral"
     if args.cor == "nenhuma":
         return ""
-    # leve: contraste/saturação discretos, sombra puxando de leve pro verde-noite, sem exagero
-    return ",eq=contrast=1.05:saturation=1.07:gamma=0.98,colorbalance=rs=-0.02:gs=0.015:bs=0.005:rh=0.02:bh=-0.015"
+    return CORES.get(args.cor, CORES["leve"])
+
+
+# Tratamentos de cor (todos discretos)
+CORES = {
+    # leve: contraste/saturação discretos, sombra puxando de leve pro verde-noite
+    "leve": ",eq=contrast=1.05:saturation=1.07:gamma=0.98,colorbalance=rs=-0.02:gs=0.015:bs=0.005:rh=0.02:bh=-0.015",
+    # quente: cinema noturno (refs By The Way / Baile)
+    "quente": ",eq=contrast=1.07:saturation=1.03:gamma=0.97,colorbalance=rs=0.03:bs=-0.03:rm=0.02:bm=-0.02:rh=0.03:bh=-0.03",
+    # fria: institucional limpo (refs Psychiatry / Creative Conf)
+    "fria": ",eq=contrast=1.04:saturation=0.95:brightness=0.01,colorbalance=rs=-0.03:bs=0.03:rh=-0.02:bh=0.02",
+    # contraste: energia, preto mais denso e verde da ID nas sombras
+    "contraste": ",eq=contrast=1.12:saturation=1.1:gamma=0.95,colorbalance=gs=0.02:bs=0.01",
+    "pb": ",hue=s=0,eq=contrast=1.15:gamma=0.97",
+}
 
 
 
-FX = ("whip", "zoom", "flash")
-MIX = ["rampa", "corte", "whip", "corte", "zoom", "rampa", "corte", "flash", "corte", "whip"]
+FX = ("whip", "zoom", "flash", "preto")
+SEQS = {
+    "mix": ["rampa", "corte", "whip", "corte", "zoom", "rampa", "corte", "flash", "corte", "whip"],
+    "suave": ["preto", "corte", "corte", "preto", "corte"],            # cinema: mergulho no preto
+    "seco": ["corte", "corte", "whip", "corte", "corte", "zoom"],      # metrônomo institucional
+    "flashes": ["flash", "corte", "corte", "flash", "corte", "rampa"],  # elegante / cerimônia
+}
 MIX_FALA = ["whip", "zoom", "flash", "whip"]
 HF = 5 / FPS          # duração de cada lado da transição (5 quadros)
 RP = 4 / FPS          # cada degrau da rampa de aceleração (4 quadros)
@@ -287,11 +350,34 @@ def fx_chain(fx, n):
     if fx == "zoom_in":
         return (f",zoompan=z='1.5-0.5*pow(on/{n},0.5)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}"
                 ",gblur=sigma=3")
+    if fx == "preto_out":
+        return f",fade=t=out:st={HF * 0.2:.4f}:d={HF * 0.8:.4f}:color=0x040A08"
+    if fx == "preto_in":
+        return f",fade=t=in:st=0:d={HF * 0.9:.4f}:color=0x040A08"
     if fx == "flash_out":
         return f",fade=t=out:st={HF * 0.55:.4f}:d={HF * 0.45:.4f}:color=0xEAFBF3"
     if fx == "flash_in":
         return f",fade=t=in:st=0:d={HF * 0.6:.4f}:color=0xEAFBF3"
     return ""
+
+
+def colunas_chain(k, p, fontes_info):
+    """Três colunas de vídeo (eco das colunas de luz da ID) entrando em sequência, alternando cima/baixo."""
+    d = p["d"]; nfr = max(1, round(d * FPS))
+    cw, gap = 352, 12
+    f = [f"color=c=0x040A08:s={W}x{H}:r={FPS}:d={d + 0.5:.3f},format=yuv420p[cbg{k}]"]
+    cur = f"[cbg{k}]"
+    for i, (si, a) in enumerate(p["colunas"]):
+        f.append(f"[{si}:v]trim=start={a:.4f}:end={a + d + 0.2:.4f},setpts=PTS-STARTPTS,"
+                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},crop={cw}:{H}:{(W - cw) // 2}:0,"
+                 f"fps={FPS},tpad=stop_mode=clone:stop_duration=1,format=yuv420p[cc{k}_{i}]")
+        sinal = "-" if i % 2 == 0 else ""
+        t0 = 0.12 * i
+        y = f"{sinal}{H}*pow(min(1,max(0,1-(t-{t0:.2f})/0.32)),3)"
+        f.append(f"{cur}[cc{k}_{i}]overlay=x={i * (cw + gap)}:y='{y}':eof_action=pass[co{k}_{i}]")
+        cur = f"[co{k}_{i}]"
+    f.append(f"{cur}trim=end_frame={nfr},setpts=PTS-STARTPTS,settb=1/{FPS},setsar=1,format=yuv420p[v{k}]")
+    return f
 
 
 def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
@@ -306,7 +392,10 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
         si = p["src"]
         _, _, has_audio, foto = fontes_info[si]
         d = p["d"]
-        if com_video:
+        if com_video and p.get("colunas"):
+            f += colunas_chain(k, p, fontes_info)
+            vlab.append(f"[v{k}]")
+        if com_video and not p.get("colunas"):
             subs, cons, quadro0 = [], 0.0, 0
             ntot = max(1, round(d * FPS))
             if foto:
@@ -324,6 +413,8 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     s0 = p["a"] + cons
                     s1 = s0 + out * sp
                     cons += out * sp
+                    if p.get("freeze"):
+                        s1 = s0 + 1.5 / FPS
                     c = f"[{si}:v]trim=start={s0:.4f}:end={s1:.4f},setpts=(PTS-STARTPTS)/{sp:.4f}"
                     if mult > 2:
                         c += f",tmix=frames={int(min(6, mult))}"
@@ -331,8 +422,13 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     z = p.get("zoom", 1.0)
                     if z != 1.0:
                         c += f",crop={int(W / z) // 2 * 2}:{int(H / z) // 2 * 2},scale={W}:{H}:flags=lanczos"
-                c += (f",fps={FPS},tpad=stop_mode=clone:stop_duration=1,trim=end_frame={nfr},setpts=PTS-STARTPTS"
-                      f",settb=1/{FPS},setsar=1" + fx_chain(fx, max(1, nfr - 1)))
+                c += (f",fps={FPS},tpad=stop_mode=clone:stop_duration={max(1, d + 1):.1f},trim=end_frame={nfr},"
+                      f"setpts=PTS-STARTPTS,settb=1/{FPS},setsar=1")
+                if (p.get("push") or p.get("freeze")) and fx is None and not foto:
+                    amp = 0.07 if p.get("freeze") else 0.05
+                    c += (f",scale={int(W * 1.25)}:{int(H * 1.25)},zoompan=z='1+{amp}*({quadro0}+on)/{ntot}'"
+                          f":x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}")
+                c += fx_chain(fx, max(1, nfr - 1))
                 if p.get("bw"):
                     c += ",hue=s=0,eq=contrast=1.15"
                 c += ",format=yuv420p"
@@ -397,6 +493,9 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
 
     v = "[vc]"
     f.append(f"{v}null{cor_filtro(args)}[vg]"); v = "[vg]"
+    if getattr(args, "cinema", False):
+        f.append(f"{v}drawbox=x=0:y=0:w={W}:h=250:color=0x040A08:t=fill,"
+                 f"drawbox=x=0:y={H - 250}:w={W}:h=250:color=0x040A08:t=fill[vcb]"); v = "[vcb]"
     if args.ass:
         esc = args.ass.replace(":", "\\:").replace("'", "\\'")
         f.append(f"{v}ass='{esc}':fontsdir='{FONTES}'[vs]"); v = "[vs]"
@@ -445,6 +544,41 @@ def pontos_divisao(dur, maxd, palavras):
     return cortes
 
 
+# Estilos de edição (para os stories do dia não saírem iguais). Só preenchem o que não foi pedido.
+ESTILOS = {   # sem fala (aftermovie / b-roll com música)
+    "energia":   dict(ritmo="batida", transicao="mix", abertura="strobe", cor="contraste"),
+    "cinema":    dict(ritmo="meia", transicao="suave", push=True, cinema=True, cor="quente"),
+    "metronomo": dict(ritmo="fixo", corte=1.0, transicao="seco", push=True, cor="fria"),
+    "elegante":  dict(ritmo="meia", transicao="flashes", pb_inicio=True, cor="leve"),
+    "colunas":   dict(ritmo="batida", transicao="mix", colunas=True, cor="leve"),
+    "destaque":  dict(ritmo="meia", transicao="mix", freeze=True, cor="contraste"),
+}
+ESTILOS_FALA = {   # com fala (depoimento, palestrante, bastidor)
+    "palavra":  dict(legenda_estilo="palavra", zoom=True, cor="leve"),
+    "discreta": dict(legenda_estilo="discreta", push=True, cor="fria"),
+    "cinema":   dict(legenda_estilo="discreta", cinema=True, push=True, cor="quente"),
+}
+HIST = os.path.join(SKILL, "historico.json")
+
+
+def escolher_estilo(tipo, nomes):
+    """Rodízio: o próximo estilo que não foi usado nos últimos stories do mesmo tipo."""
+    try:
+        h = json.load(open(HIST))
+    except Exception:
+        h = {}
+    ult = h.get(tipo, [])
+    janela = max(1, min(len(nomes) - 1, 3))
+    ordem = sorted(nomes, key=lambda n: (n in ult[-janela:], ult.index(n) if n in ult else -1))
+    e = ordem[0]
+    h[tipo] = (ult + [e])[-10:]
+    try:
+        json.dump(h, open(HIST, "w"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    return e
+
+
 def preparar_foto(path, tmp):
     """HEIC/WEBP/JPG do iPhone -> JPG na orientação certa."""
     from PIL import Image, ImageOps
@@ -479,16 +613,26 @@ def main():
     ap.add_argument("--vol-musica", type=float, default=None)
     ap.add_argument("--mudo", action="store_true", help="tira o áudio original")
     ap.add_argument("--transicao", default=None,
-                    help="mix (variado, padrão com 2+ arquivos) | rampa | whip | zoom | flash | corte")
+                    help="mix | suave | seco | flashes (sequências) ou rampa | whip | zoom | flash | preto | corte")
+    ap.add_argument("--estilo", default="auto",
+                    help="auto (rodízio) | energia | cinema | metronomo | elegante | colunas | destaque "
+                         "| fala: palavra | discreta | cinema | nenhum")
+    ap.add_argument("--ritmo", choices=["batida", "meia", "fixo"], help="corte a cada batida, a cada 2, ou fixo")
+    ap.add_argument("--legenda-estilo", choices=["palavra", "discreta"], default=None)
+    ap.add_argument("--capitulo", help="cartão de momento no início, ex.: '14h|Credenciamento'")
+    ap.add_argument("--nome", help="nome na tela, ex.: 'Fulano|Diretor comercial'")
+    ap.add_argument("--nome-tempo", help="janela do nome, ex.: 1-4")
+    ap.add_argument("--cinema", action="store_true", help="faixas pretas em cima e embaixo")
+    ap.add_argument("--push", action="store_true", help="aproximação lenta em cada plano")
     ap.add_argument("--aftermovie", action="store_true", help="cortes rápidos no ritmo (na batida se tiver música)")
-    ap.add_argument("--corte", type=float, default=0.7, help="duração de cada corte no aftermovie sem música")
+    ap.add_argument("--corte", type=float, default=None, help="duração de cada corte no aftermovie sem música")
     ap.add_argument("--foto-dur", type=float, default=2.0, help="tempo de cada foto fora do aftermovie")
     ap.add_argument("--abertura", choices=["strobe"], help="abre com flashes P&B rápidos (0,1 s cada)")
     ap.add_argument("--assinatura", choices=["selo", "logo", "nenhuma"], default="selo")
     ap.add_argument("--assinatura-y", type=int, default=300, help="distância da assinatura até a base")
     ap.add_argument("--vinheta", "--cartela", dest="vinheta", action="store_true",
                     help="fecha com a vinheta animada do evento (colunas de luz + selo)")
-    ap.add_argument("--cor", choices=["leve", "nenhuma"], default="leve")
+    ap.add_argument("--cor", choices=["leve", "quente", "fria", "contraste", "pb", "nenhuma"], default=None)
     ap.add_argument("--lut", help="arquivo .cube (substitui a cor leve)")
     ap.add_argument("--max", type=float, default=15, help="divide em partes de até S segundos (0 = não divide)")
     ap.add_argument("--duracao", type=float, help="duração alvo do aftermovie")
@@ -508,6 +652,24 @@ def main():
     tem_fala = any(x[2] for x in fontes_info) and not args.mudo and not args.aftermovie
     vel = args.vel
 
+    # estilo: preenche só o que não foi pedido explicitamente
+    args.pb_inicio = args.colunas = args.freeze = False
+    sem_fala = args.aftermovie or not tem_fala
+    tabela = ESTILOS if args.aftermovie else ESTILOS_FALA
+    estilo = None
+    if args.estilo == "auto":
+        estilo = escolher_estilo("aftermovie" if args.aftermovie else "fala", list(tabela))
+    elif args.estilo in tabela:
+        estilo = args.estilo
+    for kk, vv in (tabela.get(estilo, {}) if estilo else {}).items():
+        if getattr(args, kk, None) in (None, False):
+            setattr(args, kk, vv)
+    args.cor = args.cor or "leve"
+    args.ritmo = args.ritmo or "batida"
+    args.legenda_estilo = args.legenda_estilo or "palavra"
+    if args.corte is None:
+        args.corte = {"batida": 0.6, "meia": 1.2, "fixo": 1.0}[args.ritmo]
+
     ini = parse_tempo(args.inicio) or 0.0
     pecas = []
     if args.aftermovie:
@@ -518,7 +680,10 @@ def main():
                 args.musica_inicio = melhor_trecho(args.musica, alvo + 3)
             args.musica_inicio = float(args.musica_inicio)
             bts, per = batidas(args.musica, args.musica_inicio, alvo + 5)
-            passo = 1 if per >= 0.42 else 2
+            if args.ritmo == "fixo":
+                passo = max(1, round(args.corte / per))
+            else:
+                passo = (1 if per >= 0.42 else 2) * (2 if args.ritmo == "meia" else 1)
             cortes = [b for b in bts[::passo] if b <= alvo + 0.01]
             if bts and bts[0] > 0.02:
                 args.musica_inicio += bts[0]; cortes = [c - bts[0] for c in cortes]
@@ -564,6 +729,25 @@ def main():
             for k, p in enumerate(pecas):
                 p["zoom"] = 1.12 if k % 2 else 1.0
 
+    if args.push:
+        for p in pecas:
+            p["push"] = True
+    if args.pb_inicio:
+        for p in pecas[: max(2, int(len(pecas) * 0.35))]:
+            p["bw"] = True
+    if args.colunas and args.aftermovie and len(pecas) > 2:
+        # junta as primeiras batidas num bloco de 3 colunas de vídeo (>= 1,2 s)
+        d0, n0 = 0.0, 0
+        while n0 < len(pecas) - 1 and d0 < 1.2:
+            d0 += pecas[n0]["d"]; n0 += 1
+        vids = [i for i, x in enumerate(fontes_info) if x[1]]
+        cols = []
+        for i in range(3):
+            si = vids[i % len(vids)]
+            dsrc = fontes_info[si][1]
+            cols.append((si, min(dsrc * (0.3 + 0.15 * i), max(0, dsrc - d0 - 0.3))))
+        pecas = [dict(src=cols[0][0], a=cols[0][1], d=d0, vel=1.0, colunas=cols)] + pecas[n0:]
+
     # abertura strobe: 6 flashes P&B de 0,1 s (no aftermovie ocupam a 1ª batida)
     if args.abertura == "strobe":
         nflash = 6
@@ -581,18 +765,34 @@ def main():
     modo = args.transicao or ("mix" if (args.aftermovie or len(fontes_info) > 1) else None)
     if modo and modo != "corte":
         rampa_ok = not tem_fala
-        seq = MIX if rampa_ok else MIX_FALA
+        seq = SEQS.get(modo, SEQS["mix"]) if rampa_ok else MIX_FALA
         j = 0
         for k in range(len(pecas) - 1):
             a_, b_ = pecas[k], pecas[k + 1]
-            if a_.get("bw") or (tem_fala and a_["src"] == b_["src"]):
+            if a_.get("bw") and b_.get("bw"):
+                continue
+            if a_.get("colunas") or (tem_fala and a_["src"] == b_["src"]):
                 continue  # dentro do strobe ou corte de silêncio: seco
-            t = seq[j % len(seq)] if modo == "mix" else modo
+            t = seq[j % len(seq)] if modo in SEQS else modo
             j += 1
             if t == "rampa" and (not rampa_ok or fontes_info[a_["src"]][3] or fontes_info[b_["src"]][3]):
                 t = "whip"
             if t != "corte":
                 a_["tout"] = t; b_["tin"] = t
+
+    # congelado com flash (momento de destaque / palestrante)
+    t_freeze = None
+    if args.freeze and len(pecas) > 3:
+        i = max(1, int(len(pecas) * 0.45))
+        while i < len(pecas) - 1 and (pecas[i].get("bw") or pecas[i].get("colunas")):
+            i += 1
+        pecas[i]["freeze"] = True
+        pecas[i]["d"] = qf(max(pecas[i]["d"], 1.2))
+        pecas[i - 1]["tout"] = pecas[i]["tin"] = "flash"
+        pecas[i]["tout"] = pecas[i + 1]["tin"] = "whip"
+        t_freeze = sum(p["d"] for p in pecas[:i])
+    if estilo:
+        print("estilo:", estilo)
 
     if args.vol_musica is None:
         args.vol_musica = 0.9 if args.mudo or args.aftermovie else 0.22
@@ -607,7 +807,7 @@ def main():
             t += p["d"]
     palavras = []
     try:
-        if args.legenda or args.texto:
+        if args.legenda or args.texto or args.capitulo or args.nome:
             ass_lines = []
             if args.legenda:
                 entradas, f, _, aout, dur = montar(args, pecas, fontes_info, com_video=False)
@@ -615,7 +815,20 @@ def main():
                 sh(["ffmpeg", "-y", "-v", "error"] + entradas + ["-filter_complex", ";".join(f),
                     "-map", aout, "-ac", "1", "-ar", "16000", wav])
                 palavras = transcrever(wav, args.modelo)
-                ass_lines += eventos_legenda(palavras, not args.sem_caixa_alta)
+                if args.legenda_estilo == "discreta":
+                    ass_lines += eventos_discreta(palavras)
+                else:
+                    ass_lines += eventos_legenda(palavras, not args.sem_caixa_alta)
+            if args.capitulo:
+                ass_lines += evento_capitulo(args.capitulo)
+            if args.nome:
+                if args.nome_tempo:
+                    n0, n1 = [float(x) for x in args.nome_tempo.split("-")]
+                elif t_freeze is not None:
+                    n0, n1 = t_freeze + 0.1, t_freeze + 2.2
+                else:
+                    n0, n1 = 0.6, 3.8
+                ass_lines += evento_nome(args.nome, n0, n1)
             if args.texto:
                 dur = sum(p["d"] for p in pecas)
                 if args.texto_tempo:

@@ -81,10 +81,38 @@ Uma única `AskUserQuestion` com até 4 perguntas, opção recomendada primeiro,
 1. Legenda? (sim / não)
 2. Vinheta no fim? (não / sim)
 3. Música? (trilha X das refs / suas músicas / sem música)
-4. Ritmo? (dinâmico: transições + aceleração / calmo: cortes secos)
+4. Estilo? (automático — rodízio / energia / cinema / metrônomo / elegante / colunas / destaque)
 Se o pedido já disser tudo, não perguntar.
 
 Obs.: o script aceita fotos misturadas no vídeo, mas os stories são só vídeo. Edição de fotos é outro fluxo (exemplos a receber).
+
+## Estilos (pra nenhum story sair igual)
+
+`--estilo auto` (padrão) faz rodízio e não repete os últimos estilos do mesmo tipo (`historico.json`). Pode forçar com `--estilo <nome>`; qualquer opção pedida explicitamente vence o estilo.
+
+**Sem fala (aftermovie / b-roll com música)**
+
+| Estilo | Linguagem | Melhor momento | Refs |
+|---|---|---|---|
+| `energia` | corte em toda batida, rampa/chicote/zoom/flash, abre com flashes P&B, cor contraste | abertura do dia, entrada no palco, encerramento | IBEVAR, Creative Conf |
+| `cinema` | corte a cada 2 batidas, mergulho no preto, aproximação lenta, faixas pretas, cor quente | chegada, revelação do espaço, happy hour | By The Way, Baile |
+| `metronomo` | corte cravado ~1 s, quase tudo seco com chicote/zoom pontual, aproximação lenta, cor fria | credenciamento, palestras, plateia | Psychiatry Journey, Flexfunds |
+| `elegante` | começa P&B e vira cor, flashes de luz, ritmo médio | jantar, premiação, momentos emocionantes | Cerimonialista |
+| `colunas` | abre com 3 colunas de vídeo entrando (eco das colunas de luz da ID), depois cortes na batida | painéis, vários palestrantes, networking | pesquisa (split screen) |
+| `destaque` | congela o melhor momento com flash + aproximação + nome na tela | palestrante principal, premiação, aperto de mão | pesquisa (freeze frame) |
+
+**Com fala**: `palavra` (legenda palavra destacada + zoom punch) · `discreta` (legenda pequena frase inteira, aproximação lenta, cor fria — ref TikTok Awards) · `cinema` (faixas pretas, legenda discreta, cor quente).
+
+**Elementos que combinam com qualquer estilo**
+- `--capitulo "14h|Credenciamento"`: cartão de momento do dia (rótulo amarelo + título Ubuntu Light). Base do storytelling.
+- `--nome "Fulano|Cargo"`: nome + cargo com barra amarela (no `destaque` entra sozinho no congelado).
+- `--texto`, `--apoio`, `--vinheta`, `--abertura strobe`, `--cinema`, `--push`, `--cor quente|fria|contraste|pb|leve`, `--ritmo batida|meia|fixo`, `--transicao mix|suave|seco|flashes|<tipo>`.
+
+Regras de variação (da pesquisa): nunca o mesmo estilo em 2 stories seguidos; alternar ritmo rápido / médio / lento; `energia` e rampas no máximo ~4 de 15 stories no dia.
+
+**Formatos de story pra propor no roteiro** (pesquisa 2025–26): agenda/contagem ("Faltam 2h", com o adesivo de contagem do Instagram), nome do palestrante, frase do palestrante (fala de 6–12 s + cartão final), bastidores crus, vox-pop ("O que você leva daqui?", 3–5 pessoas, nome na tela), números do dia ("3º Encontro · X líderes · Y palestras"), "O que rolou hoje" em capítulos (08h, 10h, 14h…), enquete/quiz.
+
+Mais refs da pesquisa: pins 796926096600997685, 528258231308842434, 739153357566944226 (abertura em LED, convenção Porto Seguro SP), 586945763955565429; quadros pmcreativestudios/corporate-event-recap e eihasz0131/event-recaps-highlights-promo-instagram-reel; Shorts Nucleate Summit 2025 (6XXaOQtTObk), RAISE Summit 2025 (qs5GJ7-2j2M), Elevate 2025 (tqZCwItzdRU); aftermovie Bis Sigma 2025 (vimeo 1076371694).
 
 ## Drive
 
@@ -127,7 +155,10 @@ Nome: `AAAA-MM-DD HHhMM <comando> <assunto> 1080x1920.mp4` (ex.: `2026-12-03 10h
 | **junta esses clipes** | todos os clipes na ordem com `--transicao mix` (padrão); seco: `--transicao corte` |
 | **aftermovie** / "clipe do evento" | `--aftermovie --musica <trilha>` (+ `--abertura strobe`, `--vinheta`) |
 | **com vinheta** / "fecha com o evento" | `--vinheta` |
-| **dinâmico** / **calmo** | `--transicao mix` / `--transicao corte` |
+| **dinâmico** / **calmo** | `--estilo energia` / `--estilo cinema` ou `metronomo` |
+| **estilo X** (energia, cinema, metrônomo, elegante, colunas, destaque) | `--estilo X` |
+| **capítulo: 14h Credenciamento** | `--capitulo "14h|Credenciamento"` |
+| **nome: Fulano, cargo** | `--nome "Fulano|Cargo"` |
 | **abre com flash** | `--abertura strobe` |
 | **sem selo** / "com logo" | `--assinatura nenhuma` / `--assinatura logo` |
 | **sem cor** / "com a LUT" | `--cor nenhuma` / `--lut <arquivo.cube>` |
