@@ -835,6 +835,10 @@ def main():
     args = ap.parse_args()
     args.ass = None
 
+    if args.texto:
+        npal = len(re.sub(r"[*|]", " ", args.texto).split())
+        if npal > 6:
+            print(f"AVISO: texto com {npal} palavras (padrão: até 6)")
     tmp = tempfile.mkdtemp(prefix="story-")
     fontes_info = []
     for c in args.clipes:
