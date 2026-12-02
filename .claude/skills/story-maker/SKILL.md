@@ -202,13 +202,13 @@ Baixar: `search_files` com `parentId = '<01 Brutos>'` e `orderBy: modifiedTime d
 Subir: `create_file` com `parentId` = 02 Finalizados, `contentMimeType: video/mp4`, `disableConversionToGoogleType: true`, `base64Content: "sha256:<hash>:<caminho absoluto>"` (referência de arquivo; nunca colar base64).
 Nome: `AAAA-MM-DD HHhMM <comando> <assunto> 1080x1920.mp4` (ex.: `2026-12-03 10h15 story-legenda abertura 1080x1920.mp4`).
 
-## Texto na tela: sempre pronto (regra do Cauã)
+## Texto sugerido: sempre junto (regra do Cauã)
 
-**Todo vídeo que ele manda volta com o texto na tela já escrito e aplicado**, sem ele precisar pedir:
-1. Olhar 4–6 quadros do bruto (folha de quadros) e entender a cena; cruzar com o momento do dia (`roteiro/README.md`).
-2. Escrever **até 6 palavras**, tom Quero+ (caloroso, direto, "a gente", metáfora da luz quando couber). Branco com o destaque em verde (`*palavra*`); amarelo só em detalhe curto via `--apoio` (local, data, horário). Nada de número interno, nada da fala pronta dos depoimentos.
-3. Aplicar com `--texto` (+ `--apoio` / `--capitulo` / `--nome` quando fizer sentido) e **mandar o texto na resposta**, pronto pra copiar, com o adesivo sugerido do Instagram (menção @, local, enquete, contagem, link).
-Exemplos por momento: chegada "Hoje é dia de *Encontro de Líderes*" + apoio "Av. Paulista"; abertura "*Começou!*" + apoio "3º Encontro de Líderes"; marca "Marca forte é *marca padronizada*"; plateia "Pronto para *2027*?" (enquete); foto oficial "Família *Quero+* 2026"; depoimentos "Bastidores: *gravando 2027*"; happy hour "Agora é *celebrar*", "Um brinde a *2026*"; fechamento "Obrigado, time. Até *2027*.". Variar: nunca repetir o mesmo texto no dia.
+**Por padrão NÃO colocar texto no vídeo.** Todo vídeo que ele manda volta com um **texto sugerido escrito na resposta**, pra ele digitar no Instagram:
+1. Olhar 4–6 quadros do bruto e entender a cena; cruzar com o momento do dia (`roteiro/README.md`).
+2. Escrever **até 6 palavras**, tom Quero+ (caloroso, direto, "a gente"); indicar o destaque (ex.: "celebrar" em verde) e o adesivo do Instagram que combina (menção @, local, enquete, contagem, link). Nada de número interno nem da fala pronta dos depoimentos. Não repetir texto no dia.
+3. **Só aplicar no vídeo quando ele pedir** ("põe o texto", "capítulo 14h Credenciamento", "nome do palestrante"): aí usar `--texto` / `--apoio` / `--capitulo` / `--nome`.
+Ideias por momento: chegada "Hoje é dia de Encontro de Líderes"; abertura "Começou!"; marca "Marca forte é marca padronizada"; plateia "Pronto para 2027?"; foto oficial "Família Quero+ 2026"; depoimentos "Bastidores: gravando 2027"; happy hour "Agora é celebrar", "Um brinde a 2026"; fechamento "Obrigado, time. Até 2027.".
 
 ## Fluxo (cada pedido)
 
