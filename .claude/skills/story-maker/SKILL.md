@@ -86,6 +86,19 @@ Se o pedido já disser tudo, não perguntar.
 
 Obs.: o script aceita fotos misturadas no vídeo, mas os stories são só vídeo. Edição de fotos é outro fluxo (exemplos a receber).
 
+## Aberturas
+
+- `--abertura letreiro` (`assets/abertura-letreiro.mov`, 2,3 s, fonte `vinheta/letreiro.html`): o selo "Líderes" **acende piscando como neon** sobre o vídeo escurecido, uma faixa de luz atravessa o letreiro e ele se abre revelando a cena. Ref do Cauã: Reel Money20/20 Middle East (instagram.com/reel/DdR33MyAWIC — "amei esse início brilhando o letreiro"; o vídeo não baixa sem login, só a capa).
+- `--acender`: quando o 1º plano é o **letreiro/backdrop filmado**, ele acende piscando (3 piscadas em 0,36 s) e estoura um brilho que baixa em ~2 s.
+- `--abertura strobe`: flashes P&B de 0,1 s (ref Cerimonialista).
+
+## Músicas de happy hour
+
+Trilhas tiradas de vídeos do Pinterest (só música, sem fala; sem palavrão) em `referencias/trilhas/happy-hour/` e no Drive `03 Músicas/Happy Hour` (`1MEmZ8jQ0eX0PngAt70wbkRIjXeTHZTmR`):
+hh1 Party Friends 123 bpm 9 s · hh2 Party Friends 129 bpm 25 s · hh3 Barzinho Noite 136 bpm 9 s · hh4 Barzinho Noite 92 bpm 16 s · hh5 Evento Empresarial 117 bpm 18 s · hh6 After Party Club 136 bpm 7 s · hh7 Party Friends 108 bpm 9 s.
+Trilha curta: o script repete em loop; prefira as de 16–25 s pra story de 15 s. **Não gerar música por IA** (regra do Cauã): sempre salvar trilhas de vídeos que ele mandar ou que eu achar no Pinterest. Pra postar sem risco de o Instagram silenciar, dá pra trocar pelo adesivo de música do próprio Instagram.
+Como garimpar no Pinterest: busca na web → páginas `pinterest.com/ideas/...` e `/pin/<id>/` trazem o MP4 no HTML (`v1.pinimg.com/videos/...`); muitos pins de "happy hour" são convites mudos (-91 dB), então medir volume e batida antes de salvar. Links mandados pelo Cauã funcionam 100%.
+
 ## Estilos (pra nenhum story sair igual)
 
 `--estilo auto` (padrão) faz rodízio e não repete os últimos estilos do mesmo tipo (`historico.json`). Pode forçar com `--estilo <nome>`; qualquer opção pedida explicitamente vence o estilo.
@@ -160,6 +173,9 @@ Nome: `AAAA-MM-DD HHhMM <comando> <assunto> 1080x1920.mp4` (ex.: `2026-12-03 10h
 | **capítulo: 14h Credenciamento** | `--capitulo "14h|Credenciamento"` |
 | **nome: Fulano, cargo** | `--nome "Fulano|Cargo"` |
 | **abre com flash** | `--abertura strobe` |
+| **abre com o letreiro** / "letreiro brilhando" | `--abertura letreiro` |
+| **acende o letreiro** (vídeo começa no letreiro filmado) | `--acender` |
+| **música de happy hour** | `--musica referencias/trilhas/happy-hour/hh2...` (ou hh4/hh5) |
 | **sem selo** / "com logo" | `--assinatura nenhuma` / `--assinatura logo` |
 | **sem cor** / "com a LUT" | `--cor nenhuma` / `--lut <arquivo.cube>` |
 | **inteiro** / "não divide" | `--max 0` |

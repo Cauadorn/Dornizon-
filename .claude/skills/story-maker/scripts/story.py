@@ -16,7 +16,8 @@ SELO = os.path.join(SKILL, "assets", "logos", "selo-encontro-lideres.png")
 LOGO = os.path.join(SKILL, "assets", "logos", "quero-logo-branco.png")
 CARTELA = os.path.join(SKILL, "assets", "cartela-final.png")
 VINHETA = os.path.join(SKILL, "assets", "vinheta.mov")   # colunas de luz animadas + selo (com alfa)
-LUZ = os.path.join(SKILL, "assets", "luz.png")           # vazamento de luz nas cores da ID
+LUZ = os.path.join(SKILL, "assets", "luz.png")
+LETREIRO = os.path.join(SKILL, "assets", "abertura-letreiro.mov")  # selo acendendo em neon + luz atravessando (2,3 s)           # vazamento de luz nas cores da ID
 VIN_DUR, VIN_SOBRE = 78 / 30, 0.55                       # duração da vinheta / quanto ela entra por cima do vídeo
 FOTO_EXT = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"}
 
@@ -493,19 +494,34 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
 
     v = "[vc]"
     f.append(f"{v}null{cor_filtro(args)}[vg]"); v = "[vg]"
+    if getattr(args, "acender", False):
+        # letreiro filmado acendendo: pisca como neon e estoura um brilho que vai baixando
+        f.append(f"{v}split[am][ab]")
+        f.append("[ab]trim=end=2.2,setpts=PTS-STARTPTS,curves=all='0/0 0.55/0 0.8/0.6 1/1',gblur=sigma=30,"
+                 "fade=t=out:st=0.7:d=1.3[abl]")
+        f.append("[am][abl]blend=all_mode=screen:eof_action=pass,"
+                 f"drawbox=x=0:y=0:w={W}:h={H}:color=0x040A08:t=fill:enable='lt(t,0.10)+between(t,0.15,0.24)+between(t,0.27,0.36)',"
+                 "format=yuv420p[vac]"); v = "[vac]"
     if getattr(args, "cinema", False):
         f.append(f"{v}drawbox=x=0:y=0:w={W}:h=250:color=0x040A08:t=fill,"
                  f"drawbox=x=0:y={H - 250}:w={W}:h=250:color=0x040A08:t=fill[vcb]"); v = "[vcb]"
     if args.ass:
         esc = args.ass.replace(":", "\\:").replace("'", "\\'")
         f.append(f"{v}ass='{esc}':fontsdir='{FONTES}'[vs]"); v = "[vs]"
+    if args.abertura == "letreiro":
+        li = extra; extra += 1
+        entradas += ["-i", LETREIRO]
+        f.append(f"[{li}:v]format=rgba,setpts=PTS-STARTPTS[let]")
+        f.append(f"{v}[let]overlay=0:0:eof_action=pass,format=yuv420p[vlt]"); v = "[vlt]"
     if args.assinatura != "nenhuma":
         png = SELO if args.assinatura == "selo" else LOGO
         lw = 210 if args.assinatura == "selo" else 150
         li = extra; extra += 1
         entradas += ["-loop", "1", "-framerate", str(FPS), "-i", png]
         f.append(f"[{li}:v]scale={lw}:-1,format=rgba,colorchannelmixer=aa=0.92[lg]")
-        f.append(f"{v}[lg]overlay=(W-w)/2:H-h-{args.assinatura_y}:shortest=1[vl]"); v = "[vl]"
+        en = (":enable='gte(t,2.2)'" if args.abertura == "letreiro"
+              else ":enable='gte(t,0.4)'" if getattr(args, "acender", False) else "")
+        f.append(f"{v}[lg]overlay=(W-w)/2:H-h-{args.assinatura_y}:shortest=1{en}[vl]"); v = "[vl]"
     if vin:
         vi = extra; extra += 1
         entradas += ["-i", VINHETA]
@@ -627,7 +643,9 @@ def main():
     ap.add_argument("--aftermovie", action="store_true", help="cortes rápidos no ritmo (na batida se tiver música)")
     ap.add_argument("--corte", type=float, default=None, help="duração de cada corte no aftermovie sem música")
     ap.add_argument("--foto-dur", type=float, default=2.0, help="tempo de cada foto fora do aftermovie")
-    ap.add_argument("--abertura", choices=["strobe"], help="abre com flashes P&B rápidos (0,1 s cada)")
+    ap.add_argument("--abertura", choices=["strobe", "letreiro"],
+                    help="strobe: flashes P&B de 0,1 s | letreiro: selo acende em neon com luz atravessando")
+    ap.add_argument("--acender", action="store_true", help="o 1º plano (letreiro filmado) acende piscando como neon")
     ap.add_argument("--assinatura", choices=["selo", "logo", "nenhuma"], default="selo")
     ap.add_argument("--assinatura-y", type=int, default=300, help="distância da assinatura até a base")
     ap.add_argument("--vinheta", "--cartela", dest="vinheta", action="store_true",

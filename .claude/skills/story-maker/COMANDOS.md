@@ -24,3 +24,8 @@ Dá pra combinar: "story com legenda, acelera 1.2, música 2".
 - Com fala: **legenda destacada** · **legenda discreta** · **cinema**
 - **capítulo: 14h Credenciamento** → cartão do momento do dia
 - **nome: Ana Souza, Diretora comercial** → nome e cargo na tela
+
+## Aberturas e happy hour
+- **abre com o letreiro** → o logo do evento acende em neon e uma luz atravessa
+- **acende o letreiro** → quando o vídeo começa no letreiro de verdade, ele acende piscando
+- **música de happy hour** (ou "happy hour 2", "happy hour 5") → trilhas salvas em 03 Músicas/Happy Hour
