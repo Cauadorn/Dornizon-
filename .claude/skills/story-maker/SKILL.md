@@ -190,6 +190,8 @@ Pasta do cliente: **Quero+ Crédito** `1Dw4NrYebNXKjMQW1JmxngcaZfQSGwBe6`
 - `04 Referências` `1DSyzuA9umxJGCyPEN_4xf3ALja4P4BeX` — vídeos de referência que ele baixar ou gravar da tela (Instagram não baixa daqui)
 - `LUT` `13tUjm8vL6Y0Ce137HZYZ_PJ2QDJxsOxA` — se tiver `.cube`, aplicar com `--lut`
 
+**Limite do conector: só baixa arquivo de até 10 MB** (vídeo do iPhone passa disso). Por isso a pasta `01 Brutos` fica com "qualquer pessoa com o link pode ver" (o Cauã libera no app do Drive; o conector não consegue mudar compartilhamento por link). Com o link liberado, baixar direto, sem limite:
+`curl -L -o bruto.mov "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"` (o ID vem do `search_files`). Se voltar página de login (302 pra accounts.google.com), a pasta não está liberada: pedir pra ele liberar ou mandar pelo chat.
 Baixar: `search_files` com `parentId = '<01 Brutos>'` e `orderBy: modifiedTime desc`, pegar o mais recente (ou o nome que ele disser) → `download_file_content` salva o binário em `tool-results/...bin`; copiar para o scratchpad com a extensão certa.
 Subir: `create_file` com `parentId` = 02 Finalizados, `contentMimeType: video/mp4`, `disableConversionToGoogleType: true`, `base64Content: "sha256:<hash>:<caminho absoluto>"` (referência de arquivo; nunca colar base64).
 Nome: `AAAA-MM-DD HHhMM <comando> <assunto> 1080x1920.mp4` (ex.: `2026-12-03 10h15 story-legenda abertura 1080x1920.mp4`).
