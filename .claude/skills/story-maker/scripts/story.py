@@ -429,11 +429,14 @@ def atempo_chain(v):
     return out
 
 
+FOLGA = 5.0  # pode passar até 5 s do alvo sem dividir (combinado com o Cauã)
+
+
 def pontos_divisao(dur, maxd, palavras):
-    if not maxd or dur <= maxd + 0.5:
+    if not maxd or dur <= maxd + FOLGA:
         return []
     cortes, ini = [], 0.0
-    while dur - ini > maxd + 0.5:
+    while dur - ini > maxd + FOLGA:
         alvo = ini + maxd
         gaps = [(palavras[i][1] + palavras[i + 1][0]) / 2 for i in range(len(palavras) - 1)
                 if ini + maxd * 0.5 < (palavras[i][1] + palavras[i + 1][0]) / 2 <= alvo]
@@ -510,8 +513,6 @@ def main():
     if args.aftermovie:
         args.mudo = args.mudo or bool(args.musica)
         alvo = args.duracao or min(args.max or 15, 15)
-        if args.vinheta:
-            alvo -= VIN_DUR - VIN_SOBRE
         if args.musica:
             if args.musica_inicio in (None, "auto"):
                 args.musica_inicio = melhor_trecho(args.musica, alvo + 3)
@@ -631,7 +632,7 @@ def main():
 
         entradas, f, vout, aout, dur = montar(args, pecas, fontes_info, com_video=True,
                                               musica_seg=args.musica_inicio if args.musica else None)
-        cortes = pontos_divisao(dur, args.max, palavras) if not args.vinheta else []
+        cortes = pontos_divisao(dur, args.max, palavras)
         enc = ["-c:v", "libx264", "-preset", "ultrafast" if args.rapido else "veryfast", "-crf", "19",
                "-maxrate", "14M", "-bufsize", "28M", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
                "-fps_mode", "cfr", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",

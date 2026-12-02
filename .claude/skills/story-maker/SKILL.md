@@ -13,7 +13,7 @@ Regra nº 1: **velocidade**. Não perguntar nada que dê para decidir sozinho. E
 |---|---|
 | Edições do dia a dia | cortes + legenda, texto na tela, música de fundo, velocidade/zoom/transição |
 | Legenda | **palavra destacada**: 2–3 palavras em CAIXA ALTA, Ubuntu Bold 74 px, branca com sombra noite; a palavra falada acende em verde Brilho `#0FD090`. Centro, base a 470 px do rodapé |
-| Duração | **até 15 s** por story. Mais longo → divide sozinho em partes (`-parte1`, `-parte2`), cortando nas pausas da fala |
+| Duração | **~15 s** por story, **pode passar um pouco** (até ~20 s fica inteiro; a vinheta soma ~2 s por fora). Só divide em partes (`-parte1`, `-parte2`) acima de 20 s, cortando nas pausas da fala |
 | Arquivo | MP4 H.264 High, 1080x1920, 30 fps, BT.709, AAC 48 kHz 192k, -14 LUFS, faststart. ~0,5–0,8 MB/s → 15 s ≈ 8–13 MB |
 | Cliente | só Quero+ Crédito por enquanto (outros: ver "Novo cliente") |
 | Assinatura | selo "3º Encontro de Líderes" pequeno (210 px), centro, 300 px acima da base |
