@@ -992,6 +992,8 @@ def main():
     ap.add_argument("--ritmo", choices=["batida", "meia", "fixo"], help="corte a cada batida, a cada 2, ou fixo")
     ap.add_argument("--legenda-estilo", choices=["palavra", "discreta"], default=None)
     ap.add_argument("--capitulo", help="cartão de momento no início, ex.: '14h|Credenciamento'")
+    ap.add_argument("--textos", action="append", default=[],
+                    help="textos extras ao longo do vídeo: 'ini-fim@Texto com *destaque*' (repita a opção)")
     ap.add_argument("--nome", help="nome na tela, ex.: 'Fulano|Diretor comercial'")
     ap.add_argument("--nome-tempo", help="janela do nome, ex.: 1-4")
     ap.add_argument("--cinema", action="store_true", help="faixas pretas em cima e embaixo")
@@ -1279,7 +1281,7 @@ def main():
             t += p["d"]
     palavras = []
     try:
-        if args.legenda or args.texto or args.capitulo or args.nome:
+        if args.legenda or args.texto or args.capitulo or args.nome or args.textos:
             ass_lines = []
             if args.legenda:
                 entradas, f, _, aout, dur = montar(args, pecas, fontes_info, com_video=False)
@@ -1308,6 +1310,10 @@ def main():
                 else:
                     t0, t1 = 0.0, dur
                 ass_lines += evento_titulo(args.texto, t0, t1, args.apoio, meio=(args.texto_pos == "meio"))
+            for tx in args.textos:
+                tt, _, corpo = tx.partition("@")
+                a0, a1 = [float(x) for x in tt.split("-")]
+                ass_lines += evento_titulo(corpo, a0, a1, None, meio=(args.texto_pos == "meio"))
             args.ass = os.path.join(tmp, "story.ass")
             with open(args.ass, "w", encoding="utf-8") as fh:
                 fh.write(cabecalho_ass() + "\n".join(ass_lines) + "\n")
