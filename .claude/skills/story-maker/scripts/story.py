@@ -341,7 +341,11 @@ def evento_titulo(texto, ini, fim, apoio=None):
     t = re.sub(r"\*(.+?)\*", lambda m: f"{{\\fnUbuntu\\b1\\c{BRILHO}}}{m.group(1)}{{\\fnUbuntu Light\\b0\\c{BRANCO}}}", t)
     t = t.replace("|", "\\N")
     anim = "{\\fad(250,200)\\move(540,370,540,330,0,300)}"
-    out = [f"Dialogue: 2,{ass_tempo(ini)},{ass_tempo(fim)},Titulo,,0,0,0,,{anim}{t}"]
+    nl = texto.count("|") + 1
+    placa = (f"Dialogue: 1,{ass_tempo(ini)},{ass_tempo(fim)},Titulo,,0,0,0,,"
+             f"{{\\an7\\pos(0,{250})\\p1\\blur40\\bord0\\shad0\\1c&H080A04&\\1a&H70&\\fad(300,250)}}"
+             f"m 0 0 l {W} 0 {W} {120 + 95 * nl} 0 {120 + 95 * nl}{{\\p0}}")   # sombra suave atrás do texto
+    out = [placa, f"Dialogue: 2,{ass_tempo(ini)},{ass_tempo(fim)},Titulo,,0,0,0,,{anim}{t}"]
     if apoio:
         a = ass_esc(apoio).upper()
         cor_base = AMARELO if "[" not in apoio else BRANCO
