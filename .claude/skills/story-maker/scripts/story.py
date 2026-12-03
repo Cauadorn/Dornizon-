@@ -418,9 +418,11 @@ def partes(p):
 
 def fx_chain(fx, n):
     if fx == "whip_out":
-        return f",scale=1350:2400,crop={W}:{H}:x='135+135*pow(t/{HF:.4f},2)':y=240,avgblur=sizeX=48:sizeY=1"
+        return (f",scale={int(W * 1.25)}:{int(H * 1.25)},crop={W}:{H}:x='{W // 8}+{W // 8}*pow(t/{HF:.4f},2)':y={H // 8}"
+                ",avgblur=sizeX=48:sizeY=1")
     if fx == "whip_in":
-        return f",scale=1350:2400,crop={W}:{H}:x='135*pow(min(t/{HF:.4f},1),0.7)':y=240,avgblur=sizeX=40:sizeY=1"
+        return (f",scale={int(W * 1.25)}:{int(H * 1.25)},crop={W}:{H}:x='{W // 8}*pow(min(t/{HF:.4f},1),0.7)':y={H // 8}"
+                ",avgblur=sizeX=40:sizeY=1")
     if fx == "zoom_out":
         return (f",zoompan=z='1+0.5*pow(on/{n},2)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}"
                 ",gblur=sigma=4")
@@ -522,7 +524,7 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                 if foto:
                     z = (f"1+0.08*({quadro0}+on)/{ntot}" if kb % 2 else f"1.08-0.08*({quadro0}+on)/{ntot}")
                     c = (f"[{si}:v]trim=end_frame={nfr},setpts=PTS-STARTPTS,"
-                         f"scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
+                         f"scale={int(W * 1.5)}:{int(H * 1.5)}:force_original_aspect_ratio=increase,crop={int(W * 1.5)}:{int(H * 1.5)},"
                          f"zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}")
                 else:
                     sp = p["vel"] * mult
@@ -820,7 +822,7 @@ def planejar_sfx(args, pecas):
 CACHE = os.path.expanduser("~/.cache/story-maker")
 
 
-def proxy(path):
+def proxy(path, estab=False):
     """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
     vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -831,11 +833,11 @@ def proxy(path):
     except ValueError:
         return path
     hdr = tr in ("arib-std-b67", "smpte2084")
-    if max(w_, h_) <= 1920 and not hdr:
+    if max(w_, h_) <= 1920 and not hdr and not estab and H == 1920:
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
@@ -844,6 +846,17 @@ def proxy(path):
     sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", path, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",
         "-crf", "12", "-c:a", "aac", "-b:a", "256k", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-colorspace", "bt709", "-movflags", "+faststart", tmp_out])
+    if estab:
+        # estabilização em 2 passadas (vid.stab): suaviza tremida da mão, zoom mínimo pra esconder bordas
+        trf = out + ".trf"
+        sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", tmp_out, "-vf",
+            f"vidstabdetect=shakiness=7:accuracy=15:result={trf}", "-f", "null", "-"])
+        tmp2 = out + ".tmp2.mp4"
+        sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", tmp_out, "-vf",
+            f"vidstabtransform=input={trf}:smoothing=24:optzoom=2:zoomspeed=0.2:interpol=bicubic,unsharp=5:5:0.3:5:5:0",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "copy", "-movflags", "+faststart", tmp2])
+        os.replace(tmp2, tmp_out)
+        os.remove(trf)
     os.replace(tmp_out, out)
     return out
 
@@ -892,6 +905,8 @@ def main():
     ap.add_argument("--nome", help="nome na tela, ex.: 'Fulano|Diretor comercial'")
     ap.add_argument("--nome-tempo", help="janela do nome, ex.: 1-4")
     ap.add_argument("--cinema", action="store_true", help="faixas pretas em cima e embaixo")
+    ap.add_argument("--estabilizar", action="store_true", help="estabiliza a tremida da mão (vid.stab, 2 passadas)")
+    ap.add_argument("--tela", action="store_true", help="formato da tela do iPhone (1080x2340) em vez de 9:16")
     ap.add_argument("--sem-teto", type=float, default=0.0,
                     help="reenquadra mais baixo cortando o topo (teto/luzes estouradas): 0.15 = corta 15%%")
     ap.add_argument("--placa-primeiro", action="store_true", help="1º clipe (placa/letreiro) não recebe o corte do teto")
@@ -925,6 +940,9 @@ def main():
     ap.add_argument("--rapido", action="store_true", help="prévia: encode ultrafast")
     args = ap.parse_args()
     args.ass = None
+    global H
+    if args.tela:
+        H = 2340
 
     if args.texto:
         npal = len(re.sub(r"[*|]", " ", args.texto).split())
@@ -934,7 +952,7 @@ def main():
     from concurrent.futures import ThreadPoolExecutor
     vids_ = [c for c in args.clipes if os.path.splitext(c)[1].lower() not in FOTO_EXT]
     with ThreadPoolExecutor(3) as ex:
-        prox = dict(zip(vids_, ex.map(proxy, vids_)))
+        prox = dict(zip(vids_, ex.map(lambda c_: proxy(c_, args.estabilizar), vids_)))
     fontes_info = []
     for c in args.clipes:
         c = prox.get(c, c)

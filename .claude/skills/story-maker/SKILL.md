@@ -122,6 +122,12 @@ O que as refs fazem (análise dos cortes): **clique seco no corte** (obturador/e
 Regras: no mínimo 0,9 s entre efeitos de transição (riser precisa de 2 s livres); com fala, efeitos a 60%; `--sfx nao` desliga; `--vol-sfx 0.7` abaixa. Cada arquivo tem o pico nivelado em -2 dB e o ponto de impacto medido em `assets/sfx/pontos.json`.
 Também no banco (pra usar à mão): paparazzi com flashes (credenciamento/tapete), aplausos de auditório, gelo no copo, garrafas, vinil desacelerando/parando, DJ swipe, fita esticando, glitch digital/texto, zumbido elétrico de fundo.
 
+## Estabilização e formato de tela
+
+- `--estabilizar`: vid.stab em 2 passadas na cópia de edição (tremida da mão), com zoom mínimo pra esconder bordas. Fica em cache.
+- `--tela`: sai em **1080x2340** (tela do iPhone), que é o que o Cauã prefere ("do tamanho da tela"). Imagens/grades também: 2160x4680.
+- Seleção: quando ele pede "pega os melhores" de uma pasta, olhar a folha de quadros de cada clipe e descartar torto/inclinado demais, fora do tema e arquivos quebrados; dizer quais entraram e por quê.
+
 ## Aberturas
 
 - `--abertura letreiro` (`assets/abertura-letreiro.mov`, 2,3 s, fonte `vinheta/letreiro.html`): o selo "Líderes" **acende piscando como neon** sobre o vídeo escurecido, uma faixa de luz atravessa o letreiro e ele se abre revelando a cena. Ref do Cauã: Reel Money20/20 Middle East (instagram.com/reel/DdR33MyAWIC — "amei esse início brilhando o letreiro"; o vídeo não baixa sem login, só a capa).
