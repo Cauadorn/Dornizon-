@@ -485,7 +485,8 @@ def cor_clipe(args, si):
 def colunas_chain(k, p, fontes_info, args=None):
     """Três colunas de vídeo (eco das colunas de luz da ID) entrando em sequência, alternando cima/baixo."""
     d = p["d"]; nfr = max(1, round(d * FPS))
-    cw, gap = 352, 12
+    gap = 12
+    cw = (W - gap * (len(p["colunas"]) - 1)) // len(p["colunas"]) // 2 * 2   # 2 ou 3 colunas ocupando a largura
     f = [f"color=c=0x040A08:s={W}x{H}:r={FPS}:d={d + 0.5:.3f},format=yuv420p[cbg{k}]"]
     cur = f"[cbg{k}]"
     passo = p.get("passo_col", 0.12)
