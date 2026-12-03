@@ -781,6 +781,37 @@ def planejar_sfx(args, pecas):
     return ev
 
 
+CACHE = os.path.expanduser("~/.cache/story-maker")
+
+
+def proxy(path):
+    """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
+    vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height,color_transfer", "-of", "csv=p=0", path], capture_output=True, text=True)
+    try:
+        w_, h_, tr = (r.stdout.strip().split(",") + ["", "", ""])[:3]
+        w_, h_ = int(w_), int(h_)
+    except ValueError:
+        return path
+    hdr = tr in ("arib-std-b67", "smpte2084")
+    if max(w_, h_) <= 1920 and not hdr:
+        return path
+    os.makedirs(CACHE, exist_ok=True)
+    st = os.stat(path)
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}.mp4")
+    if os.path.exists(out):
+        return out
+    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
+          + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
+    tmp_out = out + ".tmp.mp4"
+    sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", path, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "12", "-c:a", "aac", "-b:a", "256k", "-color_primaries", "bt709", "-color_trc", "bt709",
+        "-colorspace", "bt709", "-movflags", "+faststart", tmp_out])
+    os.replace(tmp_out, out)
+    return out
+
+
 def preparar_foto(path, tmp):
     """HEIC/WEBP/JPG do iPhone -> JPG na orientação certa."""
     from PIL import Image, ImageOps
@@ -859,8 +890,13 @@ def main():
         if npal > 6:
             print(f"AVISO: texto com {npal} palavras (padrão: até 6)")
     tmp = tempfile.mkdtemp(prefix="story-")
+    from concurrent.futures import ThreadPoolExecutor
+    vids_ = [c for c in args.clipes if os.path.splitext(c)[1].lower() not in FOTO_EXT]
+    with ThreadPoolExecutor(3) as ex:
+        prox = dict(zip(vids_, ex.map(proxy, vids_)))
     fontes_info = []
     for c in args.clipes:
+        c = prox.get(c, c)
         if os.path.splitext(c)[1].lower() in FOTO_EXT:
             fontes_info.append((preparar_foto(c, tmp), None, False, True))
         else:
