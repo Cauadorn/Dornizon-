@@ -143,7 +143,7 @@ def melhor_trecho(musica, dur):
 
 
 # ---------------------------------------------------------------- cor (padronização entre ambientes)
-ALVO_COR = dict(mediana=0.40, preto=0.02, branco=0.965, croma=0.19)
+ALVO_COR = dict(mediana=0.40, preto=0.02, branco=0.95, croma=0.16)
 
 
 def analisar_cor(path, dur):
@@ -188,7 +188,7 @@ def cube_cor(st, out, forca=1.0):
     med = min(max(med, 0.05), 0.95)
     gama = np.log(a["mediana"]) / np.log(med)
     gama = float(np.clip(1 + 0.5 * forca * (gama - 1), 0.84, 1.18))
-    sat = float(np.clip(1 + 0.6 * forca * (a["croma"] / max(st["croma"] * esc, 1e-3) - 1), 0.92, 1.12))
+    sat = float(np.clip(1 + 0.6 * forca * (a["croma"] / max(st["croma"] * esc, 1e-3) - 1), 0.88, 1.06))
     n = 33
     v = np.linspace(0, 1, n)
     bb, gg, rr = np.meshgrid(v, v, v, indexing="ij")    # r varia mais rápido no .cube
@@ -364,7 +364,7 @@ def cor_filtro(args):
 # Tratamentos de cor (todos discretos)
 CORES = {
     # leve: contraste/saturação discretos, sombra puxando de leve pro verde-noite
-    "leve": ",eq=contrast=1.05:saturation=1.07:gamma=0.98,colorbalance=rs=-0.02:gs=0.015:bs=0.005:rh=0.02:bh=-0.015",
+    "leve": ",eq=contrast=1.04:saturation=1.02:gamma=0.99,colorbalance=rs=-0.015:gs=0.01:bs=0.005",
     # quente: cinema noturno (refs By The Way / Baile)
     "quente": ",eq=contrast=1.07:saturation=1.03:gamma=0.97,colorbalance=rs=0.03:bs=-0.03:rm=0.02:bm=-0.02:rh=0.03:bh=-0.03",
     # fria: institucional limpo (refs Psychiatry / Creative Conf)
@@ -433,8 +433,10 @@ def fx_chain(fx, n):
     return ""
 
 
-HDR_SDR = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
-           "tonemap=tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le")
+# HLG do iPhone -> SDR: branco de referência a 203 nits (padrão HLG), mobius suave, um pouco de dessaturação
+# nos realces e saturação -8% (evita pele laranja e realce estourado; ajuste do Cauã no V01)
+HDR_SDR = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+           "tonemap=tonemap=mobius:param=0.5:desat=2,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le,eq=saturation=0.92")
 
 
 def transferencia(path):
@@ -517,6 +519,10 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     c += (f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int"
                           f",crop={W}:{H}")
                     c += cor_clipe(args, si)
+                    if args.sem_teto > 0 and not p.get("placa"):
+                        fz = args.sem_teto
+                        cw_, ch_ = int(W * (1 - fz)) // 2 * 2, int(H * (1 - fz)) // 2 * 2
+                        c += f",crop={cw_}:{ch_}:{(W - cw_) // 2}:{H - ch_},scale={W}:{H}:flags=lanczos"
                     z = p.get("zoom", 1.0)
                     if z != 1.0:
                         c += f",crop={int(W / z) // 2 * 2}:{int(H / z) // 2 * 2},scale={W}:{H}:flags=lanczos"
@@ -799,7 +805,7 @@ def proxy(path):
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v2.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
@@ -856,6 +862,9 @@ def main():
     ap.add_argument("--nome", help="nome na tela, ex.: 'Fulano|Diretor comercial'")
     ap.add_argument("--nome-tempo", help="janela do nome, ex.: 1-4")
     ap.add_argument("--cinema", action="store_true", help="faixas pretas em cima e embaixo")
+    ap.add_argument("--sem-teto", type=float, default=0.0,
+                    help="reenquadra mais baixo cortando o topo (teto/luzes estouradas): 0.15 = corta 15%%")
+    ap.add_argument("--placa-primeiro", action="store_true", help="1º clipe (placa/letreiro) não recebe o corte do teto")
     ap.add_argument("--push", action="store_true", help="aproximação lenta em cada plano")
     ap.add_argument("--aftermovie", action="store_true", help="cortes rápidos no ritmo (na batida se tiver música)")
     ap.add_argument("--corte", type=float, default=None, help="duração de cada corte no aftermovie sem música")
@@ -990,6 +999,10 @@ def main():
             a = min(pos[si], max(0, dsrc - need))
             pecas.append(dict(src=si, a=a, d=d, vel=vel)); pos[si] = a + need + d
         args.max = 0
+        if getattr(args, "placa_primeiro", False):
+            for p_ in pecas:
+                if p_["src"] == 0:
+                    p_["placa"] = True
     else:
         for si, (src, d, aud, foto) in enumerate(fontes_info):
             if foto:
