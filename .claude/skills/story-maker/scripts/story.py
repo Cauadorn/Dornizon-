@@ -447,6 +447,19 @@ def transferencia(path):
     return r.stdout.strip()
 
 
+def ajuste_clipe(args, caminho):
+    """--ajuste 'IMG_7395:teto=0.14,ancora=1,brilho=-0.06,topo=0.22' (vale p/ clipes cujo nome contém a chave)."""
+    out = {}
+    for a in getattr(args, "ajuste", None) or []:
+        chave, _, kv = a.partition(":")
+        if chave and chave in os.path.basename(caminho):
+            for par in kv.split(","):
+                k, _, v = par.partition("=")
+                if k and v:
+                    out[k.strip()] = float(v)
+    return out
+
+
 def cor_clipe(args, si):
     """Correção própria do clipe (HDR→SDR do iPhone, ruído em ambiente escuro, LUT de padronização em 16 bits)."""
     c = ""
@@ -521,11 +534,18 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     c += (f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int"
                           f",crop={W}:{H}")
                     c += cor_clipe(args, si)
-                    if args.sem_teto > 0 and not p.get("placa"):
-                        fz = args.sem_teto
+                    aj = ajuste_clipe(args, fontes_info[si][0])
+                    fz = aj.get("teto", args.sem_teto)
+                    if fz > 0 and not p.get("placa"):
+                        anc = aj.get("ancora", 0.55)   # 0,55: tira mais do topo que da base, sem cortar cabeça
                         cw_, ch_ = int(W * (1 - fz)) // 2 * 2, int(H * (1 - fz)) // 2 * 2
-                        # tira mais do topo que da base (55/45), sem cortar cabeça
-                        c += f",crop={cw_}:{ch_}:{(W - cw_) // 2}:{int((H - ch_) * 0.55)},scale={W}:{H}:flags=lanczos"
+                        c += f",crop={cw_}:{ch_}:{(W - cw_) // 2}:{int((H - ch_) * anc)},scale={W}:{H}:flags=lanczos"
+                    if aj.get("brilho"):
+                        c += f",eq=brightness={aj['brilho']}:gamma={1 + aj['brilho'] * 1.5:.3f}"
+                    if aj.get("topo"):
+                        tp = aj["topo"]   # escurece o topo em degradê (teto/luz) sem cortar cabeça
+                        c += (f",format=yuv420p,geq=lum='if(lt(Y,H*{tp}),p(X,Y)*(0.35+0.65*Y/(H*{tp})),p(X,Y))'"
+                              ":cb='cb(X,Y)':cr='cr(X,Y)'")
                     z = p.get("zoom", 1.0)
                     if z != 1.0:
                         c += f",crop={int(W / z) // 2 * 2}:{int(H / z) // 2 * 2},scale={W}:{H}:flags=lanczos"
@@ -868,6 +888,8 @@ def main():
     ap.add_argument("--sem-teto", type=float, default=0.0,
                     help="reenquadra mais baixo cortando o topo (teto/luzes estouradas): 0.15 = corta 15%%")
     ap.add_argument("--placa-primeiro", action="store_true", help="1º clipe (placa/letreiro) não recebe o corte do teto")
+    ap.add_argument("--ajuste", action="append",
+                    help="ajuste por clipe: 'NOME:teto=0.14,ancora=1,brilho=-0.06,topo=0.22' (pode repetir)")
     ap.add_argument("--push", action="store_true", help="aproximação lenta em cada plano")
     ap.add_argument("--aftermovie", action="store_true", help="cortes rápidos no ritmo (na batida se tiver música)")
     ap.add_argument("--corte", type=float, default=None, help="duração de cada corte no aftermovie sem música")
