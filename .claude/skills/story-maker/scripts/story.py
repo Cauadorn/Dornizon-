@@ -497,6 +497,8 @@ def colunas_chain(k, p, fontes_info, args=None):
     f = [f"color=c=0x040A08:s={W}x{H}:r={FPS}:d={d + 0.5:.3f},format=yuv420p[cbg{k}]"]
     cur = f"[cbg{k}]"
     passo = p.get("passo_col", 0.12)
+    if getattr(args, "empilhadas", False):
+        return faixas_chain(k, p, fontes_info, args, cur, f, gap, passo, nfr)
     for i, (si, a) in enumerate(p["colunas"]):
         cx = ajuste_clipe(args, fontes_info[si][0]).get("cx", 0.5) if args else 0.5
         x0 = int(min(max(cx * W - cw / 2, 0), W - cw))
@@ -508,6 +510,26 @@ def colunas_chain(k, p, fontes_info, args=None):
         t0 = passo * i
         y = f"{sinal}{H}*pow(min(1,max(0,1-(t-{t0:.2f})/0.32)),3)"
         f.append(f"{cur}[cc{k}_{i}]overlay=x={i * (cw + gap)}:y='{y}':eof_action=pass[co{k}_{i}]")
+        cur = f"[co{k}_{i}]"
+    f.append(f"{cur}trim=end_frame={nfr},setpts=PTS-STARTPTS,settb=1/{FPS},setsar=1,format=yuv420p[v{k}]")
+    return f
+
+
+def faixas_chain(k, p, fontes_info, args, cur, f, gap, passo, nfr):
+    """Colunas empilhadas: faixas horizontais (uma por pessoa, do topo do tronco pra cima), entrando pelas laterais."""
+    d = p["d"]; n = len(p["colunas"])
+    bh = (H - gap * (n - 1)) // n // 2 * 2
+    for i, (si, a) in enumerate(p["colunas"]):
+        cy = ajuste_clipe(args, fontes_info[si][0]).get("cy", 0.3) if args else 0.3
+        y0 = int(min(max(cy * H - bh / 2, 0), H - bh)) // 2 * 2
+        f.append(f"[{si}:v]trim=start={a:.4f}:end={a + d + 0.2:.4f},setpts=PTS-STARTPTS,"
+                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},crop={W}:{bh}:0:{y0}"
+                 f"{cor_clipe(args, si)},"
+                 f"fps={FPS},tpad=stop_mode=clone:stop_duration=1,format=yuv420p[cc{k}_{i}]")
+        sinal = "-" if i % 2 == 0 else ""
+        t0 = passo * i
+        x = f"{sinal}{W}*pow(min(1,max(0,1-(t-{t0:.2f})/0.32)),3)"
+        f.append(f"{cur}[cc{k}_{i}]overlay=x='{x}':y={i * (bh + gap)}:eof_action=pass[co{k}_{i}]")
         cur = f"[co{k}_{i}]"
     f.append(f"{cur}trim=end_frame={nfr},setpts=PTS-STARTPTS,settb=1/{FPS},setsar=1,format=yuv420p[v{k}]")
     return f
@@ -973,6 +995,8 @@ def main():
     ap.add_argument("--estabilizar", action="store_true", help="estabiliza a tremida da mão (vid.stab, 2 passadas)")
     ap.add_argument("--colunas-de", help="bloco de colunas com clipes escolhidos: 'NOME:ini,NOME:ini,NOME:ini'")
     ap.add_argument("--colunas-pos", type=int, default=1, help="posição do bloco de colunas na sequência")
+    ap.add_argument("--empilhadas", action="store_true",
+                    help="colunas viram faixas horizontais empilhadas (topo do tronco de cada pessoa); ajuste cy = centro vertical")
     ap.add_argument("--colunas-dur", type=float, default=4.0, help="duração do bloco de colunas")
     ap.add_argument("--tela", action="store_true", help="formato da tela do iPhone (1080x2340) em vez de 9:16")
     ap.add_argument("--sem-teto", type=float, default=0.0,

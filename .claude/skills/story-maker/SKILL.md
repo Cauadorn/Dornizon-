@@ -290,3 +290,5 @@ Obs.: no `faster-whisper`, o script passa o áudio como array numpy (evita erro 
 ## Novo cliente
 
 Copiar a seção "Identidade visual" para o cliente (cores, fonte, logo em `assets/logos/`), trocar `SELO/LOGO/CARTELA` e as cores `BRILHO/AMARELO` no topo do `story.py` (ou criar um bloco por cliente) e criar as pastas 01/02/03 no Drive dele.
+
+- **Colunas empilhadas** (`--empilhadas`): as colunas viram faixas horizontais, uma pessoa em cima da outra, do peito pra cima. Enquadrar cada uma com `pz=2,x=..,ya=..` e `cy` (centro vertical da faixa). Preferir quando a coluna em pé corta cabeça.
