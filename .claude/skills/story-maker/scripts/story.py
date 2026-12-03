@@ -335,16 +335,23 @@ def evento_nome(nome, ini, fim):
     return out
 
 
-def evento_titulo(texto, ini, fim, apoio=None):
+def evento_titulo(texto, ini, fim, apoio=None, meio=False):
     """'Cada líder é uma *luz*' -> Ubuntu Light com o trecho *entre asteriscos* em Ubuntu Bold verde."""
     t = ass_esc(texto)
     t = re.sub(r"\*(.+?)\*", lambda m: f"{{\\fnUbuntu\\b1\\c{BRILHO}}}{m.group(1)}{{\\fnUbuntu Light\\b0\\c{BRANCO}}}", t)
     t = t.replace("|", "\\N")
-    anim = "{\\fad(250,200)\\move(540,370,540,330,0,300)}"
     nl = texto.count("|") + 1
+    alt = 120 + 95 * nl
+    if meio:   # texto centralizado na tela (vertical e horizontal)
+        y0 = H // 2 - 95 * nl // 2
+        anim = f"{{\\an8\\fad(250,200)\\move(540,{y0 + 40},540,{y0},0,300)}}"
+        topo_placa = y0 - 60
+    else:
+        anim = "{\\fad(250,200)\\move(540,370,540,330,0,300)}"
+        topo_placa = 250
     placa = (f"Dialogue: 1,{ass_tempo(ini)},{ass_tempo(fim)},Titulo,,0,0,0,,"
-             f"{{\\an7\\pos(0,{250})\\p1\\blur40\\bord0\\shad0\\1c&H080A04&\\1a&H70&\\fad(300,250)}}"
-             f"m 0 0 l {W} 0 {W} {120 + 95 * nl} 0 {120 + 95 * nl}{{\\p0}}")   # sombra suave atrás do texto
+             f"{{\\an7\\pos(0,{topo_placa})\\p1\\blur40\\bord0\\shad0\\1c&H080A04&\\1a&H70&\\fad(300,250)}}"
+             f"m 0 0 l {W} 0 {W} {alt} 0 {alt}{{\\p0}}")   # sombra suave atrás do texto
     out = [placa, f"Dialogue: 2,{ass_tempo(ini)},{ass_tempo(fim)},Titulo,,0,0,0,,{anim}{t}"]
     if apoio:
         a = ass_esc(apoio).upper()
@@ -947,6 +954,7 @@ def main():
     ap.add_argument("--texto", help="texto na tela; *destaque* em verde; | quebra linha")
     ap.add_argument("--apoio", help="linha de apoio amarela abaixo do texto (ex.: '2 e 3 de dezembro')")
     ap.add_argument("--texto-tempo", default=None, help="janela do texto, ex.: 0-3 (padrão: vídeo todo)")
+    ap.add_argument("--texto-pos", choices=["topo", "meio"], default="topo", help="posição do texto na tela")
     ap.add_argument("--musica")
     ap.add_argument("--musica-inicio", default=None, help="segundos ou 'auto' (trecho mais forte)")
     ap.add_argument("--vol-musica", type=float, default=None)
@@ -1271,7 +1279,7 @@ def main():
                     t0, t1 = [float(x) for x in args.texto_tempo.split("-")]
                 else:
                     t0, t1 = 0.0, dur
-                ass_lines += evento_titulo(args.texto, t0, t1, args.apoio)
+                ass_lines += evento_titulo(args.texto, t0, t1, args.apoio, meio=(args.texto_pos == "meio"))
             args.ass = os.path.join(tmp, "story.ass")
             with open(args.ass, "w", encoding="utf-8") as fh:
                 fh.write(cabecalho_ass() + "\n".join(ass_lines) + "\n")
