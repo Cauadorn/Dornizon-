@@ -841,7 +841,7 @@ def proxy(path, estab=False, encaixar=False, girar=0.0):
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}' if girar else ''}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}b' if girar else ''}.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
@@ -850,9 +850,11 @@ def proxy(path, estab=False, encaixar=False, girar=0.0):
         # endireita vídeo gravado torto: gira no 4K e dá o zoom mínimo pra não aparecer canto preto
         import math
         a = math.radians(girar)
-        z = abs(math.cos(a)) + (H / W) * abs(math.sin(a))
-        vf = (f"rotate={a:.5f}:fillcolor=black,scale=iw*{z:.4f}:ih*{z:.4f},"
-              f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
+        c_, s_, r_ = abs(math.cos(a)), abs(math.sin(a)), W / H
+        # maior retângulo W:H que cabe dentro do quadro girado (sem canto preto)
+        chx = f"min(iw/({r_ * c_ + s_:.5f}),ih/({r_ * s_ + c_:.5f}))"
+        vf = (f"rotate={a:.5f}:fillcolor=black,crop=w='trunc({chx}*{r_:.5f}/2)*2':h='trunc({chx}/2)*2',"
+              f"scale={W}:{H}:flags=lanczos+accurate_rnd+full_chroma_int"
               + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
     if encaixar:
         # vídeo horizontal: quadro inteiro no centro + cópia desfocada e escurecida no fundo
@@ -1063,14 +1065,15 @@ def main():
             if dsrc is None:
                 usadas.add(si)
                 pecas.append(dict(src=si, a=0.0, d=d, vel=1.0)); continue
-            need = d * vel + 0.6  # folga para a rampa (consome mais fonte)
+            vel_c = ajuste_clipe(args, fontes_info[si][0]).get("vel", vel)
+            need = d * vel_c + 0.6  # folga para a rampa (consome mais fonte)
             if pos[si] + need > dsrc * 0.9:
                 pos[si] = dsrc * 0.1
             a = min(pos[si], max(0, dsrc - need))
             aj_ = ajuste_clipe(args, fontes_info[si][0])
             if "ini" in aj_ and not any(p_["src"] == si for p_ in pecas):
-                a = min(aj_["ini"], max(0, dsrc - d * vel))
-            pecas.append(dict(src=si, a=a, d=d, vel=vel)); pos[si] = a + need + d
+                a = min(aj_["ini"], max(0, dsrc - d * vel_c))
+            pecas.append(dict(src=si, a=a, d=d, vel=vel_c)); pos[si] = a + need + d
         args.max = 0
         if getattr(args, "placa_primeiro", False):
             for p_ in pecas:
