@@ -838,7 +838,7 @@ def mascara_pessoa(fx, fy, out):
     return out
 
 
-def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None):
+def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5):
     """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
     vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -849,23 +849,29 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None):
     except ValueError:
         return path
     hdr = tr in ("arib-std-b67", "smpte2084")
-    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and not girar and not foco and H == 1920:
+    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and not girar and not foco and xa == 0.5 and H == 1920:
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}b' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab2' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}.mp4")
     if os.path.exists(out):
         return out
-    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
+    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,"
+          f"crop={W}:{H}:(iw-{W})*{xa:.3f}:(ih-{H})/2"
           + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
     if girar:
         # endireita vídeo gravado torto: gira no 4K e dá o zoom mínimo pra não aparecer canto preto
         import math
         a = math.radians(girar)
         c_, s_, r_ = abs(math.cos(a)), abs(math.sin(a)), W / H
-        # maior retângulo W:H que cabe dentro do quadro girado (sem canto preto)
-        chx = f"min(iw/({r_ * c_ + s_:.5f}),ih/({r_ * s_ + c_:.5f}))"
-        vf = (f"rotate={a:.5f}:fillcolor=black,crop=w='trunc({chx}*{r_:.5f}/2)*2':h='trunc({chx}/2)*2',"
+        rr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                             "stream_side_data=rotation", "-of", "csv=p=0", path], capture_output=True, text=True).stdout
+        wd, hd = (h_, w_) if any(x.strip() in ("90", "-90", "270", "-270") for x in rr.split(",")) else (w_, h_)
+        # maior retângulo W:H que cabe dentro do quadro girado (sem canto preto), em pixels do quadro original
+        ch = min(wd / (r_ * c_ + s_), hd / (r_ * s_ + c_))
+        cw = ch * r_
+        vf = (f"rotate={a:.5f}:ow='rotw({a:.5f})':oh='roth({a:.5f})':fillcolor=black,"
+              f"crop={int(cw) // 2 * 2}:{int(ch) // 2 * 2},"
               f"scale={W}:{H}:flags=lanczos+accurate_rnd+full_chroma_int"
               + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
     if encaixar:
@@ -894,10 +900,10 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None):
         # estabilização em 2 passadas (vid.stab): suaviza tremida da mão, zoom mínimo pra esconder bordas
         trf = out + ".trf"
         sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", tmp_out, "-vf",
-            f"vidstabdetect=shakiness=7:accuracy=15:result={trf}", "-f", "null", "-"])
+            f"vidstabdetect=shakiness=10:accuracy=15:stepsize=4:result={trf}", "-f", "null", "-"])
         tmp2 = out + ".tmp2.mp4"
         sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", tmp_out, "-vf",
-            f"vidstabtransform=input={trf}:smoothing=24:optzoom=2:zoomspeed=0.2:interpol=bicubic,unsharp=5:5:0.3:5:5:0",
+            f"vidstabtransform=input={trf}:smoothing=45:optzoom=1:interpol=bicubic,unsharp=5:5:0.3:5:5:0",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "copy", "-movflags", "+faststart", tmp2])
         os.replace(tmp2, tmp_out)
         os.remove(trf)
@@ -1000,7 +1006,8 @@ def main():
                                                        bool(ajuste_clipe(args, c_).get("encaixar")),
                                                        ajuste_clipe(args, c_).get("girar", 0.0),
                                                        ((ajuste_clipe(args, c_).get("fx", 0.5), ajuste_clipe(args, c_).get("fy", 0.27))
-                                                        if ajuste_clipe(args, c_).get("foco") else None)), vids_)))
+                                                        if ajuste_clipe(args, c_).get("foco") else None),
+                                                       ajuste_clipe(args, c_).get("x", 0.5)), vids_)))
     fontes_info = []
     for c in args.clipes:
         c = prox.get(c, c)
