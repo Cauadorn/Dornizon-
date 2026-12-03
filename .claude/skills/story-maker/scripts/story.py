@@ -372,6 +372,8 @@ CORES = {
     # contraste: energia, preto mais denso e verde da ID nas sombras
     "contraste": ",eq=contrast=1.12:saturation=1.1:gamma=0.95,colorbalance=gs=0.02:bs=0.01",
     "pb": ",hue=s=0,eq=contrast=1.15:gamma=0.97",
+    # sóbrio: corporativo/sério — menos saturação, contraste firme, sombra levemente fria (pedido do Cauã no V01)
+    "sobrio": ",eq=contrast=1.07:saturation=0.82:gamma=0.98,colorbalance=rs=-0.02:bs=0.02:rh=-0.01:bh=0.01",
 }
 
 
@@ -522,7 +524,8 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     if args.sem_teto > 0 and not p.get("placa"):
                         fz = args.sem_teto
                         cw_, ch_ = int(W * (1 - fz)) // 2 * 2, int(H * (1 - fz)) // 2 * 2
-                        c += f",crop={cw_}:{ch_}:{(W - cw_) // 2}:{H - ch_},scale={W}:{H}:flags=lanczos"
+                        # tira mais do topo que da base (55/45), sem cortar cabeça
+                        c += f",crop={cw_}:{ch_}:{(W - cw_) // 2}:{int((H - ch_) * 0.55)},scale={W}:{H}:flags=lanczos"
                     z = p.get("zoom", 1.0)
                     if z != 1.0:
                         c += f",crop={int(W / z) // 2 * 2}:{int(H / z) // 2 * 2},scale={W}:{H}:flags=lanczos"
@@ -880,7 +883,7 @@ def main():
     ap.add_argument("--assinatura-y", type=int, default=300, help="distância da assinatura até a base")
     ap.add_argument("--vinheta", "--cartela", dest="vinheta", action="store_true",
                     help="fecha com a vinheta animada do evento (colunas de luz + selo)")
-    ap.add_argument("--cor", choices=["leve", "quente", "fria", "contraste", "pb", "nenhuma"], default=None)
+    ap.add_argument("--cor", choices=["leve", "sobrio", "quente", "fria", "contraste", "pb", "nenhuma"], default=None)
     ap.add_argument("--lut", help="arquivo .cube (substitui a cor leve)")
     ap.add_argument("--sem-padronizar", action="store_true", help="não iguala a cor entre os clipes")
     ap.add_argument("--forca-cor", type=float, default=1.0, help="força da padronização (0–1,3)")
