@@ -335,6 +335,9 @@ def evento_nome(nome, ini, fim):
     return out
 
 
+TEXTO_Y = 0.5   # altura do centro do texto "meio" (fração da tela); --texto-y muda
+
+
 def evento_titulo(texto, ini, fim, apoio=None, meio=False):
     """'Cada líder é uma *luz*' -> Ubuntu Light com o trecho *entre asteriscos* em Ubuntu Bold verde."""
     t = ass_esc(texto)
@@ -343,7 +346,7 @@ def evento_titulo(texto, ini, fim, apoio=None, meio=False):
     nl = texto.count("|") + 1
     alt = 120 + 95 * nl
     if meio:   # texto centralizado na tela (vertical e horizontal)
-        y0 = H // 2 - 95 * nl // 2
+        y0 = int(H * TEXTO_Y) - 95 * nl // 2
         anim = f"{{\\an8\\fad(250,200)\\move(540,{y0 + 40},540,{y0},0,300)}}"
         topo_placa = y0 - 60
     else:
@@ -997,6 +1000,8 @@ def main():
     ap.add_argument("--capitulo", help="cartão de momento no início, ex.: '14h|Credenciamento'")
     ap.add_argument("--fim-suave", type=float, default=0,
                     help="segundos a mais no último take + escurecer e baixar a música devagar no final")
+    ap.add_argument("--texto-y", type=float, default=0.5,
+                    help="com --texto-pos meio: altura do texto (0.5 = meio; 0.6 = um pouco mais baixo)")
     ap.add_argument("--textos", action="append", default=[],
                     help="textos extras ao longo do vídeo: 'ini-fim@Texto com *destaque*' (repita a opção)")
     ap.add_argument("--nome", help="nome na tela, ex.: 'Fulano|Diretor comercial'")
@@ -1042,6 +1047,8 @@ def main():
     ap.add_argument("--modelo", default="small", help="modelo do whisper (tiny/base/small)")
     ap.add_argument("--rapido", action="store_true", help="prévia: encode ultrafast")
     args = ap.parse_args()
+    global TEXTO_Y
+    TEXTO_Y = args.texto_y
     args.ass = None
     global H
     if args.tela:
