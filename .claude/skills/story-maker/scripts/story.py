@@ -826,7 +826,19 @@ def planejar_sfx(args, pecas):
 CACHE = os.path.expanduser("~/.cache/story-maker")
 
 
-def proxy(path, estab=False, encaixar=False, girar=0.0):
+def mascara_pessoa(fx, fy, out):
+    """Máscara (branco = nítido) no formato de pessoa em pé: cabeça em (fx, fy) + corpo abaixo, bordas suaves."""
+    from PIL import Image, ImageDraw, ImageFilter
+    m = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(m)
+    cx, cy, r = fx * W, fy * H, 0.085 * W
+    d.ellipse([cx - r, cy - r * 1.25, cx + r, cy + r * 1.15], fill=255)                 # cabeça
+    d.ellipse([cx - 0.23 * W, cy + 0.04 * H, cx + 0.23 * W, cy + 0.62 * H], fill=255)  # tronco e pernas
+    m.filter(ImageFilter.GaussianBlur(28)).save(out)
+    return out
+
+
+def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None):
     """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
     vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -837,11 +849,11 @@ def proxy(path, estab=False, encaixar=False, girar=0.0):
     except ValueError:
         return path
     hdr = tr in ("arib-std-b67", "smpte2084")
-    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and not girar and H == 1920:
+    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and not girar and not foco and H == 1920:
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}b' if girar else ''}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}b' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
@@ -863,6 +875,18 @@ def proxy(path, estab=False, encaixar=False, girar=0.0):
               f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=40,eq=brightness=-0.12:saturation=0.85[fundo];"
               f"[b]scale={W}:-2:flags=lanczos[frente];[fundo][frente]overlay=0:(H-h)/2,format=yuv420p")
     tmp_out = out + ".tmp.mp4"
+    if foco:
+        # desfoca tudo menos a pessoa (ex.: tela com dado sensível atrás de quem apresenta)
+        mk = mascara_pessoa(foco[0], foco[1], out + ".mask.png")
+        sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", path, "-loop", "1", "-i", mk, "-filter_complex",
+            f"[0:v]{vf},split[a][b];[b]gblur=sigma=26[bb];[1:v]format=gray[m];[a][m]alphamerge[fg];"
+            f"[bb][fg]overlay=0:0:shortest=1,format=yuv420p[v]", "-map", "[v]", "-map", "0:a?",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "aac", "-b:a", "256k",
+            "-movflags", "+faststart", tmp_out])
+        vf = "null"
+        path_ = tmp_out + ".src.mp4"
+        os.replace(tmp_out, path_)
+        path = path_
     sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", path, "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",
         "-crf", "12", "-c:a", "aac", "-b:a", "256k", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-colorspace", "bt709", "-movflags", "+faststart", tmp_out])
@@ -974,7 +998,9 @@ def main():
     with ThreadPoolExecutor(3) as ex:
         prox = dict(zip(vids_, ex.map(lambda c_: proxy(c_, args.estabilizar,
                                                        bool(ajuste_clipe(args, c_).get("encaixar")),
-                                                       ajuste_clipe(args, c_).get("girar", 0.0)), vids_)))
+                                                       ajuste_clipe(args, c_).get("girar", 0.0),
+                                                       ((ajuste_clipe(args, c_).get("fx", 0.5), ajuste_clipe(args, c_).get("fy", 0.27))
+                                                        if ajuste_clipe(args, c_).get("foco") else None)), vids_)))
     fontes_info = []
     for c in args.clipes:
         c = prox.get(c, c)
