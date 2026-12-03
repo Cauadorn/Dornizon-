@@ -1055,7 +1055,7 @@ def main():
     from concurrent.futures import ThreadPoolExecutor
     vids_ = [c for c in args.clipes if os.path.splitext(c)[1].lower() not in FOTO_EXT]
     with ThreadPoolExecutor(3) as ex:
-        prox = dict(zip(vids_, ex.map(lambda c_: proxy(c_, args.estabilizar,
+        prox = dict(zip(vids_, ex.map(lambda c_: proxy(c_, args.estabilizar and bool(ajuste_clipe(args, c_).get("estab", 1)),
                                                        bool(ajuste_clipe(args, c_).get("encaixar")),
                                                        ajuste_clipe(args, c_).get("girar", 0.0),
                                                        ((ajuste_clipe(args, c_).get("fx", 0.5), ajuste_clipe(args, c_).get("fy", 0.27))
