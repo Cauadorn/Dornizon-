@@ -718,7 +718,8 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
         entradas += ["-i", VINHETA]
         off = dur_total - VIN_SOBRE
         f.append(f"{v}tpad=stop_mode=clone:stop_duration={VIN_DUR:.3f}[vp]")
-        f.append(f"[{vi}:v]format=rgba,setpts=PTS-STARTPTS+{off:.4f}/TB[vn]")
+        cob = "" if H == 1920 else f",scale=-2:{H}:flags=lanczos,crop={W}:{H}"   # formato tela: cobre o quadro todo
+        f.append(f"[{vi}:v]format=rgba{cob},setpts=PTS-STARTPTS+{off:.4f}/TB[vn]")
         f.append(f"[vp][vn]overlay=0:0:eof_action=pass,format=yuv420p[vfin]"); v = "[vfin]"
     return entradas, f, v, "[aout]", tot
 
