@@ -568,8 +568,9 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     amp = 0.07 if p.get("freeze") else 0.05
                     zexp = (f"1+{amp}*({quadro0}+on)/{ntot}" if k % 2 == 0 or p.get("freeze")
                             else f"1+{amp}-{amp}*({quadro0}+on)/{ntot}")   # alterna zoom in / zoom out
+                    # aproxima mirando o terço de cima (rostos), nunca o centro: não corta cabeça
                     c += (f",scale={int(W * 1.25)}:{int(H * 1.25)},zoompan=z='{zexp}'"
-                          f":x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}")
+                          f":x='iw/2-iw/zoom/2':y='(ih-ih/zoom)*0.22':d=1:s={W}x{H}:fps={FPS}")
                 c += fx_chain(fx, max(1, nfr - 1))
                 if p.get("bw"):
                     c += ",hue=s=0,eq=contrast=1.15"
