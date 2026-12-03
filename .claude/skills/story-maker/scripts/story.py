@@ -651,9 +651,10 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
     if args.musica and musica_seg is not None:
         mi = extra; extra += 1
         entradas += ["-stream_loop", "-1", "-ss", f"{musica_seg:.3f}", "-i", args.musica]
-        fo = max(0, tot - 0.9)
+        fdur = 1.6 if getattr(args, "fim_suave", 0) else 0.9
+        fo = max(0, tot - fdur)
         f.append(f"[{mi}:a]atrim=0:{tot:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,"
-                 f"volume={args.vol_musica},afade=t=out:st={fo:.3f}:d=0.9[mus]")
+                 f"volume={args.vol_musica},afade=t=out:st={fo:.3f}:d={fdur}:curve=qsin[mus]")
         if args.mudo:
             f.append("[acp]anullsink"); f.append("[mus]anull[amix]")
         else:
@@ -713,6 +714,8 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
         en = (":enable='gte(t,2.2)'" if args.abertura == "letreiro"
               else ":enable='gte(t,0.4)'" if getattr(args, "acender", False) else "")
         f.append(f"{v}[lg]overlay=(W-w)/2:H-h-{args.assinatura_y}:shortest=1{en}[vl]"); v = "[vl]"
+    if getattr(args, "fim_suave", 0) and not vin:
+        f.append(f"{v}fade=t=out:st={max(0, tot - 0.7):.3f}:d=0.7:color=black[vfs]"); v = "[vfs]"
     if vin:
         vi = extra; extra += 1
         entradas += ["-i", VINHETA]
@@ -992,6 +995,8 @@ def main():
     ap.add_argument("--ritmo", choices=["batida", "meia", "fixo"], help="corte a cada batida, a cada 2, ou fixo")
     ap.add_argument("--legenda-estilo", choices=["palavra", "discreta"], default=None)
     ap.add_argument("--capitulo", help="cartão de momento no início, ex.: '14h|Credenciamento'")
+    ap.add_argument("--fim-suave", type=float, default=0,
+                    help="segundos a mais no último take + escurecer e baixar a música devagar no final")
     ap.add_argument("--textos", action="append", default=[],
                     help="textos extras ao longo do vídeo: 'ini-fim@Texto com *destaque*' (repita a opção)")
     ap.add_argument("--nome", help="nome na tela, ex.: 'Fulano|Diretor comercial'")
@@ -1162,6 +1167,13 @@ def main():
             if "ini" in aj_ and not any(p_["src"] == si for p_ in pecas):
                 a = min(aj_["ini"], max(0, dsrc - d * vel_c))
             pecas.append(dict(src=si, a=a, d=d, vel=vel_c)); pos[si] = a + need + d
+        fs = getattr(args, "fim_suave", 0) or 0
+        if fs and pecas:
+            # final sem susto: o último take fica mais e o quadro escurece devagar
+            ult = pecas[-1]; ult["d"] = round((ult["d"] + fs) * FPS) / FPS
+            dsrc = fontes_info[ult["src"]][1]
+            if dsrc:
+                ult["a"] = max(0.0, min(ult["a"], dsrc - ult["d"] * ult["vel"] - 0.05))
         args.max = 0
         if getattr(args, "placa_primeiro", False):
             for p_ in pecas:
