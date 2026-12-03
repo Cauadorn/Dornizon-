@@ -588,7 +588,9 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                         cw_, ch_ = int(W * (1 - fz)) // 2 * 2, int(H * (1 - fz)) // 2 * 2
                         c += f",crop={cw_}:{ch_}:{(W - cw_) // 2}:{int((H - ch_) * anc)},scale={W}:{H}:flags=lanczos"
                     if aj.get("brilho"):
-                        c += f",eq=brightness={aj['brilho']}:gamma={1 + aj['brilho'] * 1.5:.3f}"
+                        # exposição em RGB igual nos 3 canais: escurece sem puxar a pele pro laranja
+                        b_ = aj['brilho']
+                        c += f",curves=all='0/0 0.55/{0.55 + b_:.3f} 1/{1 + 2 * b_:.3f}'"
                     if aj.get("sombra"):
                         sb = aj["sombra"]   # levanta só as sombras (ex.: sombra da mão sobre a comida)
                         c += (f",format=gbrp,curves=all='0/{sb * 0.5:.3f} 0.2/{0.2 + sb:.3f} 0.45/{0.45 + sb * 0.5:.3f} 0.7/0.7 1/1'"
