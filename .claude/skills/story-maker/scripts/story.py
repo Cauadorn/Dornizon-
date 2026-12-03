@@ -838,7 +838,7 @@ def mascara_pessoa(fx, fy, out):
     return out
 
 
-def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5):
+def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.0, rx=0.0, ry=0.0):
     """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
     vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -853,7 +853,7 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5):
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab2' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab2' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c{f'z{rz:g}x{rx:g}y{ry:g}' if rz != 1 else ''}' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,"
@@ -871,7 +871,8 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5):
         ch = min(wd / (r_ * c_ + s_), hd / (r_ * s_ + c_))
         cw = ch * r_
         vf = (f"rotate={a:.5f}:ow='rotw({a:.5f})':oh='roth({a:.5f})':fillcolor=black,"
-              f"crop={int(cw) // 2 * 2}:{int(ch) // 2 * 2},"
+              f"crop={int(cw / rz) // 2 * 2}:{int(ch / rz) // 2 * 2}:"
+              f"'(iw-{int(cw / rz)})/2+{rx}*{(cw - cw / rz) / 2:.1f}':'(ih-{int(ch / rz)})/2+{ry}*{(ch - ch / rz) / 2:.1f}',"
               f"scale={W}:{H}:flags=lanczos+accurate_rnd+full_chroma_int"
               + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
     if encaixar:
@@ -1007,7 +1008,10 @@ def main():
                                                        ajuste_clipe(args, c_).get("girar", 0.0),
                                                        ((ajuste_clipe(args, c_).get("fx", 0.5), ajuste_clipe(args, c_).get("fy", 0.27))
                                                         if ajuste_clipe(args, c_).get("foco") else None),
-                                                       ajuste_clipe(args, c_).get("x", 0.5)), vids_)))
+                                                       ajuste_clipe(args, c_).get("x", 0.5),
+                                                       ajuste_clipe(args, c_).get("rz", 1.0),
+                                                       ajuste_clipe(args, c_).get("rx", 0.0),
+                                                       ajuste_clipe(args, c_).get("ry", 0.0)), vids_)))
     fontes_info = []
     for c in args.clipes:
         c = prox.get(c, c)
