@@ -545,6 +545,10 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                         c += f",crop={cw_}:{ch_}:{(W - cw_) // 2}:{int((H - ch_) * anc)},scale={W}:{H}:flags=lanczos"
                     if aj.get("brilho"):
                         c += f",eq=brightness={aj['brilho']}:gamma={1 + aj['brilho'] * 1.5:.3f}"
+                    if aj.get("sombra"):
+                        sb = aj["sombra"]   # levanta só as sombras (ex.: sombra da mão sobre a comida)
+                        c += (f",format=gbrp,curves=all='0/{sb * 0.5:.3f} 0.2/{0.2 + sb:.3f} 0.45/{0.45 + sb * 0.5:.3f} 0.7/0.7 1/1'"
+                              ",format=yuv420p")
                     if aj.get("topo"):
                         tp = aj["topo"]   # escurece o topo em degradê (teto/luz) sem cortar cabeça
                         c += (f",format=yuv420p,geq=lum='if(lt(Y,H*{tp}),p(X,Y)*(0.35+0.65*Y/(H*{tp})),p(X,Y))'"
@@ -1025,6 +1029,9 @@ def main():
             if pos[si] + need > dsrc * 0.9:
                 pos[si] = dsrc * 0.1
             a = min(pos[si], max(0, dsrc - need))
+            aj_ = ajuste_clipe(args, fontes_info[si][0])
+            if "ini" in aj_ and not any(p_["src"] == si for p_ in pecas):
+                a = min(aj_["ini"], max(0, dsrc - d * vel))
             pecas.append(dict(src=si, a=a, d=d, vel=vel)); pos[si] = a + need + d
         args.max = 0
         if getattr(args, "placa_primeiro", False):
