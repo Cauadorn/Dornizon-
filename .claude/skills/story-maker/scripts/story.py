@@ -28,6 +28,7 @@ BRANCO = "&H00FFFFFF"
 BRILHO = "&H0090D00F"   # #0FD090
 AMARELO = "&H0000DDFF"  # #FFDD00
 SOMBRA = "&H8C080A04"
+AZUL_4D = "&H00FF5A2E"   # #2E5AFF (azul 4D #003FFF clareado pra ler sobre vídeo)
 AZUL_DAYCOVAL = "&H00DB6F2F"  # #2F6FDB (azul Daycoval clareado pra ler sobre vídeo)   # noite #040A08 com transparência
 
 # Nomes que a transcrição precisa acertar (ajuda o whisper e corrige depois)
@@ -342,6 +343,7 @@ def evento_titulo(texto, ini, fim, apoio=None, meio=False):
     """'Cada líder é uma *luz*' -> Ubuntu Light com o trecho *entre asteriscos* em Ubuntu Bold verde."""
     t = ass_esc(texto)
     t = re.sub(r"\*(.+?)\*", lambda m: f"{{\\fnUbuntu\\b1\\c{BRILHO}}}{m.group(1)}{{\\fnUbuntu Light\\b0\\c{BRANCO}}}", t)
+    t = re.sub(r"~(.+?)~", lambda m: f"{{\\fnUbuntu\\b1\\c{AZUL_4D}}}{m.group(1)}{{\\fnUbuntu Light\\b0\\c{BRANCO}}}", t)   # ~x~ = azul 4D
     t = t.replace("|", "\\N")
     nl = texto.count("|") + 1
     alt = 120 + 95 * nl
@@ -703,6 +705,17 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
     if args.ass:
         esc = args.ass.replace(":", "\\:").replace("'", "\\'")
         f.append(f"{v}ass='{esc}':fontsdir='{FONTES}'[vs]"); v = "[vs]"
+    for n_, sp in enumerate(getattr(args, "sobrepor", []) or []):
+        # imagem por cima (logo, parceria): 'arquivo.png@ini-fim@cy@largura', centralizada, com fade e leve subida
+        arq, tt, cy_, lw_ = (sp.split("@") + ["0.4", "600"])[:4]
+        a0, a1 = [float(x) for x in tt.split("-")]
+        cy_, lw_ = float(cy_), int(lw_)
+        li = extra; extra += 1
+        entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{a1 + 0.5:.2f}", "-i", arq]
+        f.append(f"[{li}:v]scale={lw_}:-1:flags=lanczos,format=rgba,fade=t=in:st={a0:.2f}:d=0.35:alpha=1,"
+                 f"fade=t=out:st={a1 - 0.3:.2f}:d=0.3:alpha=1[sp{n_}]")
+        f.append(f"{v}[sp{n_}]overlay=(W-w)/2:'{int(H * cy_)}-h/2+18*max(0,1-(t-{a0:.2f})/0.35)':"
+                 f"enable='between(t,{a0:.2f},{a1:.2f})':eof_action=pass,format=yuv420p[vsp{n_}]"); v = f"[vsp{n_}]"
     if args.abertura == "letreiro":
         li = extra; extra += 1
         entradas += ["-i", LETREIRO]
@@ -1002,6 +1015,8 @@ def main():
                     help="segundos a mais no último take + escurecer e baixar a música devagar no final")
     ap.add_argument("--texto-y", type=float, default=0.5,
                     help="com --texto-pos meio: altura do texto (0.5 = meio; 0.6 = um pouco mais baixo)")
+    ap.add_argument("--sobrepor", action="append", default=[],
+                    help="imagem por cima: 'arquivo.png@ini-fim@altura(0-1)@largura_px' (repita)")
     ap.add_argument("--textos", action="append", default=[],
                     help="textos extras ao longo do vídeo: 'ini-fim@Texto com *destaque*' (repita a opção)")
     ap.add_argument("--nome", help="nome na tela, ex.: 'Fulano|Diretor comercial'")
