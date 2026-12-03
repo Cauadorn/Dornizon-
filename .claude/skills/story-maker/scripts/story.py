@@ -839,7 +839,7 @@ def mascara_pessoa(fx, fy, out):
     return out
 
 
-def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.0, rx=0.0, ry=0.0):
+def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.0, rx=0.0, ry=0.0, pz=1.0, ya=0.5):
     """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
     vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -850,15 +850,16 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.
     except ValueError:
         return path
     hdr = tr in ("arib-std-b67", "smpte2084")
-    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and not girar and not foco and xa == 0.5 and H == 1920:
+    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and not girar and not foco and xa == 0.5 and pz == 1 and H == 1920:
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab2' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c{f'z{rz:g}x{rx:g}y{ry:g}' if rz != 1 else ''}' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab2' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c{f'z{rz:g}x{rx:g}y{ry:g}' if rz != 1 else ''}' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}{f'-pz{pz:g}y{ya:g}' if pz != 1 else ''}.mp4")
     if os.path.exists(out):
         return out
-    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,"
-          f"crop={W}:{H}:(iw-{W})*{xa:.3f}:(ih-{H})/2"
+    # pz: zoom feito no 4K (enquadra mais fechado sem perder nitidez); xa/ya: posição do recorte
+    vf = (f"scale={int(W * pz)}:{int(H * pz)}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,"
+          f"crop={W}:{H}:(iw-{W})*{xa:.3f}:(ih-{H})*{ya:.3f}"
           + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
     if girar:
         # endireita vídeo gravado torto: gira no 4K e dá o zoom mínimo pra não aparecer canto preto
@@ -1012,7 +1013,9 @@ def main():
                                                        ajuste_clipe(args, c_).get("x", 0.5),
                                                        ajuste_clipe(args, c_).get("rz", 1.0),
                                                        ajuste_clipe(args, c_).get("rx", 0.0),
-                                                       ajuste_clipe(args, c_).get("ry", 0.0)), vids_)))
+                                                       ajuste_clipe(args, c_).get("ry", 0.0),
+                                                       ajuste_clipe(args, c_).get("pz", 1.0),
+                                                       ajuste_clipe(args, c_).get("ya", 0.5)), vids_)))
     fontes_info = []
     for c in args.clipes:
         c = prox.get(c, c)
