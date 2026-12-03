@@ -143,7 +143,7 @@ def melhor_trecho(musica, dur):
 
 
 # ---------------------------------------------------------------- cor (padronização entre ambientes)
-ALVO_COR = dict(mediana=0.40, preto=0.02, branco=0.95, croma=0.16)
+ALVO_COR = dict(mediana=0.30, preto=0.02, branco=0.92, croma=0.16)
 
 
 def analisar_cor(path, dur):
@@ -183,11 +183,11 @@ def cube_cor(st, out, forca=1.0):
     w = max(st["branco"], 0.6)
     b_alvo = a["preto"] if st["preto"] > a["preto"] else st["preto"]
     w_alvo = a["branco"] if st["branco"] < a["branco"] else st["branco"]
-    esc = min((w_alvo - b_alvo) / max(w - b, 1e-3), 1.45)
+    esc = min((w_alvo - b_alvo) / max(w - b, 1e-3), 1.08)
     med = (st["mediana"] - b) * esc + b_alvo
     med = min(max(med, 0.05), 0.95)
     gama = np.log(a["mediana"]) / np.log(med)
-    gama = float(np.clip(1 + 0.5 * forca * (gama - 1), 0.84, 1.18))
+    gama = float(np.clip(1 + 0.5 * forca * (gama - 1), 0.93, 1.25))   # quase não clareia; escurece se preciso
     sat = float(np.clip(1 + 0.6 * forca * (a["croma"] / max(st["croma"] * esc, 1e-3) - 1), 0.88, 1.06))
     n = 33
     v = np.linspace(0, 1, n)
@@ -373,7 +373,8 @@ CORES = {
     "contraste": ",eq=contrast=1.12:saturation=1.1:gamma=0.95,colorbalance=gs=0.02:bs=0.01",
     "pb": ",hue=s=0,eq=contrast=1.15:gamma=0.97",
     # sóbrio: corporativo/sério — menos saturação, contraste firme, sombra levemente fria (pedido do Cauã no V01)
-    "sobrio": ",eq=contrast=1.07:saturation=0.82:gamma=0.98,colorbalance=rs=-0.02:bs=0.02:rh=-0.01:bh=0.01",
+    "sobrio": (",eq=contrast=1.06:saturation=0.82:gamma=0.97,colorbalance=rs=-0.02:bs=0.02:rh=-0.01:bh=0.01,"
+               "curves=all='0/0 0.5/0.47 0.8/0.74 1/0.9'"),   # segura os claros: branco nunca estoura
 }
 
 
@@ -437,7 +438,7 @@ def fx_chain(fx, n):
 
 # HLG do iPhone -> SDR: branco de referência a 203 nits (padrão HLG), mobius suave, um pouco de dessaturação
 # nos realces e saturação -8% (evita pele laranja e realce estourado; ajuste do Cauã no V01)
-HDR_SDR = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+HDR_SDR = ("zscale=t=linear:npl=400,format=gbrpf32le,zscale=p=bt709,"
            "tonemap=tonemap=mobius:param=0.5:desat=2,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le,eq=saturation=0.92")
 
 
@@ -828,7 +829,7 @@ def proxy(path):
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v2.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v3.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
