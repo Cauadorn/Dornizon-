@@ -27,7 +27,8 @@ W, H, FPS = 1080, 1920, 30
 BRANCO = "&H00FFFFFF"
 BRILHO = "&H0090D00F"   # #0FD090
 AMARELO = "&H0000DDFF"  # #FFDD00
-SOMBRA = "&H8C080A04"   # noite #040A08 com transparência
+SOMBRA = "&H8C080A04"
+AZUL_DAYCOVAL = "&H00DB6F2F"  # #2F6FDB (azul Daycoval clareado pra ler sobre vídeo)   # noite #040A08 com transparência
 
 # Nomes que a transcrição precisa acertar (ajuda o whisper e corrige depois)
 PROMPT_WHISPER = "Quero+ Crédito, 3º Encontro de Líderes, São Paulo, Matriz, líderes, correspondentes."
@@ -149,7 +150,8 @@ def analisar_cor(path, dur):
     """Amostra ~10 quadros e mede balanço de branco, níveis, exposição e saturação."""
     import numpy as np
     fps = max(0.2, min(2.0, 10.0 / max(dur, 1.0)))
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={fps:.3f},scale=180:320",
+    hdr = ("," + HDR_SDR) if transferencia(path) in ("arib-std-b67", "smpte2084") else ""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={fps:.3f},scale=180:320{hdr}",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     x = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 3).astype(np.float32) / 255.0
     if len(x) < 1000:
@@ -264,7 +266,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Legenda,Ubuntu,74,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},-1,0,0,0,100,100,0,0,1,0,3,2,90,90,470,1
 Style: Titulo,Ubuntu Light,78,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,2,8,90,90,330,1
-Style: Apoio,Ubuntu Medium,40,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,2,8,90,90,300,1
+Style: Apoio,Ubuntu Medium,46,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,2,8,90,90,300,1
 Style: Discreta,Ubuntu Medium,46,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,2,2,120,120,520,1
 Style: CapRotulo,Ubuntu Medium,44,{AMARELO},{AMARELO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,9,0,1,0,2,5,90,90,0,1
 Style: CapTitulo,Ubuntu Light,96,{BRANCO},{BRANCO},{SOMBRA},{SOMBRA},0,0,0,0,100,100,0,0,1,0,3,5,90,90,0,1
@@ -342,8 +344,11 @@ def evento_titulo(texto, ini, fim, apoio=None):
     out = [f"Dialogue: 2,{ass_tempo(ini)},{ass_tempo(fim)},Titulo,,0,0,0,,{anim}{t}"]
     if apoio:
         a = ass_esc(apoio).upper()
+        cor_base = AMARELO if "[" not in apoio else BRANCO
+        a = (a.replace("[VERDE]", f"{{\\c{BRILHO}}}").replace("[AZUL]", f"{{\\c{AZUL_DAYCOVAL}}}")
+              .replace("[AMARELO]", f"{{\\c{AMARELO}}}").replace("[/]", f"{{\\c{cor_base}}}"))
         out.append(f"Dialogue: 2,{ass_tempo(ini + 0.15)},{ass_tempo(fim)},Apoio,,0,0,0,,"
-                   f"{{\\fad(250,200)\\pos(540,{330 + 90 * (texto.count('|') + 1) + 30})\\fsp6\\c{AMARELO}}}{a}")
+                   f"{{\\fad(250,200)\\pos(540,{330 + 90 * (texto.count('|') + 1) + 30})\\fsp6\\c{cor_base}}}{a}")
     return out
 
 
@@ -428,9 +433,21 @@ def fx_chain(fx, n):
     return ""
 
 
+HDR_SDR = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
+           "tonemap=tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le")
+
+
+def transferencia(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=color_transfer", "-of", "csv=p=0", path], capture_output=True, text=True)
+    return r.stdout.strip()
+
+
 def cor_clipe(args, si):
-    """Correção própria do clipe (ruído em ambiente escuro + LUT de padronização em 16 bits)."""
+    """Correção própria do clipe (HDR→SDR do iPhone, ruído em ambiente escuro, LUT de padronização em 16 bits)."""
     c = ""
+    if si in getattr(args, "hdr", set()):
+        c += "," + HDR_SDR
     if si in getattr(args, "ruido", set()):
         c += ",hqdn3d=1.5:1.2:5:5"
     cube = getattr(args, "cubes", {}).get(si)
@@ -507,7 +524,9 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                       f"setpts=PTS-STARTPTS,settb=1/{FPS},setsar=1")
                 if (p.get("push") or p.get("freeze")) and fx is None and not foto:
                     amp = 0.07 if p.get("freeze") else 0.05
-                    c += (f",scale={int(W * 1.25)}:{int(H * 1.25)},zoompan=z='1+{amp}*({quadro0}+on)/{ntot}'"
+                    zexp = (f"1+{amp}*({quadro0}+on)/{ntot}" if k % 2 == 0 or p.get("freeze")
+                            else f"1+{amp}-{amp}*({quadro0}+on)/{ntot}")   # alterna zoom in / zoom out
+                    c += (f",scale={int(W * 1.25)}:{int(H * 1.25)},zoompan=z='{zexp}'"
                           f":x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}")
                 c += fx_chain(fx, max(1, nfr - 1))
                 if p.get("bw"):
@@ -592,10 +611,10 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
     f.append(f"{v}null{cor_filtro(args)}" + (",unsharp=5:5:0.35:5:5:0" if args.nitidez else "") + "[vg]"); v = "[vg]"
     if getattr(args, "acender", False):
         # letreiro filmado acendendo: pisca como neon e estoura um brilho que vai baixando
-        f.append(f"{v}split[am][ab]")
+        f.append(f"{v}format=gbrp,split[am][ab]")   # em RGB: brilho sem tingir a cor
         f.append("[ab]trim=end=2.2,setpts=PTS-STARTPTS,curves=all='0/0 0.55/0 0.8/0.6 1/1',gblur=sigma=30,"
                  "fade=t=out:st=0.7:d=1.3[abl]")
-        f.append("[am][abl]blend=all_mode=screen:eof_action=pass,"
+        f.append("[am][abl]blend=all_mode=screen:eof_action=pass,format=yuv420p,"
                  f"drawbox=x=0:y=0:w={W}:h={H}:color=0x040A08:t=fill:enable='lt(t,0.10)+between(t,0.15,0.24)+between(t,0.27,0.36)',"
                  "format=yuv420p[vac]"); v = "[vac]"
     if getattr(args, "cinema", False):
@@ -851,6 +870,9 @@ def main():
 
     # padronização de cor: analisa cada vídeo em paralelo e gera um LUT próprio
     args.cubes, args.ruido = {}, set()
+    args.hdr = {i for i, x in enumerate(fontes_info) if not x[3] and transferencia(x[0]) in ("arib-std-b67", "smpte2084")}
+    if args.hdr:
+        print(f"HDR (iPhone) convertido para SDR em {len(args.hdr)} clipe(s)")
     if not args.sem_padronizar and not args.lut:
         from concurrent.futures import ThreadPoolExecutor
         vids = [(i, x) for i, x in enumerate(fontes_info) if not x[3]]
