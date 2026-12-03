@@ -188,7 +188,7 @@ def cube_cor(st, out, forca=1.0):
     med = min(max(med, 0.05), 0.95)
     gama = np.log(a["mediana"]) / np.log(med)
     gama = float(np.clip(1 + 0.5 * forca * (gama - 1), 0.93, 1.25))   # quase não clareia; escurece se preciso
-    sat = float(np.clip(1 + 0.6 * forca * (a["croma"] / max(st["croma"] * esc, 1e-3) - 1), 0.88, 1.06))
+    sat = float(np.clip(1 + 0.6 * forca * (a["croma"] / max(st["croma"] * esc, 1e-3) - 1), 0.96, 1.03))
     n = 33
     v = np.linspace(0, 1, n)
     bb, gg, rr = np.meshgrid(v, v, v, indexing="ij")    # r varia mais rápido no .cube
@@ -372,6 +372,8 @@ CORES = {
     # contraste: energia, preto mais denso e verde da ID nas sombras
     "contraste": ",eq=contrast=1.12:saturation=1.1:gamma=0.95,colorbalance=gs=0.02:bs=0.01",
     "pb": ",hue=s=0,eq=contrast=1.15:gamma=0.97",
+    # natural (padrão, regra do Cauã): visual da câmera do iPhone, sem filtro; só segura o branco pra não estourar
+    "natural": ",curves=all='0/0 0.82/0.82 1/0.95'",
     # sóbrio: corporativo/sério — menos saturação, contraste firme, sombra levemente fria (pedido do Cauã no V01)
     "sobrio": (",eq=contrast=1.06:saturation=0.82:gamma=0.97,colorbalance=rs=-0.02:bs=0.02:rh=-0.01:bh=0.01,"
                "curves=all='0/0 0.5/0.47 0.8/0.74 1/0.9'"),   # segura os claros: branco nunca estoura
@@ -439,7 +441,7 @@ def fx_chain(fx, n):
 # HLG do iPhone -> SDR: branco de referência a 203 nits (padrão HLG), mobius suave, um pouco de dessaturação
 # nos realces e saturação -8% (evita pele laranja e realce estourado; ajuste do Cauã no V01)
 HDR_SDR = ("zscale=t=linear:npl=400,format=gbrpf32le,zscale=p=bt709,"
-           "tonemap=tonemap=mobius:param=0.5:desat=2,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le,eq=saturation=0.92")
+           "tonemap=tonemap=mobius:param=0.5:desat=2,zscale=t=bt709:m=bt709:r=tv,format=yuv420p10le")
 
 
 def transferencia(path):
@@ -707,17 +709,17 @@ def pontos_divisao(dur, maxd, palavras):
 
 # Estilos de edição (para os stories do dia não saírem iguais). Só preenchem o que não foi pedido.
 ESTILOS = {   # sem fala (aftermovie / b-roll com música)
-    "energia":   dict(ritmo="batida", transicao="mix", abertura="strobe", cor="contraste"),
-    "cinema":    dict(ritmo="meia", transicao="suave", push=True, cinema=True, cor="quente"),
-    "metronomo": dict(ritmo="fixo", corte=1.0, transicao="seco", push=True, cor="fria"),
-    "elegante":  dict(ritmo="meia", transicao="flashes", pb_inicio=True, cor="leve"),
-    "colunas":   dict(ritmo="batida", transicao="mix", colunas=True, cor="leve"),
-    "destaque":  dict(ritmo="meia", transicao="mix", freeze=True, cor="contraste"),
+    "energia":   dict(ritmo="batida", transicao="mix", abertura="strobe"),
+    "cinema":    dict(ritmo="meia", transicao="suave", push=True, cinema=True),
+    "metronomo": dict(ritmo="fixo", corte=1.0, transicao="seco", push=True),
+    "elegante":  dict(ritmo="meia", transicao="flashes", pb_inicio=True),
+    "colunas":   dict(ritmo="batida", transicao="mix", colunas=True),
+    "destaque":  dict(ritmo="meia", transicao="mix", freeze=True),
 }
 ESTILOS_FALA = {   # com fala (depoimento, palestrante, bastidor)
-    "palavra":  dict(legenda_estilo="palavra", zoom=True, cor="leve"),
-    "discreta": dict(legenda_estilo="discreta", push=True, cor="fria"),
-    "cinema":   dict(legenda_estilo="discreta", cinema=True, push=True, cor="quente"),
+    "palavra":  dict(legenda_estilo="palavra", zoom=True),
+    "discreta": dict(legenda_estilo="discreta", push=True),
+    "cinema":   dict(legenda_estilo="discreta", cinema=True, push=True),
 }
 HIST = os.path.join(SKILL, "historico.json")
 
@@ -829,7 +831,7 @@ def proxy(path):
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v3.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
@@ -906,12 +908,12 @@ def main():
     ap.add_argument("--assinatura-y", type=int, default=300, help="distância da assinatura até a base")
     ap.add_argument("--vinheta", "--cartela", dest="vinheta", action="store_true",
                     help="fecha com a vinheta animada do evento (colunas de luz + selo)")
-    ap.add_argument("--cor", choices=["leve", "sobrio", "quente", "fria", "contraste", "pb", "nenhuma"], default=None)
+    ap.add_argument("--cor", choices=["natural", "leve", "sobrio", "quente", "fria", "contraste", "pb", "nenhuma"], default=None)
     ap.add_argument("--lut", help="arquivo .cube (substitui a cor leve)")
     ap.add_argument("--sem-padronizar", action="store_true", help="não iguala a cor entre os clipes")
-    ap.add_argument("--forca-cor", type=float, default=1.0, help="força da padronização (0–1,3)")
+    ap.add_argument("--forca-cor", type=float, default=0.45, help="força da padronização (0–1,3); padrão leve: só iguala")
     ap.add_argument("--cor-ref", help="iguala a exposição/saturação de todos a este clipe (o 'clipe modelo')")
-    ap.add_argument("--sem-nitidez", dest="nitidez", action="store_false")
+    ap.add_argument("--nitidez", dest="nitidez", action="store_true", help="nitidez leve (desligada: visual do iPhone)")
     ap.add_argument("--qualidade", choices=["maxima", "rapida"], default="maxima")
     ap.add_argument("--max", type=float, default=15, help="divide em partes de até S segundos (0 = não divide)")
     ap.add_argument("--duracao", type=float, help="duração alvo do aftermovie")
@@ -978,7 +980,7 @@ def main():
     for kk, vv in (tabela.get(estilo, {}) if estilo else {}).items():
         if getattr(args, kk, None) in (None, False):
             setattr(args, kk, vv)
-    args.cor = args.cor or "leve"
+    args.cor = args.cor or "natural"
     args.ritmo = args.ritmo or "batida"
     args.legenda_estilo = args.legenda_estilo or "palavra"
     if args.corte is None:

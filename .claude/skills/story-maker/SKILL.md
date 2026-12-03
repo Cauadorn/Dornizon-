@@ -88,6 +88,11 @@ Obs.: o script aceita fotos misturadas no vídeo, mas os stories são só vídeo
 
 ## Cor e qualidade (padrão em todo story)
 
+**Regra do Cauã (03/12): sem filtro. Visual da câmera do iPhone.** Padrão `--cor natural` = só uma curva que segura o branco (nada de saturação/contraste/tom). Padronização entre clipes leve (`--forca-cor 0.45`), só pra igualar exposição/balanço de branco. Sem nitidez artificial. Estilos (`leve`, `sobrio`, `quente`...) só se ele pedir.
+iPhone grava HLG (HDR): o motor converte pra SDR (`npl=400`, mobius) numa cópia 1080x1920 em cache e mede o estouro (alvo: <1% da imagem acima de 95%).
+Teto/luz estourada: `--sem-teto 0.10`; clipe a clipe com `--ajuste 'NOME:teto=0.14,ancora=1,topo=0.24'` (topo escurecido em degradê, sem cortar cabeça).
+
+
 - **Padronização automática entre ambientes** (sempre ligada): cada clipe é analisado (~10 quadros) e ganha um LUT próprio 33³ aplicado em 16 bits antes do estilo: tira parte da dominante de cor (menos em ambiente escuro, pra noite continuar quente), acerta preto/branco, puxa a exposição pro alvo (mediana 0,40) sem lavar o preto e iguala a saturação. Ambiente escuro ganha redução de ruído leve (`hqdn3d`). `--cor-ref <clipe>` iguala todos a um clipe modelo; `--forca-cor 0.5` suaviza; `--sem-padronizar` desliga.
 - Depois vem o tratamento do estilo (`leve`, `quente`, `fria`, `contraste`, `pb`) ou a LUT da pasta do Drive.
 - **Qualidade máxima** (padrão): escala lanczos com arredondamento preciso, H.264 High `preset faster`, CRF 17 (medium dava +50% de tempo pra 0,1% de ganho), `tune film`, aq-mode 3, até 20 Mb/s, nitidez leve no fim (o Instagram amolece). `--qualidade rapida` volta pro veryfast/CRF 19. Story de 15 s ≈ 25 s de edição.
