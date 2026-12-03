@@ -127,6 +127,8 @@ Também no banco (pra usar à mão): paparazzi com flashes (credenciamento/tapet
 - `--estabilizar`: vid.stab em 2 passadas na cópia de edição (tremida da mão), com zoom mínimo pra esconder bordas. Fica em cache.
 - `--tela`: sai em **1080x2340** (tela do iPhone), que é o que o Cauã prefere ("do tamanho da tela"). Imagens/grades também: 2160x4680.
 - Vídeo torto: `--ajuste 'NOME:girar=-27'` endireita no 4K (zoom mínimo sem canto preto). Vídeo horizontal: `encaixar=1` (quadro inteiro no centro + fundo desfocado).
+- **Colunas com quem fala** (pedido do Cauã): `--colunas-de 'IMG_A:ini,IMG_B:ini,IMG_C:ini' --colunas-pos 1 --colunas-dur 4` monta 3 colunas entrando uma a uma (0,55 s entre elas); `cx=` centra a pessoa na coluna; `so_colunas=1` tira o clipe do resto da sequência.
+- **Enquadramento de quem apresenta**: da cintura pra cima, com zoom tirado do 4K (`pz=1.9,x=..,ya=0.25`), não corpo inteiro.
 - **Nunca cortar cabeça**: a aproximação lenta mira o terço de cima; clipe endireitado usa `rz=1.15,ry=-1` (folga pra cima); conferir 1 quadro/segundo do vídeo final antes de mandar.
 - **Nunca usar take com tela/slide com conteúdo (dado sensível) nem take feio (mão no rosto, olhando celular, câmera girando).** Revisar a folha de quadros com o tempo em cada quadro e escolher `ini=` do trecho limpo.
 - Seleção: quando ele pede "pega os melhores" de uma pasta, olhar a folha de quadros de cada clipe e descartar torto/inclinado demais, fora do tema e arquivos quebrados; dizer quais entraram e por quê.

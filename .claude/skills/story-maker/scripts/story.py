@@ -488,13 +488,16 @@ def colunas_chain(k, p, fontes_info, args=None):
     cw, gap = 352, 12
     f = [f"color=c=0x040A08:s={W}x{H}:r={FPS}:d={d + 0.5:.3f},format=yuv420p[cbg{k}]"]
     cur = f"[cbg{k}]"
+    passo = p.get("passo_col", 0.12)
     for i, (si, a) in enumerate(p["colunas"]):
+        cx = ajuste_clipe(args, fontes_info[si][0]).get("cx", 0.5) if args else 0.5
+        x0 = int(min(max(cx * W - cw / 2, 0), W - cw))
         f.append(f"[{si}:v]trim=start={a:.4f}:end={a + d + 0.2:.4f},setpts=PTS-STARTPTS,"
-                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},crop={cw}:{H}:{(W - cw) // 2}:0"
+                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},crop={cw}:{H}:{x0}:0"
                  f"{cor_clipe(args, si)},"
                  f"fps={FPS},tpad=stop_mode=clone:stop_duration=1,format=yuv420p[cc{k}_{i}]")
         sinal = "-" if i % 2 == 0 else ""
-        t0 = 0.12 * i
+        t0 = passo * i
         y = f"{sinal}{H}*pow(min(1,max(0,1-(t-{t0:.2f})/0.32)),3)"
         f.append(f"{cur}[cc{k}_{i}]overlay=x={i * (cw + gap)}:y='{y}':eof_action=pass[co{k}_{i}]")
         cur = f"[co{k}_{i}]"
@@ -959,6 +962,9 @@ def main():
     ap.add_argument("--nome-tempo", help="janela do nome, ex.: 1-4")
     ap.add_argument("--cinema", action="store_true", help="faixas pretas em cima e embaixo")
     ap.add_argument("--estabilizar", action="store_true", help="estabiliza a tremida da mão (vid.stab, 2 passadas)")
+    ap.add_argument("--colunas-de", help="bloco de colunas com clipes escolhidos: 'NOME:ini,NOME:ini,NOME:ini'")
+    ap.add_argument("--colunas-pos", type=int, default=1, help="posição do bloco de colunas na sequência")
+    ap.add_argument("--colunas-dur", type=float, default=4.0, help="duração do bloco de colunas")
     ap.add_argument("--tela", action="store_true", help="formato da tela do iPhone (1080x2340) em vez de 9:16")
     ap.add_argument("--sem-teto", type=float, default=0.0,
                     help="reenquadra mais baixo cortando o topo (teto/luzes estouradas): 0.15 = corta 15%%")
@@ -1100,6 +1106,8 @@ def main():
             # na ordem dos arquivos; cada foto entra uma vez só
             for _ in range(len(fontes_info)):
                 si = nxt % len(fontes_info); nxt += 1
+                if ajuste_clipe(args, fontes_info[si][0]).get("so_colunas"):
+                    continue
                 if fontes_info[si][1] is not None or si not in usadas or not tem_video:
                     break
             dsrc = fontes_info[si][1]
@@ -1156,6 +1164,18 @@ def main():
             dsrc = fontes_info[si][1]
             cols.append((si, min(dsrc * (0.3 + 0.15 * i), max(0, dsrc - d0 - 0.3))))
         pecas = [dict(src=cols[0][0], a=cols[0][1], d=d0, vel=1.0, colunas=cols)] + pecas[n0:]
+
+    if getattr(args, "colunas_de", None):
+        cols = []
+        for item in args.colunas_de.split(","):
+            nome, _, ini_c = item.partition(":")
+            for i_, x_ in enumerate(fontes_info):
+                if nome and nome in os.path.basename(x_[0]) or nome in os.path.basename(args.clipes[i_]):
+                    cols.append((i_, float(ini_c or 0)))
+                    break
+        if len(cols) >= 2:
+            pecas.insert(min(args.colunas_pos, len(pecas)),
+                         dict(src=cols[0][0], a=cols[0][1], d=qf(args.colunas_dur), vel=1.0, colunas=cols, passo_col=0.55))
 
     # abertura strobe: 6 flashes P&B de 0,1 s (no aftermovie ocupam a 1ª batida)
     if args.abertura == "strobe":
