@@ -826,7 +826,7 @@ def planejar_sfx(args, pecas):
 CACHE = os.path.expanduser("~/.cache/story-maker")
 
 
-def proxy(path, estab=False, encaixar=False):
+def proxy(path, estab=False, encaixar=False, girar=0.0):
     """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
     vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -837,15 +837,23 @@ def proxy(path, estab=False, encaixar=False):
     except ValueError:
         return path
     hdr = tr in ("arib-std-b67", "smpte2084")
-    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and H == 1920:
+    if max(w_, h_) <= 1920 and not hdr and not estab and not encaixar and not girar and H == 1920:
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}{'-fit' if encaixar else ''}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}' if girar else ''}.mp4")
     if os.path.exists(out):
         return out
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
           + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
+    if girar:
+        # endireita vídeo gravado torto: gira no 4K e dá o zoom mínimo pra não aparecer canto preto
+        import math
+        a = math.radians(girar)
+        z = abs(math.cos(a)) + (H / W) * abs(math.sin(a))
+        vf = (f"rotate={a:.5f}:fillcolor=black,scale=iw*{z:.4f}:ih*{z:.4f},"
+              f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,crop={W}:{H}"
+              + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
     if encaixar:
         # vídeo horizontal: quadro inteiro no centro + cópia desfocada e escurecida no fundo
         hd = ("," + HDR_SDR) if hdr else ""
@@ -963,7 +971,8 @@ def main():
     vids_ = [c for c in args.clipes if os.path.splitext(c)[1].lower() not in FOTO_EXT]
     with ThreadPoolExecutor(3) as ex:
         prox = dict(zip(vids_, ex.map(lambda c_: proxy(c_, args.estabilizar,
-                                                       bool(ajuste_clipe(args, c_).get("encaixar"))), vids_)))
+                                                       bool(ajuste_clipe(args, c_).get("encaixar")),
+                                                       ajuste_clipe(args, c_).get("girar", 0.0)), vids_)))
     fontes_info = []
     for c in args.clipes:
         c = prox.get(c, c)
