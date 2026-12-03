@@ -125,7 +125,11 @@ Também no banco (pra usar à mão): paparazzi com flashes (credenciamento/tapet
 ## Estabilização e formato de tela
 
 - `--estabilizar`: vid.stab em 2 passadas na cópia de edição (tremida da mão), com zoom mínimo pra esconder bordas. Fica em cache.
-- `--tela`: sai em **1080x2340** (tela do iPhone), que é o que o Cauã prefere ("do tamanho da tela"). Imagens/grades também: 2160x4680.
+- **Story de vídeo: 1080x1920 (padrão, sem `--tela`).** Em 03/12 o Cauã pediu: "o tamanho ta errado pra story… faz em 1080x1920".
+- `--tela` (1080x2340, tela do iPhone) só se ele pedir de novo. Imagens/grades já entregues em 2160x4680.
+- Take com zoom da câmera durante a gravação: `--ajuste "IMG_X:estab=0"` (a estabilização aproxima demais e corta cabeça).
+- Final suave sem perder ritmo: `--fim-suave 0.8` a `1.6` (último take fica mais, escurece 0,7 s, música baixa). Panorâmica de grupo no fim: `vel=2.2` pra pegar todo mundo.
+- Selo maior: `--assinatura-larg 270`. Textos extras ao longo do vídeo: `--textos "ini-fim@Texto *destaque*"`.
 - Vídeo torto: `--ajuste 'NOME:girar=-27'` endireita no 4K (zoom mínimo sem canto preto). Vídeo horizontal: `encaixar=1` (quadro inteiro no centro + fundo desfocado).
 - **Colunas com quem fala** (pedido do Cauã): `--colunas-de 'IMG_A:ini,IMG_B:ini,IMG_C:ini' --colunas-pos 1 --colunas-dur 4` monta 3 colunas entrando uma a uma (0,55 s entre elas); `cx=` centra a pessoa na coluna; `so_colunas=1` tira o clipe do resto da sequência.
 - **Enquadramento de quem apresenta**: da cintura pra cima, com zoom tirado do 4K (`pz=1.9,x=..,ya=0.25`), não corpo inteiro.
