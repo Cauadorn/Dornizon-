@@ -707,7 +707,7 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
         f.append(f"{v}[let]overlay=0:0:eof_action=pass,format=yuv420p[vlt]"); v = "[vlt]"
     if args.assinatura != "nenhuma":
         png = SELO if args.assinatura == "selo" else LOGO
-        lw = 210 if args.assinatura == "selo" else 150
+        lw = args.assinatura_larg or (210 if args.assinatura == "selo" else 150)
         li = extra; extra += 1
         entradas += ["-loop", "1", "-framerate", str(FPS), "-i", png]
         f.append(f"[{li}:v]scale={lw}:-1,format=rgba,colorchannelmixer=aa=0.92[lg]")
@@ -1026,6 +1026,7 @@ def main():
     ap.add_argument("--vol-sfx", type=float, default=1.0)
     ap.add_argument("--sfx-happy", action="store_true", help="abre com agulha no vinil + brinde de taças")
     ap.add_argument("--assinatura", choices=["selo", "logo", "nenhuma"], default="selo")
+    ap.add_argument("--assinatura-larg", type=int, default=0, help="largura do selo/logo em px (padrão 210 selo, 150 logo)")
     ap.add_argument("--assinatura-y", type=int, default=300, help="distância da assinatura até a base")
     ap.add_argument("--vinheta", "--cartela", dest="vinheta", action="store_true",
                     help="fecha com a vinheta animada do evento (colunas de luz + selo)")
