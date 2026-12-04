@@ -592,7 +592,7 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     c = f"[{si}:v]trim=start={s0:.4f}:end={s1:.4f},setpts=(PTS-STARTPTS)/{sp:.4f}"
                     if sp < 0.9 and fx is None and fps_fonte(fontes_info[si][0]) * sp < FPS * 1.5:
                         # câmera lenta de vídeo 30 fps: cria os quadros que faltam (fica liso, sem engasgo)
-                        c += f",minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
+                        c += f",minterpolate=fps={FPS}:mi_mode=mci:mc_mode=obmc:me_mode=bidir:vsbmc=0"
                     if mult > 2:
                         c += f",tmix=frames={int(min(6, mult))}"
                     c += (f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int"
