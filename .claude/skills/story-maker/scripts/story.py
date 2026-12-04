@@ -468,6 +468,20 @@ def transferencia(path):
     return r.stdout.strip()
 
 
+_FPS_CACHE = {}
+
+
+def fps_fonte(path):
+    if path not in _FPS_CACHE:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate",
+                            "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
+        try:
+            a, b = r.split("/"); _FPS_CACHE[path] = float(a) / float(b)
+        except (ValueError, ZeroDivisionError):
+            _FPS_CACHE[path] = 30.0
+    return _FPS_CACHE[path]
+
+
 def ajuste_clipe(args, caminho):
     """--ajuste 'IMG_7395:teto=0.14,ancora=1,brilho=-0.06,topo=0.22' (vale p/ clipes cujo nome contém a chave)."""
     out = {}
@@ -576,6 +590,9 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     if p.get("freeze"):
                         s1 = s0 + 1.5 / FPS
                     c = f"[{si}:v]trim=start={s0:.4f}:end={s1:.4f},setpts=(PTS-STARTPTS)/{sp:.4f}"
+                    if sp < 0.9 and fx is None and fps_fonte(fontes_info[si][0]) * sp < FPS * 1.5:
+                        # câmera lenta de vídeo 30 fps: cria os quadros que faltam (fica liso, sem engasgo)
+                        c += f",minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
                     if mult > 2:
                         c += f",tmix=frames={int(min(6, mult))}"
                     c += (f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int"
@@ -1171,7 +1188,9 @@ def main():
         pos = [(d or 0) * 0.15 for _, d, _, _ in fontes_info]
         usadas, nxt = set(), 0
         tem_video = any(x[1] for x in fontes_info)
-        for k, d in enumerate(durs):
+        k_ = 0
+        while k_ < len(durs):
+            d = durs[k_]; k_ += 1
             # na ordem dos arquivos; cada foto entra uma vez só
             for _ in range(len(fontes_info)):
                 si = nxt % len(fontes_info); nxt += 1
@@ -1179,6 +1198,10 @@ def main():
                     continue
                 if fontes_info[si][1] is not None or si not in usadas or not tem_video:
                     break
+            # longo=N: o take fica N cortes seguidos (bom pra câmera lenta), sem sair da batida
+            for _ in range(int(ajuste_clipe(args, fontes_info[si][0]).get("longo", 1)) - 1):
+                if k_ < len(durs):
+                    d += durs[k_]; k_ += 1
             dsrc = fontes_info[si][1]
             if dsrc is None:
                 usadas.add(si)
