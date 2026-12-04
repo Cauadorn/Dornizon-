@@ -557,8 +557,19 @@ def faixas_chain(k, p, fontes_info, args, cur, f, gap, passo, nfr):
 def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
     """pecas: dict(src, a, d, vel, zoom, tin, tout, bw). Devolve (entradas, filtro, vout, aout, duração)."""
     entradas, f, vlab, alab = [], [], [], []
-    for src, _dur, _aud, foto in fontes_info:
-        entradas += (["-loop", "1", "-framerate", str(FPS), "-i", src] if foto else ["-i", src])
+    # cada vídeo entra só com o trecho usado (-ss/-t): com muitos takes, abrir tudo inteiro estoura a memória
+    tem_col = any(p_.get("colunas") for p_ in pecas)
+    off_src = {}
+    for si_, (src, _dur, _aud, foto) in enumerate(fontes_info):
+        ps_ = [p_ for p_ in pecas if p_["src"] == si_]
+        if foto or not ps_ or tem_col:
+            off_src[si_] = 0.0
+            entradas += (["-loop", "1", "-framerate", str(FPS), "-i", src] if foto else ["-i", src])
+            continue
+        a0 = max(0.0, min(p_["a"] for p_ in ps_) - 0.2)
+        a1 = max(p_["a"] + sum(o_ * m_ for o_, m_, _ in partes(p_)) * p_["vel"] + 0.3 for p_ in ps_)
+        off_src[si_] = a0
+        entradas += ["-ss", f"{a0:.3f}", "-t", f"{a1 - a0:.3f}", "-i", src]
     extra = len(fontes_info)
     dur_total = 0.0
     kb = 0  # contador de fotos para alternar o Ken Burns
@@ -584,7 +595,7 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                          f"zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}")
                 else:
                     sp = p["vel"] * mult
-                    s0 = p["a"] + cons
+                    s0 = p["a"] - off_src.get(si, 0.0) + cons
                     s1 = s0 + out * sp
                     cons += out * sp
                     if p.get("freeze"):
@@ -652,7 +663,8 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
             vlab.append(f"[v{k}]")
         if has_audio and not args.mudo and not foto and not p.get("bw"):
             at = ",".join(atempo_chain(p["vel"]))
-            f.append(f"[{si}:a]atrim={p['a']:.4f}:{p['a'] + d * p['vel']:.4f},asetpts=PTS-STARTPTS"
+            a_o = p['a'] - off_src.get(si, 0.0)
+            f.append(f"[{si}:a]atrim={a_o:.4f}:{a_o + d * p['vel']:.4f},asetpts=PTS-STARTPTS"
                      + (f",{at}" if at else "")
                      + f",aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:{d:.4f},"
                        f"afade=t=in:d=0.015,afade=t=out:st={max(0, d - 0.02):.4f}:d=0.02[a{k}]")
