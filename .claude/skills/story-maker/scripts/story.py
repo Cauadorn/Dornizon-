@@ -603,7 +603,7 @@ def montar(args, pecas, fontes_info, com_video=True, musica_seg=None):
                     c = f"[{si}:v]trim=start={s0:.4f}:end={s1:.4f},setpts=(PTS-STARTPTS)/{sp:.4f}"
                     if sp < 0.9 and fx is None and fps_fonte(fontes_info[si][0]) * sp < FPS * 1.5:
                         # câmera lenta de vídeo 30 fps: cria os quadros que faltam (fica liso, sem engasgo)
-                        c += f",minterpolate=fps={FPS}:mi_mode=mci:mc_mode=obmc:me_mode=bidir:vsbmc=0"
+                        c += f",minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none"
                     if mult > 2:
                         c += f",tmix=frames={int(min(6, mult))}"
                     c += (f",scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int"
@@ -938,12 +938,15 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.
         return path
     os.makedirs(CACHE, exist_ok=True)
     st = os.stat(path)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{'-stab2' if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c{f'z{rz:g}x{rx:g}y{ry:g}' if rz != 1 else ''}' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}{f'-pz{pz:g}y{ya:g}' if pz != 1 else ''}{f'-faixa{faixa:g}' if faixa != 1 else ''}.mp4")
+    # estabilização no quadro 1,5x maior: o zoom do vid.stab sai do 4K, não de 1080 ampliado (fica nítido)
+    hq = estab and not (girar or encaixar or foco)
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{('-stab3' if hq else '-stab2') if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c{f'z{rz:g}x{rx:g}y{ry:g}' if rz != 1 else ''}' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}{f'-pz{pz:g}y{ya:g}' if pz != 1 else ''}{f'-faixa{faixa:g}' if faixa != 1 else ''}.mp4")
     if os.path.exists(out):
         return out
     # pz: zoom feito no 4K (enquadra mais fechado sem perder nitidez); xa/ya: posição do recorte
-    vf = (f"scale={int(W * pz)}:{int(H * pz)}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,"
-          f"crop={W}:{H}:(iw-{W})*{xa:.3f}:(ih-{H})*{ya:.3f}"
+    W_, H_ = ((int(W * 1.5) // 2 * 2, int(H * 1.5) // 2 * 2) if hq else (W, H))
+    vf = (f"scale={int(W_ * pz)}:{int(H_ * pz)}:force_original_aspect_ratio=increase:flags=lanczos+accurate_rnd+full_chroma_int,"
+          f"crop={W_}:{H_}:(iw-{W_})*{xa:.3f}:(ih-{H_})*{ya:.3f}"
           + ("," + HDR_SDR if hdr else "") + ",format=yuv420p")
     if girar:
         # endireita vídeo gravado torto: gira no 4K e dá o zoom mínimo pra não aparecer canto preto
@@ -992,7 +995,8 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.
             f"vidstabdetect=shakiness=10:accuracy=15:stepsize=4:result={trf}", "-f", "null", "-"])
         tmp2 = out + ".tmp2.mp4"
         sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", tmp_out, "-vf",
-            f"vidstabtransform=input={trf}:smoothing=45:optzoom=1:interpol=bicubic,unsharp=5:5:0.3:5:5:0",
+            f"vidstabtransform=input={trf}:smoothing=45:optzoom=1:interpol=bicubic"
+            + (f",scale={W}:{H}:flags=lanczos+accurate_rnd+full_chroma_int,unsharp=5:5:0.25:5:5:0" if hq else ",unsharp=5:5:0.3:5:5:0"),
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "copy", "-movflags", "+faststart", tmp2])
         os.replace(tmp2, tmp_out)
         os.remove(trf)
@@ -1396,8 +1400,8 @@ def main():
         entradas, f, vout, aout, dur = montar(args, pecas, fontes_info, com_video=True,
                                               musica_seg=args.musica_inicio if args.musica else None)
         cortes = pontos_divisao(dur, args.max, palavras)
-        preset = "ultrafast" if args.rapido else ("faster" if args.qualidade == "maxima" else "veryfast")
-        enc = ["-c:v", "libx264", "-preset", preset, "-crf", "17" if args.qualidade == "maxima" else "19",
+        preset = "ultrafast" if args.rapido else ("medium" if args.qualidade == "maxima" else "veryfast")
+        enc = ["-c:v", "libx264", "-preset", preset, "-crf", "15" if args.qualidade == "maxima" else "19",
                "-tune", "film", "-x264-params", "aq-mode=3",
                "-maxrate", "20M", "-bufsize", "40M", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
                "-fps_mode", "cfr", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
