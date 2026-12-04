@@ -923,7 +923,7 @@ def mascara_pessoa(fx, fy, out):
     return out
 
 
-def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.0, rx=0.0, ry=0.0, pz=1.0, ya=0.5, faixa=1.0):
+def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.0, rx=0.0, ry=0.0, pz=1.0, ya=0.5, faixa=1.0, suave=45):
     """Clipe 4K/HDR do iPhone -> cópia 1080x1920 SDR (CRF 12) em cache. Evita estourar memória com
     vários 4K abertos e deixa as reexportações (troca de texto/música) muito mais rápidas."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -940,7 +940,7 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.
     st = os.stat(path)
     # estabilização no quadro 1,5x maior: o zoom do vid.stab sai do 4K, não de 1080 ampliado (fica nítido)
     hq = estab and not (girar or encaixar or foco)
-    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{('-stab3' if hq else '-stab2') if estab else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c{f'z{rz:g}x{rx:g}y{ry:g}' if rz != 1 else ''}' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}{f'-pz{pz:g}y{ya:g}' if pz != 1 else ''}{f'-faixa{faixa:g}' if faixa != 1 else ''}.mp4")
+    out = os.path.join(CACHE, f"{os.path.basename(path)}-{st.st_size}-{int(st.st_mtime)}-v4-{W}x{H}{('-stab3' if hq else '-stab2') if estab else ''}{f'-s{suave:g}' if estab and suave != 45 else ''}{'-fit' if encaixar else ''}{f'-rot{girar:g}c{f'z{rz:g}x{rx:g}y{ry:g}' if rz != 1 else ''}' if girar else ''}{f'-foco{foco[0]:g}_{foco[1]:g}' if foco else ''}{f'-x{xa:g}' if xa != 0.5 else ''}{f'-pz{pz:g}y{ya:g}' if pz != 1 else ''}{f'-faixa{faixa:g}' if faixa != 1 else ''}.mp4")
     if os.path.exists(out):
         return out
     # pz: zoom feito no 4K (enquadra mais fechado sem perder nitidez); xa/ya: posição do recorte
@@ -995,7 +995,7 @@ def proxy(path, estab=False, encaixar=False, girar=0.0, foco=None, xa=0.5, rz=1.
             f"vidstabdetect=shakiness=10:accuracy=15:stepsize=4:result={trf}", "-f", "null", "-"])
         tmp2 = out + ".tmp2.mp4"
         sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", tmp_out, "-vf",
-            f"vidstabtransform=input={trf}:smoothing=45:optzoom=1:interpol=bicubic"
+            f"vidstabtransform=input={trf}:smoothing={int(suave)}:optzoom=1:interpol=bicubic"
             + (f",scale={W}:{H}:flags=lanczos+accurate_rnd+full_chroma_int,unsharp=5:5:0.25:5:5:0" if hq else ",unsharp=5:5:0.3:5:5:0"),
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "copy", "-movflags", "+faststart", tmp2])
         os.replace(tmp2, tmp_out)
@@ -1123,7 +1123,8 @@ def main():
                                                        ajuste_clipe(args, c_).get("ry", 0.0),
                                                        ajuste_clipe(args, c_).get("pz", 1.0),
                                                        ajuste_clipe(args, c_).get("ya", 0.5),
-                                                       ajuste_clipe(args, c_).get("faixa", 1.0)), vids_)))
+                                                       ajuste_clipe(args, c_).get("faixa", 1.0),
+                                                       ajuste_clipe(args, c_).get("suave", 45)), vids_)))
     fontes_info = []
     for c in args.clipes:
         c = prox.get(c, c)
