@@ -9,167 +9,225 @@
   @font-face{font-family:"Poppins";font-weight:400;src:url(../fonts/Poppins-Regular.ttf)}
   @font-face{font-family:"Poppins";font-weight:500;src:url(../fonts/Poppins-Medium.ttf)}
   @font-face{font-family:"Poppins";font-weight:600;src:url(../fonts/Poppins-SemiBold.ttf)}
-  :root{--ivory:#fffbde;--tinta:#2a1433;--ameixa:#3d1c46;--plum:#5b216c;--violeta:#6225d8;--violeta-2:#7b4df2;
+  :root{--ivory:#fffbde;--ivory-2:#f4edcb;--tinta:#2a1433;--ameixa:#3d1c46;--cp:#482952;--plum:#5b216c;--violeta:#6225d8;--violeta-2:#7b4df2;
     --lavanda:#c0a5c4;--lavanda-2:#e4d6e6;--pink:#dd34a8;--manteiga:#f2cf7a}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:7560px;height:1350px;overflow:hidden}
   .faixa{position:relative;width:7560px;height:1350px;overflow:hidden;font-family:Poppins,sans-serif}
   .s{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
-  .s > .foto,.s > .recorte{position:absolute;inset:0;width:1080px;height:1350px}
-  .s > .foto{z-index:1} .s > .fundo{position:absolute;inset:0;z-index:2}
-  .s > .titulo{z-index:3} .s > .recorte{z-index:4} .s > .sobre{z-index:5}
-  .abs{position:absolute}
+  .foto{position:absolute;inset:0;width:1080px;height:1350px;z-index:1}
+  .mat{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .z{position:absolute;z-index:5}
+  .head{position:absolute;left:90px;right:90px;top:88px;display:flex;justify-content:space-between;font:500 20px/1 Poppins;letter-spacing:.02em;z-index:6}
   .sm{font:600 46px/1 Poppins;letter-spacing:-.01em;white-space:nowrap}
-  .big{font:400 300px/1 "Instrument Serif";letter-spacing:-.03em;white-space:nowrap}
-  .big i{font-style:italic}
+  .serif{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.03em;white-space:nowrap}
+  .serif i{font-style:italic}
   .apoio{font:400 27px/1.36 Poppins}
   .apoio b{font-weight:600}
-  .apoio u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(221,52,168,.45) 62%)}
-  .card{border-radius:22px;padding:24px 28px;border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta)}
-  .pill{display:inline-block;font:600 26px/1 Poppins;padding:14px 22px 13px;border-radius:999px;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
-  .pg{position:absolute;right:90px;bottom:92px;font:500 22px/1 Poppins;z-index:6}
-  .handle{position:absolute;font:500 24px/1 Poppins;color:var(--ivory);background:var(--pink);padding:.32em .7em .32em .5em;border-radius:8px;z-index:6}
+  .papel{position:absolute;z-index:5;box-shadow:8px 10px 0 rgba(42,20,51,.30),0 2px 0 rgba(42,20,51,.15);overflow:hidden}
+  .papel > svg.fibra{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+  .handle{position:absolute;font:500 24px/1 Poppins;color:var(--ivory);background:var(--pink);padding:.32em .7em .32em .5em;border-radius:8px;z-index:9}
   .handle svg{position:absolute;left:-20px;bottom:-18px}
-  .fita{position:absolute;height:84px;display:flex;align-items:center;gap:40px;padding:0 40px;white-space:nowrap;
-    font:600 36px/1 Poppins;letter-spacing:.02em;z-index:8;box-shadow:0 6px 0 rgba(42,20,51,.35)}
-  .postit{position:absolute;width:150px;height:150px;z-index:8;box-shadow:5px 7px 0 rgba(42,20,51,.28);
-    background-image:linear-gradient(rgba(0,0,0,.06),transparent 22%)}
-  .polaroid{position:absolute;background:#fffbde;padding:16px 16px 56px;z-index:8;box-shadow:7px 8px 0 rgba(42,20,51,.35);border:2px solid var(--tinta)}
-  .polaroid div{width:200px;height:210px;background-size:cover;background-position:center}
-  .layer{position:absolute;inset:0;pointer-events:none}
+  .cruza{position:absolute;z-index:3;pointer-events:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="fibra" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="3" seed="2"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .42  0 0 0 -.9 .62"/>
+  </filter>
+  <filter id="linhoF" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8 .03" numOctaves="2" seed="7" result="h"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .8" numOctaves="2" seed="3" result="v"/>
+    <feBlend in="h" in2="v" mode="multiply"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .4  0 0 0 -1.1 .9"/>
+  </filter>
+  <filter id="amassado" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".008 .011" numOctaves="5" seed="21"/>
+    <feDiffuseLighting lighting-color="#fff" surfaceScale="9"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting>
+  </filter>
+  <filter id="termico" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .52  0 0 0 -.7 .45"/>
+  </filter>
+</svg>
 <div class="faixa" id="faixa">
 
-  <!-- 1 · capa -->
+  <!-- 1 · CAPA · matéria: retícula de impressão -->
   <section class="s" style="left:0">
     <img class="foto" src="fotos/01.png">
-    <svg class="fundo" data-star="880,420,520,.2,15,7,#7b4df2,.55"></svg>
-    <div class="titulo abs" style="left:96px;top:232px;color:var(--ivory)">
-      <div class="sm">contratei o</div>
+    <div class="mat" style="background-image:radial-gradient(rgba(42,20,51,.55) 1.3px,transparent 1.7px);background-size:9px 9px;mix-blend-mode:multiply;opacity:.35;-webkit-mask-image:linear-gradient(#000 0,#000 40%,transparent 62%)"></div>
+    <div class="head" style="color:var(--ivory)"><span>o muse no estúdio</span><span>01 / 07</span></div>
+    <div class="z" style="left:90px;top:150px;color:var(--ivory)">
+      <div style="display:flex;align-items:baseline;gap:20px">
+        <span class="sm">contratei o</span>
+        <span class="serif" style="font-size:330px;line-height:.62;color:var(--manteiga)"><i>muse</i></span>
+      </div>
+      <div class="sm" style="text-align:right;margin-top:22px;padding-right:6px">pro meu estúdio.</div>
     </div>
-    <div class="titulo abs big" style="left:70px;top:178px;font-size:440px;color:var(--manteiga)"><i>muse</i></div>
-    <img class="recorte" src="fotos/01-recorte.png">
-    <div class="sobre abs pill" style="left:640px;top:500px;background:var(--pink);color:var(--ivory);transform:rotate(-5deg)">pro meu estúdio ✦</div>
-    <svg class="sobre abs" style="left:800px;top:240px" width="90" height="90" viewBox="0 0 24 24"><path d="M12 1.5C12.8 8 16 11.2 22.5 12 16 12.8 12.8 16 12 22.5 11.2 16 8 12.8 1.5 12 8 11.2 11.2 8 12 1.5Z" fill="#f2cf7a"/></svg>
-    <svg class="sobre abs" style="left:885px;top:335px" width="44" height="44" viewBox="0 0 24 24"><path d="M12 1.5C12.8 8 16 11.2 22.5 12 16 12.8 12.8 16 12 22.5 11.2 16 8 12.8 1.5 12 8 11.2 11.2 8 12 1.5Z" fill="#fffbde"/></svg>
-    <div class="pg" style="color:var(--ivory)">olha o que ele já faz →</div>
+    <div class="z" style="left:610px;top:470px;transform:rotate(-4deg);background:var(--pink);color:var(--ivory);font:600 24px/1 Poppins;padding:14px 20px 13px;border-radius:999px;box-shadow:4px 4px 0 var(--tinta);border:3px solid var(--tinta)">a ia nova do insta</div>
+    <div class="z" style="right:90px;bottom:96px;color:var(--ivory);font:500 22px/1 Poppins">o que ele já faz →</div>
   </section>
 
-  <!-- 2 · 50 ideias -->
+  <!-- 2 · 50 IDEIAS · matéria: papel pautado -->
   <section class="s" style="left:1080px">
     <img class="foto" src="fotos/02.png">
-    <svg class="fundo" data-star="140,700,380,-.15,14,6,#c0a5c4,.6"></svg>
-    <div class="titulo abs big" style="left:84px;top:210px;font-size:235px;color:var(--tinta)">50 ideias</div>
-    <div class="titulo abs" style="left:90px;top:372px;display:flex;align-items:baseline;gap:14px">
-      <span class="sm" style="color:var(--tinta)">de</span>
-      <span class="big" style="font-size:330px;color:var(--pink)"><i>post</i></span>
+    <div class="head" style="color:var(--tinta)"><span>o muse no estúdio</span><span>02 / 07</span></div>
+    <div class="papel" id="caderno" style="left:78px;top:150px;width:470px;height:900px;transform:rotate(-2deg);background:
+      linear-gradient(90deg,transparent 58px,rgba(221,52,168,.75) 58px,rgba(221,52,168,.75) 61px,transparent 61px),
+      repeating-linear-gradient(180deg,transparent 0,transparent 35px,rgba(123,77,242,.45) 35px,rgba(123,77,242,.45) 37px,transparent 37px,transparent 52px),
+      var(--ivory)">
+      <svg class="fibra" style="opacity:.55"><rect width="100%" height="100%" filter="url(#fibra)"/></svg>
+      <div style="position:absolute;left:82px;right:26px;top:0;color:var(--tinta)">
+        <div class="serif" style="font-size:112px;line-height:104px;height:104px">50 ideias</div>
+        <div style="display:flex;align-items:baseline;gap:12px;height:104px">
+          <span style="font:600 34px/104px Poppins">de</span><span class="serif" style="font-size:112px;line-height:104px;color:var(--pink)"><i>post</i></span>
+        </div>
+        <div style="font:400 23px/52px Poppins">
+          <div><b style="font-weight:600">01</b>&nbsp; o que eu descarto ✓</div>
+          <div style="text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:3px;opacity:.7"><b>02</b>&nbsp; 5 dicas de design</div>
+          <div style="text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:3px;opacity:.7"><b>03</b>&nbsp; frase motivacional</div>
+          <div><b style="font-weight:600">04</b>&nbsp; do briefing ao feed ✓</div>
+          <div style="text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:3px;opacity:.7"><b>05</b>&nbsp; trend sem contexto</div>
+          <div style="font-weight:500">… e mais 45 riscadas sem dó.</div>
+          <div>&nbsp;</div>
+          <div style="font-weight:600">pede assim: “meu perfil é</div>
+          <div style="font-weight:600">de [x], quero cliente,</div>
+          <div style="font-weight:600">me dá 50 ideias.”</div>
+          <div>as boas são as que só</div>
+          <div>você postaria.</div>
+        </div>
+      </div>
     </div>
-    <img class="recorte" src="fotos/02-recorte.png">
-    <div class="sobre abs card apoio" style="left:90px;top:800px;width:420px;background:var(--ivory);color:var(--tinta);transform:rotate(-2deg)">
-      conta o objetivo do seu perfil e pede 50. <b>eu corto 45 sem&nbsp;dó:</b> as boas são as que <u>só você</u> postaria.
-    </div>
-    <div class="sobre abs pill" style="left:110px;top:1085px;background:var(--tinta);color:var(--manteiga);font-size:21px;transform:rotate(2deg)">dica do próprio chefe do insta</div>
-    <div class="pg" style="color:var(--tinta)">01/05</div>
+    <div class="z" style="left:560px;top:1060px;transform:rotate(3deg);background:var(--tinta);color:var(--manteiga);font:600 20px/1 Poppins;padding:12px 18px 11px;border-radius:999px">dica do próprio chefe do insta</div>
   </section>
 
-  <!-- 3 · em alta -->
+  <!-- 3 · EM ALTA · matéria: papel de dicionário -->
   <section class="s" style="left:2160px">
-    <img class="foto" src="fotos/03.png">
-    <svg class="fundo" data-star="900,250,360,.1,14,6,#fffbde,.6"></svg>
-    <div class="titulo abs sm" style="left:0;right:0;top:250px;text-align:center;color:var(--tinta)">ele procura o que tá</div>
-    <div class="titulo abs big" style="left:0;right:0;top:250px;text-align:center;font-size:360px;color:var(--violeta)">em <i>alta</i></div>
-    <img class="recorte" src="fotos/03-recorte.png">
-    <div class="sobre abs card apoio" style="right:90px;top:760px;width:420px;background:var(--ivory);color:var(--tinta);transform:rotate(2.5deg)">
-      pergunta o que tá rodando no seu nicho <u>essa semana</u>, e por quê. <b>aí você entra no assunto do seu&nbsp;jeito.</b>
+    <img class="foto" src="fotos/03-paleta.png">
+    <div class="mat" style="mix-blend-mode:overlay;opacity:.5"><svg width="1080" height="1350"><filter id="g3"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="31"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#g3)"/></svg></div>
+    <div class="head" style="color:var(--ivory)"><span>o muse no estúdio</span><span>03 / 07</span></div>
+    <div class="papel" style="left:90px;top:140px;width:900px;height:405px;background:var(--ivory-2);transform:rotate(-1deg);padding:34px 44px 30px;color:var(--tinta)">
+      <svg class="fibra" style="opacity:.7"><rect width="100%" height="100%" filter="url(#fibra)"/></svg>
+      <div style="position:relative;display:flex;align-items:baseline;gap:22px;border-bottom:2px solid rgba(42,20,51,.8);padding-bottom:10px">
+        <span class="serif" style="font-size:150px;line-height:.78">em <i style="color:var(--violeta)">alta</i></span>
+        <span style="font:500 21px/1.3 Poppins;color:var(--plum)">loc. adj.<br>/ẽj ˈaw.tɐ/</span>
+        <span style="margin-left:auto;font:600 18px/1 Poppins;letter-spacing:.06em;color:var(--plum)">verbete do muse</span>
+      </div>
+      <div style="position:relative;font:400 25px/1.4 Poppins;margin-top:16px">
+        <div><b style="font-weight:600">1.</b> o que tá rodando no seu nicho <b style="font-weight:600">essa semana</b>, e&nbsp;o&nbsp;porquê de estar funcionando.</div>
+        <div style="margin-top:8px"><b style="font-weight:600">2.</b> assunto que você entra <b style="font-weight:600">do seu jeito</b>, sem copiar ninguém.</div>
+        <div style="margin-top:10px;font:500 21px/1.3 Poppins;color:var(--plum)">ex.: “muse, o que tá em alta entre designers essa&nbsp;semana?”</div>
+      </div>
     </div>
-    <div class="pg" style="color:var(--ivory)">02/05</div>
+    <div class="z" style="left:560px;top:640px;width:400px;transform:rotate(-3deg)">
+      <div style="background:var(--ivory);color:var(--tinta);border:3px solid var(--tinta);border-radius:28px;padding:22px 26px;box-shadow:6px 6px 0 var(--tinta);font:500 25px/1.35 Poppins">
+        achei <b style="font-weight:600">3 assuntos</b> rodando no seu nicho. quer que eu explique o&nbsp;porquê?</div>
+      <svg width="60" height="44" style="position:absolute;left:24px;bottom:-38px" viewBox="0 0 60 44"><path d="M6 0 L40 0 L4 42 Z" fill="#fffbde" stroke="#2a1433" stroke-width="3" stroke-linejoin="round"/><rect x="5" y="-4" width="38" height="6" fill="#fffbde"/></svg>
+    </div>
   </section>
 
-  <!-- 4 · números -->
+  <!-- 4 · NÚMEROS · matéria: papel térmico -->
   <section class="s" style="left:3240px">
     <img class="foto" src="fotos/04.png">
-    <svg class="fundo" data-star="980,180,340,.25,14,6,#c0a5c4,.55"></svg>
-    <div class="titulo abs sm" style="right:96px;top:250px;color:var(--tinta)">ele lê os seus</div>
-    <div class="titulo abs big" style="right:84px;top:225px;font-size:300px;color:var(--violeta)"><i>números</i></div>
-    <img class="recorte" src="fotos/04-recorte.png">
-    <div class="sobre abs card apoio" style="left:90px;top:875px;width:430px;background:var(--violeta);color:var(--ivory);transform:rotate(-1.5deg)">
-      mostra quais posts tiveram mais <b>salvamento e compartilhamento</b>, e o que eles têm em&nbsp;comum.
+    <div class="head" style="color:var(--tinta);left:300px"><span>o muse no estúdio</span><span>04 / 07</span></div>
+    <div class="z" style="right:90px;top:140px;text-align:right;color:var(--tinta)">
+      <div class="sm" style="margin-bottom:-18px">ele lê os seus</div>
+      <div class="serif" style="font-size:230px;line-height:.9;color:var(--violeta)"><i>números</i></div>
+      <div class="apoio" style="width:500px;margin:10px 0 0 auto">mostra o que teve mais <b>salvamento e compartilhamento</b>, e o que esses posts têm em&nbsp;comum.</div>
     </div>
-    <div class="pg" style="color:var(--tinta)">03/05</div>
+    <div class="papel" style="left:600px;top:858px;width:390px;height:400px;background:#fbf9f2;transform:rotate(3deg);padding:24px 28px;color:var(--tinta);font:500 21px/1.5 Poppins;
+      clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)">
+      <svg class="fibra" style="opacity:.9"><rect width="100%" height="100%" filter="url(#termico)"/></svg>
+      <div style="position:relative">
+        <div style="font:600 24px/1 Poppins;text-align:center;letter-spacing:.03em">relatório do muse</div>
+        <div style="text-align:center;font-size:15px;opacity:.7;margin-top:6px">últimos 12 posts</div>
+        <div style="border-top:2px dashed var(--tinta);margin:12px 0 8px"></div>
+        <div style="display:flex;justify-content:space-between"><span>capa com pergunta</span><span>▲▲▲</span></div>
+        <div style="display:flex;justify-content:space-between"><span>bastidor real</span><span>▲▲</span></div>
+        <div style="display:flex;justify-content:space-between"><span>dica genérica</span><span>▼</span></div>
+        <div style="border-top:2px dashed var(--tinta);margin:10px 0 8px"></div>
+        <div style="font-weight:600">em comum: a capa faz uma&nbsp;pergunta.</div>
+        <div style="text-align:center;font-size:15px;opacity:.7;margin-top:10px">volte sempre :)</div>
+      </div>
+    </div>
   </section>
 
-  <!-- 5 · salvos -->
+  <!-- 5 · SALVOS · matéria: papel amassado + papel cartão -->
   <section class="s" style="left:4320px">
     <img class="foto" src="fotos/05.png">
-    <svg class="fundo" data-star="920,330,400,0,14,6,#7b4df2,.55"></svg>
-    <div class="titulo abs sm" style="left:96px;top:288px;color:var(--ivory)">ele arruma os seus</div>
-    <div class="titulo abs big" style="left:70px;top:300px;font-size:400px;color:var(--manteiga)"><i>salvos</i></div>
-    <img class="recorte" src="fotos/05-recorte.png">
-    <div class="sobre abs card apoio" style="left:600px;top:120px;width:390px;background:var(--lavanda-2);color:var(--tinta);transform:rotate(2deg)">
-      aquela pasta com 800 referências vira pastas por assunto: <b>capa, letra, paleta, textura.</b>
+    <div class="mat" style="mix-blend-mode:soft-light;opacity:.55"><svg width="1080" height="1350"><rect width="1080" height="1350" filter="url(#amassado)"/></svg></div>
+    <div class="head" style="color:var(--ivory)"><span>o muse no estúdio</span><span>05 / 07</span></div>
+    <div class="z" style="left:90px;top:140px;color:var(--ivory)">
+      <div class="sm" style="margin-bottom:-6px">ele arruma os seus</div>
+      <div class="serif" style="font-size:280px;line-height:.9;color:var(--manteiga);margin-left:-8px"><i>salvos</i></div>
+      <div class="apoio" style="width:430px;margin-top:6px">aquela pasta com 800 referências vira <b>uma pasta por&nbsp;assunto.</b></div>
     </div>
-    <div class="pg" style="color:var(--ivory)">04/05</div>
+    <div id="pastas" class="z" style="left:650px;top:420px;width:400px;height:280px"></div>
   </section>
 
-  <!-- 6 · roteiro -->
+  <!-- 6 · ROTEIRO · matéria: linho -->
   <section class="s" style="left:5400px">
     <img class="foto" src="fotos/06.png">
-    <svg class="fundo" data-star="120,240,360,.3,14,6,#fffbde,.4"></svg>
-    <div class="titulo abs sm" style="left:96px;top:128px;color:var(--ivory)">ele rascunha o</div>
-    <div class="titulo abs big" style="left:72px;top:175px;font-size:330px;color:var(--manteiga)"><i>roteiro</i></div>
-    <img class="recorte" src="fotos/06-recorte.png">
-    <div class="sobre abs card apoio" style="left:90px;top:560px;width:400px;background:var(--ivory);color:var(--tinta);transform:rotate(1.5deg)">
-      manda o texto do carrossel e pede um reels de 30s: <b>gancho, 3 cenas e chamada no&nbsp;fim.</b>
+    <div class="mat" style="mix-blend-mode:soft-light;opacity:.5;background:repeating-linear-gradient(90deg,rgba(255,251,222,.25) 0 2px,transparent 2px 9px)"></div>
+    <div class="head" style="color:var(--ivory)"><span>o muse no estúdio</span><span>06 / 07</span></div>
+    <div class="z" style="left:90px;top:140px;color:var(--ivory)">
+      <div class="sm" style="margin-bottom:-8px">ele rascunha o</div>
+      <div class="serif" style="font-size:270px;line-height:.9;color:var(--manteiga);margin-left:-6px"><i>roteiro</i></div>
     </div>
-    <div class="pg" style="color:var(--ivory)">05/05</div>
+    <div class="papel" style="left:90px;top:470px;width:430px;height:600px;background:var(--ivory);transform:rotate(-1.5deg);padding:30px 32px;color:var(--tinta)">
+      <svg class="fibra" style="opacity:.85"><rect width="100%" height="100%" filter="url(#linhoF)"/></svg>
+      <div style="position:relative">
+        <div style="display:flex;justify-content:space-between;font:600 17px/1 Poppins;letter-spacing:.06em;color:var(--plum)"><span>roteiro · reels</span><span>30s</span></div>
+        <div style="border-top:2px solid var(--tinta);margin:12px 0 16px"></div>
+        <div style="font:600 20px/1.2 Poppins">cena 1 <span style="font-weight:400;color:var(--plum)">· 0–3s</span></div>
+        <div style="font:400 21px/1.35 Poppins;margin:4px 0 14px">gancho: a pergunta da&nbsp;capa.</div>
+        <div style="font:600 20px/1.2 Poppins">cena 2 <span style="font-weight:400;color:var(--plum)">· 3–12s</span></div>
+        <div style="font:400 21px/1.35 Poppins;margin:4px 0 14px">o problema, na voz do&nbsp;cliente.</div>
+        <div style="font:600 20px/1.2 Poppins">cena 3 <span style="font-weight:400;color:var(--plum)">· 12–25s</span></div>
+        <div style="font:400 21px/1.35 Poppins;margin:4px 0 14px">a virada, mostrando o&nbsp;trabalho.</div>
+        <div style="font:600 20px/1.2 Poppins">fim <span style="font-weight:400;color:var(--plum)">· 25–30s</span></div>
+        <div style="font:400 21px/1.35 Poppins;margin:4px 0 0">a chamada pro&nbsp;comentário.</div>
+        <div style="border-top:2px dashed rgba(42,20,51,.5);margin:18px 0 12px"></div>
+        <div style="font:500 18px/1.35 Poppins;color:var(--plum)">é só mandar o texto do carrossel e pedir&nbsp;assim.</div>
+      </div>
+    </div>
   </section>
 
-  <!-- 7 · chamada -->
+  <!-- 7 · CHAMADA · matéria: meio-tom -->
   <section class="s" style="left:6480px">
     <img class="foto" src="fotos/07.png">
-    <svg class="fundo" data-star="960,1150,380,.1,14,6,#dd34a8,.45"></svg>
-    <div class="titulo abs sm" style="left:0;right:0;top:178px;text-align:center;color:var(--ivory)">e o que ele não faz?</div>
-    <div class="titulo abs big" style="left:0;right:0;top:215px;text-align:center;font-size:270px;color:var(--ivory)">a ideia <i style="color:var(--manteiga)">boa.</i></div>
-    <img class="recorte" src="fotos/07-recorte.png">
-    <div class="sobre abs pill" style="left:700px;top:520px;background:var(--manteiga);color:var(--tinta);font-size:22px;transform:rotate(6deg)">essa continua comigo</div>
-    <div class="sobre abs" id="balao" style="left:387px;top:732px;width:340px;height:200px;display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--tinta);transform:rotate(-4.3deg);transform-origin:50% 50%">
+    <div class="mat" style="background-image:radial-gradient(rgba(255,251,222,.9) 1.2px,transparent 1.6px);background-size:10px 10px;mix-blend-mode:soft-light;opacity:.55;-webkit-mask-image:radial-gradient(ellipse at 50% 70%,transparent 30%,#000 65%)"></div>
+    <div class="head" style="color:var(--ivory)"><span>o muse no estúdio</span><span>07 / 07</span></div>
+    <div class="z" style="left:0;right:0;top:150px;text-align:center;color:var(--ivory)">
+      <div class="sm" style="margin-bottom:-14px">e o que ele não faz?</div>
+      <div class="serif" style="font-size:220px;line-height:.92">a ideia <i style="color:var(--manteiga)">boa.</i></div>
+      <div class="apoio" style="font-weight:500;margin-top:2px">essa continua comigo.</div>
+    </div>
+    <div class="z" id="balao" style="left:387px;top:732px;width:340px;height:200px;display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--tinta);transform:rotate(-4.3deg);transform-origin:50% 50%">
       <div style="font:600 30px/1 Poppins">comenta</div>
       <div style="font:400 120px/.88 'Instrument Serif';color:var(--violeta);margin:2px 0 6px">MUSE</div>
       <div style="font:500 20px/1.3 Poppins">que eu te mando<br>os prompts no direct</div>
     </div>
   </section>
 
-  <!-- objetos que atravessam os cortes -->
-  <!-- 1|2: fita do @ -->
-  <div class="fita" style="left:-60px;top:110px;width:2000px;background:var(--pink);color:var(--ivory);transform:rotate(-3deg)">
-    <span>@ITSEMSDESIGN</span><span>✦</span><span>@ITSEMSDESIGN</span><span>✦</span><span>@ITSEMSDESIGN</span><span>✦</span><span>@ITSEMSDESIGN</span><span>✦</span><span>@ITSEMSDESIGN</span>
-  </div>
-  <!-- 2|3: post-its voando -->
-  <div class="postit" style="left:2060px;top:960px;background:#f2cf7a;transform:rotate(-12deg)"></div>
-  <div class="postit" style="left:2150px;top:1040px;background:#dd34a8;transform:rotate(9deg)"></div>
-  <div class="postit" style="left:2010px;top:640px;width:110px;height:110px;background:#c0a5c4;transform:rotate(18deg)"></div>
-  <!-- 3|4: estrela em retícula grande -->
-  <svg class="layer" style="z-index:7" data-star="3240,1060,300,.2,14,7,#6225d8,.6"></svg>
-  <!-- 4|5: polaroides com as fotos salvas -->
-  <div class="polaroid" style="left:4150px;top:780px;transform:rotate(-8deg)"><div style="background:#6225d8;display:flex;align-items:flex-end;padding:16px;font:400 64px/1 'Instrument Serif';color:#f2cf7a"><i>paleta</i></div></div>
-  <div class="polaroid" style="left:4290px;top:860px;transform:rotate(7deg)"><div style="background:#dd34a8;display:flex;align-items:flex-end;padding:16px;font:400 64px/1 'Instrument Serif';color:#fffbde"><i>capa</i></div></div>
-  <!-- 5|6: estrela em retícula -->
-  <svg class="layer" style="z-index:7" data-star="5400,1080,280,-.1,14,7,#fffbde,.5"></svg>
-  <!-- 6|7: fita da chamada -->
-  <div class="fita" style="left:5900px;top:1050px;width:1120px;background:var(--manteiga);color:var(--tinta);transform:rotate(4deg)">
-    <span>comenta MUSE</span><span>✦</span><span>comenta MUSE</span><span>✦</span><span>comenta MUSE</span>
-  </div>
+  <!-- ligação nos cortes: atrás do conteúdo, baixa opacidade, recurso variando -->
+  <svg class="cruza" data-star="1080,330,250,.2,13,6,#fffbde,.35" width="7560" height="1350"></svg>
+  <div class="cruza serif" style="left:2010px;top:560px;font-size:520px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,251,222,.55)"><i>?</i></div>
+  <svg class="cruza" data-star="3240,700,230,-.1,13,6,#6225d8,.3" width="7560" height="1350"></svg>
+  <div class="cruza serif" style="left:4180px;top:560px;font-size:420px;line-height:1;color:rgba(242,207,122,.28)">&amp;</div>
+  <svg class="cruza" data-star="5400,1050,240,.15,13,6,#fffbde,.32" width="7560" height="1350"></svg>
+  <div class="cruza serif" style="left:6370px;top:930px;font-size:420px;line-height:1;color:rgba(255,251,222,.22)"><i>?</i></div>
 
   <div id="handles"></div>
 
-  <!-- relevo de papel + grão, contínuo -->
-  <svg class="layer" width="7560" height="1350" style="z-index:20;mix-blend-mode:soft-light;opacity:.4">
-    <filter id="relevo"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="4"/><feDiffuseLighting lighting-color="#fff" surfaceScale="2"><feDistantLight azimuth="45" elevation="60"/></feDiffuseLighting></filter>
+  <!-- relevo de papel + grão de impressão, contínuo na faixa (valores aprovados) -->
+  <svg class="cruza" width="7560" height="1350" style="left:0;top:0;z-index:20;mix-blend-mode:soft-light;opacity:.45">
+    <filter id="relevo"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="4"/><feDiffuseLighting lighting-color="#fff" surfaceScale="3"><feDistantLight azimuth="45" elevation="55"/></feDiffuseLighting></filter>
     <rect width="7560" height="1350" filter="url(#relevo)"/>
   </svg>
-  <svg class="layer" width="7560" height="1350" style="z-index:21;mix-blend-mode:overlay;opacity:.26">
+  <svg class="cruza" width="7560" height="1350" style="left:0;top:0;z-index:21;mix-blend-mode:overlay;opacity:.28">
     <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
     <rect width="7560" height="1350" filter="url(#grao)"/>
   </svg>
@@ -178,8 +236,8 @@
 (function(){
   const NS='http://www.w3.org/2000/svg';
   document.querySelectorAll('[data-star]').forEach(svg=>{
-    const [cx,cy,R,rot,step,maxr,color,op]=svg.dataset.star.split(',').map((v,i)=>i==6?v:+v);
-    if(!svg.getAttribute('width')){svg.setAttribute('width',svg.classList.contains('fundo')?1080:7560);svg.setAttribute('height',1350)}
+    svg.style.left='0';svg.style.top='0';
+    const v=svg.dataset.star.split(','),cx=+v[0],cy=+v[1],R=+v[2],rot=+v[3],step=+v[4],maxr=+v[5],color=v[6],op=v[7];
     const pts=[];for(let i=0;i<10;i++){const a=rot+i*Math.PI/5-Math.PI/2,r=i%2?R*.42:R;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
     const inside=(x,y)=>{let c=false;for(let i=0,j=9;i<10;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
     const g=document.createElementNS(NS,'g');g.setAttribute('fill',color);g.setAttribute('opacity',op);
@@ -187,6 +245,16 @@
       const d=Math.hypot(x-cx,y-cy)/R,r=maxr*Math.pow(1-d,.75);if(r<.6)continue;
       const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);g.appendChild(c)}
     svg.appendChild(g)});
+  // pastas em leque (papel cartão)
+  const P=document.getElementById('pastas');
+  [['textura','#f2cf7a',-9,0],['paleta','#c0a5c4',-3,60],['letra','#e4d6e6',3,120],['capa','#7b4df2',9,180]].forEach(([n,c,r,dx],i)=>{
+    const f=document.createElement('div');
+    f.style.cssText=`position:absolute;left:${dx*.45}px;top:${i*34}px;width:330px;height:200px;transform:rotate(${r}deg);transform-origin:20% 100%`;
+    const dark=c==='#7b4df2';
+    f.innerHTML=`<div style="position:absolute;left:${18+i*62}px;top:0;width:120px;height:40px;background:${c};border:3px solid #2a1433;border-bottom:none;border-radius:12px 12px 0 0;font:600 19px/36px Poppins;text-align:center;color:${dark?'#fffbde':'#2a1433'}">${n}</div>
+      <div style="position:absolute;left:0;top:37px;width:330px;height:163px;background:${c};border:3px solid #2a1433;border-radius:6px 14px 14px 14px;box-shadow:6px 7px 0 rgba(42,20,51,.4);overflow:hidden">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.6"><rect width="100%" height="100%" filter="url(#fibra)"/></svg></div>`;
+    P.appendChild(f)});
   const h=document.getElementById('handles');
   for(let i=0;i<7;i++){const s=document.createElement('span');s.className='handle';s.style.left=(i*1080+120)+'px';s.style.top='1218px';
     s.innerHTML='@itsemsdesign<svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 2 L21 10 L12.5 12.5 L9 21 Z" fill="#2a1433" stroke="#fffbde" stroke-width="1.5" stroke-linejoin="round"/></svg>';h.appendChild(s)}

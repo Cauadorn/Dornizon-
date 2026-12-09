@@ -5,15 +5,17 @@ Substitui o post único (reprovado em 09/12/2026: "só vetor, cadê a foto do Mu
 - `carrossel.html`: a faixa inteira (7560 × 1350). Renderizar e cortar a cada 1080px. As lâminas prontas estão em `../entrega/carrossel-muse-0X-*.png`.
 - `fotos/`: 7 fotos de cena com o Jolly, mascote do Muse, geradas no Figma (gpt-image-2.5-sunburst) com as cores da EMS em hex. Os prompts estão no arquivo "EMS · carrossel Muse (fotos)" do Figma. Cada lâmina tem uma foto diferente, e as fotos são a cena inteira, sem recorte.
 
-| # | lâmina | foto |
-|---|---|---|
-| 1 | capa: "contratei o *muse* pro meu estúdio." | no escritório violeta, acenando |
-| 2 | 01 · 50 ideias de *post* | colando post-it na parede |
-| 3 | 02 · ele procura o que tá em *alta* | de binóculo no céu manteiga |
-| 4 | 03 · ele lê os seus *números* | com lupa no gráfico |
-| 5 | 04 · ele arruma os seus *salvos* | separando fotos nas caixas |
-| 6 | 05 · ele rascunha o *roteiro* | de claquete com ring light |
-| 7 | chamada: "o que ele não faz? a ideia *boa*." | segurando o balão "comenta MUSE" |
+| # | lâmina | composição | matéria |
+|---|---|---|---|
+| 01 | contratei o *muse* pro meu estúdio | peso modular sobre foto, pílula rosa | retícula |
+| 02 | 50 ideias de *post* | folha de caderno, texto sentado na pauta | papel pautado |
+| 03 | em *alta* | verbete de dicionário + balão do Muse | grão |
+| 04 | ele lê os seus *números* | cupom de papel térmico | papel térmico |
+| 05 | ele arruma os seus *salvos* | leque de pastas | papel amassado |
+| 06 | ele rascunha o *roteiro* | página de roteiro | linho / listrado |
+| 07 | a ideia *boa.* | texto dentro do balão, na inclinação dele | meio-tom |
+
+Ligação nos cortes, atrás do conteúdo e variando o recurso: estrela em retícula, "?" em contorno, "&" manteiga.
 
 A ligação entre as lâminas é feita pelas estrelas em retícula em cada corte, junto com o relevo de papel e o grão contínuos por cima da faixa.
 
