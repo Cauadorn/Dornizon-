@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nossa agência: 6 nomes, 6 manifestos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+JP:wght@400;700;900&family=Special+Elite&family=Press+Start+2P&family=Permanent+Marker&family=Anton&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #111; }
+  body { font-family: 'Space Grotesk', 'Inter', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .num { position: absolute; bottom: 56px; right: 80px; font-size: 22px; letter-spacing: .2em; opacity: .55; }
+  .kicker { font-size: 24px; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; }
+
+  /* ---------- CAPA ---------- */
+  .cover { background: #0f0f12; color: #f3efe6; display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
+  .cover .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 120px 120px; }
+  .cover h1 { font-family: 'Anton', sans-serif; font-size: 230px; line-height: .9; text-transform: uppercase; position: relative; }
+  .cover h1 span { color: #ff3d6e; }
+  .cover p { font-size: 40px; margin-top: 48px; max-width: 1200px; line-height: 1.35; opacity: .85; position: relative; }
+  .cover .chips { display: flex; gap: 18px; margin-top: 70px; position: relative; flex-wrap: wrap; }
+  .cover .chip { border: 2px solid rgba(243,239,230,.35); border-radius: 999px; padding: 14px 30px; font-size: 26px; }
+  .rec { position: absolute; top: 80px; right: 120px; display: flex; align-items: center; gap: 16px; font-size: 26px; letter-spacing: .2em; }
+  .rec i { width: 26px; height: 26px; border-radius: 50%; background: #ff3d6e; display: block; }
+
+  /* ---------- COMO LER ---------- */
+  .howto { background: #f3efe6; color: #141414; padding: 130px 160px; }
+  .howto h2 { font-family: 'Anton', sans-serif; font-size: 120px; text-transform: uppercase; line-height: 1; }
+  .howto .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 100px; }
+  .howto .col b { font-family: 'Anton', sans-serif; font-size: 90px; color: #ff3d6e; display: block; line-height: 1; }
+  .howto .col h3 { font-size: 40px; margin: 24px 0 16px; }
+  .howto .col p { font-size: 29px; line-height: 1.45; opacity: .8; }
+
+  /* ---------- LAYOUT DOS NOMES ---------- */
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; padding: 110px 120px; gap: 90px; align-items: center; }
+  .hero .name { line-height: .88; }
+  .hero .meta { display: flex; flex-direction: column; gap: 46px; }
+  .hero .meaning { font-size: 32px; line-height: 1.5; }
+  .hero .meaning em { font-style: normal; font-weight: 700; }
+  .hero .slogan-label { font-size: 22px; letter-spacing: .3em; text-transform: uppercase; opacity: .65; margin-bottom: 14px; }
+  .hero .slogan { font-size: 46px; line-height: 1.2; font-weight: 700; }
+  .palette { display: flex; gap: 0; height: 90px; border-radius: 12px; overflow: hidden; }
+  .palette div { flex: 1; display: flex; align-items: flex-end; padding: 10px 14px; font-size: 17px; letter-spacing: .05em; }
+  .vibe { font-size: 26px; opacity: .8; }
+  .vibe b { letter-spacing: .25em; text-transform: uppercase; font-size: 20px; display: block; margin-bottom: 8px; opacity: .7; }
+
+  .manifesto { padding: 120px 200px; display: flex; flex-direction: column; justify-content: center; }
+  .manifesto .label { font-size: 24px; letter-spacing: .35em; text-transform: uppercase; margin-bottom: 50px; opacity: .7; }
+  .manifesto .text p { font-size: 40px; line-height: 1.42; margin-bottom: 26px; max-width: 1450px; }
+  .manifesto .text p.big { font-size: 64px; line-height: 1.12; font-weight: 700; margin-top: 18px; }
+
+  /* ---------- MIXTAPE ---------- */
+  .mix { background: #141118; color: #f6ecdc; }
+  .mix .name { font-family: 'Permanent Marker', cursive; font-size: 210px; color: #ff3d6e; transform: rotate(-4deg); }
+  .mix .tape { width: 640px; height: 400px; background: #f6ecdc; border-radius: 26px; margin-top: 60px; position: relative; padding: 34px; transform: rotate(-2deg); }
+  .mix .tape .lbl { background: #ff3d6e; height: 120px; border-radius: 10px; font-family: 'Permanent Marker', cursive; color: #141118; font-size: 44px; padding: 18px 26px; }
+  .mix .tape .win { position: absolute; left: 120px; right: 120px; top: 190px; height: 120px; background: #141118; border-radius: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+  .mix .tape .win span { width: 80px; height: 80px; border-radius: 50%; border: 12px dashed #f6ecdc; display: block; }
+  .mix .tape .side { position: absolute; bottom: 24px; left: 34px; font-family: 'Anton'; color: #141118; font-size: 34px; }
+  .mix .slogan { color: #ffd23f; }
+  .mix.manifesto { background: #ff3d6e; color: #141118; }
+  .mix.manifesto .text p { font-family: 'Space Grotesk'; }
+  .mix.manifesto .tracks { counter-reset: t; }
+  .mix.manifesto .tracks p { counter-increment: t; padding-left: 110px; position: relative; }
+  .mix.manifesto .tracks p::before { content: "0" counter(t); position: absolute; left: 0; top: 4px; font-family: 'Anton'; font-size: 36px; opacity: .5; }
+  .mix.manifesto .text p.big { font-family: 'Permanent Marker', cursive; font-weight: 400; padding-left: 110px; }
+
+  /* ---------- ORIGEM ---------- */
+  .ori { background: radial-gradient(circle at 30% 50%, #5c0d12 0%, #1a0406 60%, #0b0203 100%); color: #f4e4c1; }
+  .ori .name { font-family: 'Anton', sans-serif; font-size: 300px; text-transform: uppercase; background: linear-gradient(180deg, #ffe7a3 0%, #d4a13c 55%, #8a5a12 100%); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .02em; }
+  .ori .sub { font-size: 30px; letter-spacing: .5em; text-transform: uppercase; margin-top: 20px; color: #d4a13c; }
+  .ori .slogan { color: #ffe7a3; }
+  .ori.manifesto { background: #0b0203; }
+  .ori.manifesto .text p { font-family: 'Playfair Display', serif; }
+  .ori.manifesto .text p.big { color: #d4a13c; font-family: 'Anton'; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+  .ori.manifesto::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: linear-gradient(#d4a13c, #8a1a20); }
+
+  /* ---------- CO-OP ---------- */
+  .coop { background: #0b1030; color: #e9f0ff; }
+  .coop .scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 2px, transparent 2px 6px); }
+  .coop .name { font-family: 'Press Start 2P', monospace; font-size: 150px; color: #b6ff3b; text-shadow: 10px 10px 0 #2b5cff; line-height: 1.1; }
+  .coop .players { display: flex; gap: 30px; margin-top: 70px; font-family: 'Press Start 2P'; font-size: 26px; }
+  .coop .players div { border: 4px solid #b6ff3b; padding: 22px 28px; }
+  .coop .players div + div { border-color: #2b5cff; color: #8fb0ff; }
+  .coop .blink { margin-top: 50px; font-family: 'Press Start 2P'; font-size: 24px; color: #ffd23f; }
+  .coop .slogan { color: #b6ff3b; }
+  .coop.manifesto .text p { font-family: 'Space Grotesk'; }
+  .coop.manifesto .text p.big { font-family: 'Press Start 2P'; font-size: 44px; line-height: 1.5; color: #b6ff3b; font-weight: 400; }
+  .hud { position: absolute; top: 60px; left: 200px; right: 200px; display: flex; justify-content: space-between; font-family: 'Press Start 2P'; font-size: 20px; color: #8fb0ff; }
+
+  /* ---------- COLD OPEN ---------- */
+  .cold { background: #0a0d0f; color: #e8eef0; }
+  .cold .name { font-family: 'Bebas Neue', sans-serif; font-size: 290px; letter-spacing: .04em; }
+  .cold .name span { color: #f5c518; }
+  .cold .tape { position: absolute; left: -100px; right: -100px; bottom: 20px; height: 70px; background: repeating-linear-gradient(45deg, #f5c518 0 60px, #0a0d0f 60px 120px); transform: rotate(-3deg); opacity: .9; }
+  .cold .tc { font-family: 'JetBrains Mono', monospace; font-size: 28px; color: #f5c518; letter-spacing: .1em; margin-bottom: 20px; }
+  .cold .slogan { color: #f5c518; }
+  .cold.manifesto { background: #e8eef0; color: #0a0d0f; }
+  .cold.manifesto .text p { font-family: 'Special Elite', monospace; font-size: 38px; }
+  .cold.manifesto .text p.big { font-family: 'Bebas Neue'; font-size: 120px; font-weight: 400; letter-spacing: .04em; }
+  .cold.manifesto .stamp { position: absolute; top: 90px; right: 140px; border: 6px solid #c0262d; color: #c0262d; font-family: 'Bebas Neue'; font-size: 60px; padding: 8px 30px; transform: rotate(8deg); letter-spacing: .08em; }
+
+  /* ---------- DUPLA EXPOSIÇÃO ---------- */
+  .dup { background: #efe6d8; color: #1d1a17; }
+  .dup .name { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 170px; line-height: .95; position: relative; }
+  .dup .name .a { color: #e2573b; mix-blend-mode: multiply; display: block; }
+  .dup .name .b { color: #2f6fae; mix-blend-mode: multiply; position: absolute; top: 14px; left: 18px; opacity: .85; }
+  .dup .circles { position: absolute; right: -330px; bottom: -420px; width: 900px; height: 700px; }
+  .dup .circles i { position: absolute; width: 520px; height: 520px; border-radius: 50%; mix-blend-mode: multiply; }
+  .dup .circles i:first-child { background: #e2573b; opacity: .35; left: 0; top: 0; }
+  .dup .circles i:last-child { background: #2f6fae; opacity: .35; left: 260px; top: 60px; }
+  .dup .slogan { font-family: 'Playfair Display'; font-style: italic; font-weight: 600; color: #e2573b; }
+  .dup.manifesto .text p { font-family: 'Playfair Display', serif; }
+  .dup.manifesto .text p.big { font-style: italic; color: #2f6fae; }
+
+  /* ---------- KIZUNA ---------- */
+  .kiz { background: #f7f3ec; color: #1b1b1b; }
+  .kiz .kanji { font-family: 'Noto Serif JP', serif; font-weight: 900; font-size: 420px; line-height: 1; color: #1b1b1b; }
+  .kiz .name { font-family: 'Noto Serif JP', serif; font-weight: 400; font-size: 96px; letter-spacing: .4em; margin-top: 20px; }
+  .kiz .hanko { position: absolute; top: 330px; left: 600px; width: 150px; height: 150px; background: #d7332a; color: #f7f3ec; border-radius: 14px; font-family: 'Noto Serif JP'; font-weight: 700; font-size: 36px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(-6deg); }
+  .kiz .slogan { color: #d7332a; }
+  .kiz.manifesto { background: #1b1b1b; color: #f7f3ec; }
+  .kiz.manifesto .text p { font-family: 'Noto Serif JP', serif; font-size: 37px; font-weight: 400; }
+  .kiz.manifesto .text p.big { color: #ff5a4e; font-weight: 700; font-size: 60px; }
+  .kiz.manifesto .bigk { position: absolute; right: 80px; top: 50%; transform: translateY(-50%); font-family: 'Noto Serif JP'; font-weight: 900; font-size: 560px; color: rgba(247,243,236,.05); }
+
+  /* ---------- COMPARATIVO ---------- */
+  .compare { background: #f3efe6; color: #141414; padding: 80px 120px; }
+  .compare h2 { font-family: 'Anton'; font-size: 96px; text-transform: uppercase; line-height: 1; margin-bottom: 36px; }
+  .compare table { width: 100%; border-collapse: collapse; font-size: 27px; }
+  .compare th { text-align: left; font-size: 20px; letter-spacing: .25em; text-transform: uppercase; padding: 0 20px 20px; opacity: .6; font-weight: 500; }
+  .compare td { padding: 17px 20px; border-top: 2px solid rgba(20,20,20,.12); vertical-align: top; line-height: 1.35; }
+  .compare td:first-child { font-family: 'Anton'; font-size: 40px; text-transform: uppercase; width: 330px; }
+  .compare .plus { color: #1f7a4d; }
+  .compare .warn { color: #b4421e; }
+  .compare .note { margin-top: 36px; font-size: 22px; opacity: .65; }
+
+  /* ---------- FECHAMENTO ---------- */
+  .end { background: #0f0f12; color: #f3efe6; padding: 120px 160px; display: flex; flex-direction: column; justify-content: center; }
+  .end h2 { font-family: 'Anton'; font-size: 170px; line-height: .95; text-transform: uppercase; }
+  .end h2 span { color: #ff3d6e; }
+  .end ol { margin-top: 70px; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; }
+  .end li { counter-increment: s; font-size: 30px; line-height: 1.45; opacity: .9; }
+  .end li::before { content: "0" counter(s); display: block; font-family: 'Anton'; font-size: 70px; color: #ff3d6e; margin-bottom: 12px; }
+  .end li b { display: block; font-size: 36px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- 01 CAPA -->
+<section class="slide cover">
+  <div class="grid"></div>
+  <div class="rec"><i></i>REC</div>
+  <div class="kicker" style="position:relative;color:#ff3d6e;margin-bottom:40px">Nossa agência · temporada 1, episódio piloto</div>
+  <h1>Seis nomes.<br><span>Seis manifestos.</span></h1>
+  <p>Cada nome conta uma história diferente sobre quem a gente é. Lê com calma, fala em voz alta e escolhe o que soa como a gente.</p>
+  <div class="chips">
+    <div class="chip">Mixtape</div><div class="chip">Origem</div><div class="chip">Co-op</div>
+    <div class="chip">Cold Open</div><div class="chip">Dupla Exposição</div><div class="chip">Kizuna</div>
+  </div>
+</section>
+
+<!-- 02 COMO LER -->
+<section class="slide howto">
+  <div class="kicker" style="color:#ff3d6e;margin-bottom:30px">Antes de começar</div>
+  <h2>Como ler esta<br>apresentação</h2>
+  <div class="cols">
+    <div class="col"><b>01</b><h3>O nome</h3><p>De onde ele vem, o que significa e a cara que ele teria: cores e clima visual.</p></div>
+    <div class="col"><b>02</b><h3>O manifesto</h3><p>O texto que diz no que a agência acredita. É o que iria na bio, no site e na primeira reunião com cliente.</p></div>
+    <div class="col"><b>03</b><h3>O teste</h3><p>Imagina atendendo o telefone: "Oi, aqui é da ______". O que soa mais natural e transmite respeito?</p></div>
+  </div>
+  <div class="num">02</div>
+</section>
+
+<!-- 03 MIXTAPE HERO -->
+<section class="slide hero mix">
+  <div>
+    <div class="kicker" style="color:#ffd23f;margin-bottom:30px">Nome 01 · Rock / emo</div>
+    <div class="name">Mixtape</div>
+    <div class="tape">
+      <div class="lbl">pra sua marca ♥</div>
+      <div class="win"><span></span><span></span></div>
+      <div class="side">LADO A</div>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="meaning">A fita que alguém gravava <em>só pra você</em>, com cada música escolhida a dedo e na ordem certa. Como a agência não tem nicho, a gente mistura vídeo, foto, design e história do jeito que cada cliente precisa.</div>
+    <div><div class="slogan-label">Slogan</div><div class="slogan">Cada marca merece a sua própria seleção.</div></div>
+    <div class="palette">
+      <div style="background:#141118;color:#f6ecdc;border:2px solid #333">#141118</div>
+      <div style="background:#ff3d6e;color:#141118">#FF3D6E</div>
+      <div style="background:#ffd23f;color:#141118">#FFD23F</div>
+      <div style="background:#f6ecdc;color:#141118">#F6ECDC</div>
+    </div>
+    <div class="vibe"><b>Clima visual</b>Retrô, analógico, escrito à mão. Capa de álbum, fita cassete, colagem.</div>
+  </div>
+  <div class="num">03</div>
+</section>
+
+<!-- 04 MIXTAPE MANIFESTO -->
+<section class="slide manifesto mix">
+  <div class="label">Manifesto · Mixtape</div>
+  <div class="text tracks">
+    <p>Lembra quando alguém gravava uma fita só pra você? Cada faixa escolhida a dedo, na ordem certa, pensando em quem ia ouvir.</p>
+    <p>A gente trabalha assim. Não temos um estilo só, temos um repertório: vídeo, foto, design e história.</p>
+    <p>A gente escolhe o que a sua marca precisa e monta na sequência que faz sentido. Nada de playlist genérica. Nada de copiar o hit do momento.</p>
+    <p>Cada projeto é uma seleção feita para uma pessoa só: o seu público.</p>
+  </div>
+  <div class="text"><p class="big">Aperta o play.</p></div>
+  <div class="num">04</div>
+</section>
+
+<!-- 05 ORIGEM HERO -->
+<section class="slide hero ori">
+  <div>
+    <div class="kicker" style="color:#d4a13c;margin-bottom:30px">Nome 02 · Heróis / Marvel</div>
+    <div class="name">Origem</div>
+    <div class="sub">Toda história começa aqui</div>
+  </div>
+  <div class="meta">
+    <div class="meaning">Todo herói tem o seu <em>filme de origem</em>: o momento em que o público entende quem ele é e por que importa. Toda marca também tem uma origem, e a gente conta a sua.</div>
+    <div><div class="slogan-label">Slogan</div><div class="slogan">Toda marca tem uma história de origem. A gente conta a sua.</div></div>
+    <div class="palette">
+      <div style="background:#0b0203;color:#f4e4c1;border:2px solid #3a1a1a">#0B0203</div>
+      <div style="background:#8a1a20;color:#f4e4c1">#8A1A20</div>
+      <div style="background:#d4a13c;color:#0b0203">#D4A13C</div>
+      <div style="background:#f4e4c1;color:#0b0203">#F4E4C1</div>
+    </div>
+    <div class="vibe"><b>Clima visual</b>Épico e cinematográfico. Pôster de estreia, letras grandes, dourado e vermelho.</div>
+  </div>
+  <div class="num">05</div>
+</section>
+
+<!-- 06 ORIGEM MANIFESTO -->
+<section class="slide manifesto ori">
+  <div class="label" style="color:#d4a13c">Manifesto · Origem</div>
+  <div class="text">
+    <p>Todo herói tem um começo. Um momento em que tudo muda e o público entende quem ele é e por que importa.</p>
+    <p>Marcas também. Por trás de cada negócio tem alguém que decidiu começar, um problema que quis resolver e uma virada que ninguém viu.</p>
+    <p>A gente encontra essa história e transforma em imagem, em vídeo, em identidade. Porque ninguém se apaixona por um produto. As pessoas se apaixonam por histórias.</p>
+    <p class="big">Essa é a sua origem.<br>E ela está só começando.</p>
+  </div>
+  <div class="num">06</div>
+</section>
+
+<!-- 07 CO-OP HERO -->
+<section class="slide hero coop">
+  <div class="scan"></div>
+  <div style="position:relative">
+    <div class="kicker" style="color:#ffd23f;margin-bottom:40px">Nome 03 · Games</div>
+    <div class="name">CO-OP</div>
+    <div class="players"><div>P1 ✓ READY</div><div>P2 ✓ READY</div></div>
+    <div class="blink">▶ PRESS START</div>
+  </div>
+  <div class="meta" style="position:relative">
+    <div class="meaning">O <em>modo cooperativo</em>, em que dois jogadores estão no mesmo time. É a nossa história, um casal criando junto, e também o jeito de trabalhar: o cliente joga do nosso lado, não do outro lado da mesa.</div>
+    <div><div class="slogan-label">Slogan</div><div class="slogan">Ninguém zera sozinho.</div></div>
+    <div class="palette">
+      <div style="background:#0b1030;color:#e9f0ff;border:2px solid #2a3060">#0B1030</div>
+      <div style="background:#2b5cff;color:#e9f0ff">#2B5CFF</div>
+      <div style="background:#b6ff3b;color:#0b1030">#B6FF3B</div>
+      <div style="background:#ffd23f;color:#0b1030">#FFD23F</div>
+    </div>
+    <div class="vibe"><b>Clima visual</b>Interface de jogo, pixel, neon sobre azul escuro. Divertido sem perder a seriedade.</div>
+  </div>
+  <div class="num">07</div>
+</section>
+
+<!-- 08 CO-OP MANIFESTO -->
+<section class="slide manifesto coop">
+  <div class="scan"></div>
+  <div class="hud"><span>P1 ♥♥♥</span><span>STAGE 01</span><span>P2 ♥♥♥</span></div>
+  <div style="position:relative">
+    <div class="label" style="color:#b6ff3b">Manifesto · Co-op</div>
+    <div class="text">
+      <p>Tem jogo que não dá pra zerar sozinho. A gente sabe disso porque somos dois: dois olhares, duas especialidades, um mesmo objetivo.</p>
+      <p>É assim que a gente trabalha com você: lado a lado, no mesmo time. Você conhece o seu negócio. A gente conhece história, imagem e design. Junta tudo e a fase fica mais fácil.</p>
+      <p>Sem cliente de um lado e agência do outro. É modo cooperativo.</p>
+      <p class="big">PEGA O CONTROLE.<br>PLAYER 2 ENTROU NO JOGO.</p>
+    </div>
+  </div>
+  <div class="num" style="color:#8fb0ff">08</div>
+</section>
+
+<!-- 09 COLD OPEN HERO -->
+<section class="slide hero cold">
+  <div class="tape"></div>
+  <div style="position:relative">
+    <div class="kicker" style="color:#f5c518;margin-bottom:30px">Nome 04 · Suspense / policial</div>
+    <div class="tc">00:00:00:01</div>
+    <div class="name">Cold<br><span>Open</span></div>
+  </div>
+  <div class="meta" style="position:relative">
+    <div class="meaning">A <em>cena antes da abertura</em> de uma série, aquela que prende você antes de você decidir ir embora. Nas redes, toda marca vive nos primeiros segundos, e é aí que a gente atua.</div>
+    <div><div class="slogan-label">Slogan</div><div class="slogan">Os primeiros segundos são nossos.</div></div>
+    <div class="palette">
+      <div style="background:#0a0d0f;color:#e8eef0;border:2px solid #2a2f33">#0A0D0F</div>
+      <div style="background:#2d3a40;color:#e8eef0">#2D3A40</div>
+      <div style="background:#f5c518;color:#0a0d0f">#F5C518</div>
+      <div style="background:#e8eef0;color:#0a0d0f">#E8EEF0</div>
+    </div>
+    <div class="vibe"><b>Clima visual</b>Noir, investigação, fita de isolamento. Contraste forte, luz dura, tipografia de máquina de escrever.</div>
+  </div>
+  <div class="num">09</div>
+</section>
+
+<!-- 10 COLD OPEN MANIFESTO -->
+<section class="slide manifesto cold">
+  <div class="stamp">CONFIDENCIAL</div>
+  <div class="label">Manifesto · Cold Open · Arquivo nº 01</div>
+  <div class="text">
+    <p>A série nem começou e você já não consegue parar de assistir. Isso é um cold open: a cena que prende o público antes de ele decidir ir embora.</p>
+    <p>Hoje, toda marca vive nesses primeiros segundos. Um scroll e acabou.</p>
+    <p>A gente cria o que faz o dedo parar: a imagem que intriga, a pergunta que fica, a história que pede o próximo episódio. Suspense não é só um gênero. É estratégia.</p>
+    <p class="big">Não pisque.</p>
+  </div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 DUPLA EXPOSIÇÃO HERO -->
+<section class="slide hero dup">
+  <div class="circles"><i></i><i></i></div>
+  <div style="position:relative">
+    <div class="kicker" style="color:#2f6fae;margin-bottom:30px">Nome 05 · Fotografia</div>
+    <div class="name"><span class="a">Dupla<br>Exposição</span><span class="b">Dupla<br>Exposição</span></div>
+  </div>
+  <div class="meta" style="position:relative">
+    <div class="meaning">Técnica de fotografia que <em>sobrepõe duas imagens</em> no mesmo quadro e cria uma terceira. Representa vocês dois, foto e vídeo, design e roteiro, e as camadas de uma boa história.</div>
+    <div><div class="slogan-label">Slogan</div><div class="slogan">Duas visões. Uma imagem.</div></div>
+    <div class="palette">
+      <div style="background:#1d1a17;color:#efe6d8">#1D1A17</div>
+      <div style="background:#e2573b;color:#1d1a17">#E2573B</div>
+      <div style="background:#2f6fae;color:#efe6d8">#2F6FAE</div>
+      <div style="background:#efe6d8;color:#1d1a17;border:2px solid #d8ccb8">#EFE6D8</div>
+    </div>
+    <div class="vibe"><b>Clima visual</b>Elegante, editorial, de revista. Fotos sobrepostas, tipografia serifada, papel.</div>
+  </div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 DUPLA EXPOSIÇÃO MANIFESTO -->
+<section class="slide manifesto dup">
+  <div class="label" style="color:#e2573b">Manifesto · Dupla Exposição</div>
+  <div class="text">
+    <p>Na fotografia, dupla exposição é quando duas imagens se sobrepõem no mesmo quadro e criam uma terceira, que nenhuma das duas seria sozinha.</p>
+    <p>É o que acontece aqui. Foto e vídeo. Design e roteiro. Dois olhares diferentes sobre a mesma marca.</p>
+    <p>Cada camada acrescenta profundidade. Cada sobreposição revela algo que estava escondido. O resultado não é mais conteúdo. É mais significado.</p>
+    <p class="big">Uma imagem com história por trás.</p>
+  </div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 KIZUNA HERO -->
+<section class="slide hero kiz">
+  <div class="hanko">きずな</div>
+  <div>
+    <div class="kicker" style="color:#d7332a;margin-bottom:10px">Nome 06 · Anime / japonês</div>
+    <div class="kanji">絆</div>
+    <div class="name">KIZUNA</div>
+  </div>
+  <div class="meta">
+    <div class="meaning">Em japonês, <em>kizuna</em> é o laço que não se rompe, aquele que nasce entre pessoas que passaram por algo juntas. É o tema de quase todo anime e o que toda marca quer com o seu público.</div>
+    <div><div class="slogan-label">Slogan</div><div class="slogan">Marcas que criam laços.</div></div>
+    <div class="palette">
+      <div style="background:#1b1b1b;color:#f7f3ec">#1B1B1B</div>
+      <div style="background:#d7332a;color:#f7f3ec">#D7332A</div>
+      <div style="background:#c9b99a;color:#1b1b1b">#C9B99A</div>
+      <div style="background:#f7f3ec;color:#1b1b1b;border:2px solid #e0d8ca">#F7F3EC</div>
+    </div>
+    <div class="vibe"><b>Clima visual</b>Minimalista japonês. Muito respiro, tinta preta, carimbo vermelho, papel de arroz.</div>
+  </div>
+  <div class="num">13</div>
+</section>
+
+<!-- 14 KIZUNA MANIFESTO -->
+<section class="slide manifesto kiz">
+  <div class="bigk">絆</div>
+  <div class="label" style="color:#ff5a4e;position:relative">Manifesto · Kizuna</div>
+  <div class="text" style="position:relative">
+    <p>Em japonês, kizuna é o laço que não se rompe. Aquele que nasce entre pessoas que passaram por algo juntas.</p>
+    <p>Todo anime mostra isso: ninguém chega ao final da jornada sozinho.</p>
+    <p>Uma marca também precisa disso. Não de seguidores, mas de pessoas que se importam. A gente cria o que gera esse vínculo: histórias que emocionam, imagens que ficam na memória, identidades que as pessoas reconhecem como suas.</p>
+    <p class="big">Alcance passa. Laço fica.</p>
+  </div>
+  <div class="num">14</div>
+</section>
+
+<!-- 15 COMPARATIVO -->
+<section class="slide compare">
+  <h2>Lado a lado</h2>
+  <table>
+    <tr><th>Nome</th><th>Ponto forte</th><th>Ponto de atenção</th></tr>
+    <tr><td>Mixtape</td><td class="plus">Mostra que vocês fazem de tudo e vem do rock. Divertido e fácil de lembrar.</td><td class="warn">Palavra comum: mais difícil achar @ e domínio livres.</td></tr>
+    <tr><td>Origem</td><td class="plus">O mais sério e "vendável". Em português, qualquer cliente entende.</td><td class="warn">Muito usado; para registrar, provavelmente vira "Origem Estúdio" ou algo assim.</td></tr>
+    <tr><td>Co-op</td><td class="plus">O mais pessoal: conta a história de vocês dois. Curto e marcante.</td><td class="warn">Quem não joga pode não pegar a referência de primeira.</td></tr>
+    <tr><td>Cold Open</td><td class="plus">Soa profissional e tem um ótimo discurso para redes sociais.</td><td class="warn">Termo pouco conhecido no Brasil; o slogan precisa explicar.</td></tr>
+    <tr><td>Dupla Exposição</td><td class="plus">Elegante. Fala de vocês e da fotografia ao mesmo tempo.</td><td class="warn">Nome longo para @, logo e para falar no telefone.</td></tr>
+    <tr><td>Kizuna</td><td class="plus">Único, bonito e fácil de pronunciar. Maior chance de estar livre.</td><td class="warn">O significado não é óbvio; depende do slogan para fazer sentido.</td></tr>
+  </table>
+  <div class="note">Nenhum nome foi verificado ainda no INPI, no Instagram ou em domínios. Isso é o próximo passo.</div>
+  <div class="num">15</div>
+</section>
+
+<!-- 16 FECHAMENTO -->
+<section class="slide end">
+  <h2>E aí,<br><span>qual é a nossa?</span></h2>
+  <ol>
+    <li><b>Cada um escolhe 2</b>Sem conversar antes. Depois comparem: se algum nome aparecer nas duas listas, ele sai na frente.</li>
+    <li><b>Falem em voz alta</b>"Oi, somos da ____." "Fiz o vídeo com a ____." O nome tem que soar bem dito, não só escrito.</li>
+    <li><b>Verificar e desenhar</b>Conferimos se o nome está livre e partimos para logo, cores e identidade visual.</li>
+  </ol>
+  <div class="num">16</div>
+</section>
+
+</body>
+</html>
