@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EMS · a ia não é a minha musa</title>
+<style>
+  @font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.ttf)}
+  @font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+  @font-face{font-family:"Poppins";font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+  @font-face{font-family:"Poppins";font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+  @font-face{font-family:"Poppins";font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+  :root{
+    --ivory:#fffbde; --ivory-2:#f4edcb; --tinta:#2a1433; --ameixa:#3d1c46; --creative-purple:#482952;
+    --plum:#5b216c; --violeta:#6225d8; --violeta-2:#7b4df2; --lavanda:#c0a5c4; --lavanda-2:#e4d6e6;
+    --pink:#dd34a8; --manteiga:#f2cf7a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--violeta)}
+  .post{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--violeta);
+    font-family:Poppins,sans-serif;color:var(--ivory)}
+  .layer{position:absolute;inset:0;pointer-events:none}
+
+  /* cabeçalho fino, de revista */
+  .head{position:absolute;left:90px;right:90px;top:90px;display:flex;justify-content:space-between;
+    font:500 21px/1 Poppins;letter-spacing:.02em;color:var(--ivory);opacity:.8}
+
+  /* título: peso modular */
+  .t1{position:absolute;left:90px;top:150px;display:flex;align-items:flex-end;gap:26px}
+  .small{font:600 46px/1.05 Poppins;letter-spacing:-.01em;padding-bottom:40px}
+  .musa{position:relative;font:400 300px/.8 "Instrument Serif";letter-spacing:-.025em}
+  .musa .risco{position:absolute;left:-14px;right:-18px;top:54%;height:26px;background:var(--pink);
+    transform:rotate(-3deg);border-radius:3px;mix-blend-mode:normal}
+  .t2{position:absolute;right:90px;top:398px;font:600 46px/1 Poppins;text-align:right}
+  .estag{position:absolute;left:76px;top:432px;font:italic 400 232px/.9 "Instrument Serif";
+    letter-spacing:-.03em;color:var(--manteiga);white-space:nowrap}
+
+  /* argumento */
+  .arg{position:absolute;left:90px;top:745px;width:430px;font:400 31px/1.32 Poppins;color:var(--ivory)}
+  .arg b{font-weight:600}
+
+  /* chamada como etiqueta */
+  .cta{position:absolute;left:90px;top:985px;width:450px;background:var(--manteiga);color:var(--tinta);
+    border:3px solid var(--tinta);border-radius:22px;padding:22px 26px 24px;box-shadow:6px 6px 0 var(--tinta);
+    transform:rotate(-2deg)}
+  .cta .k{font:600 23px/1.2 Poppins;letter-spacing:.01em}
+  .cta .k span{display:inline-block;background:var(--tinta);color:var(--manteiga);padding:6px 12px 4px;border-radius:10px;margin:0 2px}
+  .cta .s{font:500 21px/1.3 Poppins;margin-top:10px}
+  .cta .furo{position:absolute;right:20px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;
+    background:var(--violeta);border:3px solid var(--tinta)}
+
+  .handle{position:absolute;left:120px;top:1178px;font:500 24px/1 Poppins;color:var(--ivory);background:var(--pink);
+    padding:.32em .7em .32em .5em;border-radius:8px}
+  .handle svg{position:absolute;left:-20px;bottom:-18px}
+
+  /* crachá */
+  .cordao{position:absolute;left:0;top:0;width:1080px;height:1350px}
+  .cracha{position:absolute;left:578px;top:668px;width:400px;height:540px;transform:rotate(4deg);transform-origin:50% 0}
+  .card{position:absolute;inset:0;background:var(--ivory);border:3px solid var(--tinta);border-radius:26px;
+    box-shadow:8px 8px 0 var(--tinta);overflow:hidden}
+  .card .topo{height:118px;background:var(--plum);position:relative}
+  .card .slot{position:absolute;left:50%;top:26px;width:92px;height:18px;margin-left:-46px;border-radius:9px;
+    background:var(--violeta);border:3px solid var(--tinta)}
+  .card .cargo{position:absolute;left:30px;bottom:20px;font:600 22px/1 Poppins;color:var(--ivory);letter-spacing:.02em}
+  .card .cargo i{font:italic 400 40px/1 "Instrument Serif";color:var(--manteiga);letter-spacing:0;margin-left:4px}
+  .foto{position:absolute;left:28px;top:142px;width:118px;height:138px;border-radius:14px;background:var(--violeta-2);
+    border:3px solid var(--tinta);display:flex;align-items:center;justify-content:center}
+  .campos{position:absolute;left:168px;top:140px;right:24px;color:var(--tinta)}
+  .campo{margin-bottom:10px}
+  .campo .l{font:500 15px/1 Poppins;color:var(--plum);letter-spacing:.04em}
+  .campo .v{font:600 21px/1.1 Poppins;margin-top:3px;white-space:nowrap}
+  .lista{position:absolute;left:28px;right:24px;top:306px;color:var(--tinta)}
+  .lista .l{font:500 15px/1 Poppins;color:var(--plum);letter-spacing:.04em;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:500 18px/1 Poppins;padding:8px 12px 7px;border-radius:999px;background:var(--lavanda-2);border:2px solid var(--tinta)}
+  .nao{position:absolute;left:30px;right:30px;bottom:26px;display:flex;align-items:center;gap:12px;
+    border-top:2px dashed var(--lavanda);padding-top:16px;color:var(--tinta)}
+  .nao .l{font:500 15px/1 Poppins;color:var(--plum);letter-spacing:.04em}
+  .nao .v{font:600 23px/1 Poppins}
+  .nao .v s{text-decoration-color:var(--pink);text-decoration-thickness:4px}
+</style>
+</head>
+<body>
+<div class="post" id="post">
+  <!-- tecido (linho) -->
+  <svg class="layer" width="1080" height="1350" style="mix-blend-mode:soft-light;opacity:.55">
+    <filter id="linho" x="0" y="0">
+      <feTurbulence type="fractalNoise" baseFrequency=".9 .035" numOctaves="2" seed="7" result="h"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .9" numOctaves="2" seed="3" result="v"/>
+      <feBlend in="h" in2="v" mode="multiply"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="1080" height="1350" filter="url(#linho)"/>
+  </svg>
+
+  <!-- estrela em retícula, cortada pela borda -->
+  <svg class="layer" id="estrela" width="1080" height="1350"></svg>
+
+  <div class="head"><span>diário de designer</span><span>ia sem pânico</span></div>
+
+  <div class="t1">
+    <div class="small">a ia não<br>é a minha</div>
+    <div class="musa">musa.<span class="risco"></span></div>
+  </div>
+  <div class="t2">ela é a minha</div>
+  <div class="estag">estagiária</div>
+
+  <p class="arg">ela faz o braçal rapidinho. <b>a ideia, o critério e a&nbsp;marca</b> continuam comigo.</p>
+
+  <div class="cta">
+    <div class="k">comenta <span>ESTAGIÁRIA</span></div>
+    <div class="s">que eu te mando os meus prompts no&nbsp;direct&nbsp;↓</div>
+  </div>
+
+  <span class="handle">@itsemsdesign<svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 2 L21 10 L12.5 12.5 L9 21 Z" fill="#2a1433" stroke="#fffbde" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+
+  <!-- cordão do crachá saindo pela borda direita -->
+  <svg class="cordao" viewBox="0 0 1080 1350">
+    <path d="M1100 500 C 1010 540, 840 590, 785 680" fill="none" stroke="#2a1433" stroke-width="34" stroke-linecap="round"/>
+    <path d="M1100 500 C 1010 540, 840 590, 785 680" fill="none" stroke="#dd34a8" stroke-width="26" stroke-linecap="round"/>
+    <path d="M1100 500 C 1010 540, 840 590, 785 680" fill="none" stroke="#fffbde" stroke-width="3" stroke-dasharray="10 12" opacity=".7"/>
+  </svg>
+
+  <div class="cracha">
+    <div class="card">
+      <div class="topo"><div class="slot"></div><div class="cargo">crachá de <i>estagiária</i></div></div>
+      <div class="foto">
+        <svg width="74" height="74" viewBox="0 0 24 24"><path d="M12 1.5 C12.8 8 16 11.2 22.5 12 C16 12.8 12.8 16 12 22.5 C11.2 16 8 12.8 1.5 12 C8 11.2 11.2 8 12 1.5 Z" fill="#fffbde" stroke="#2a1433" stroke-width="1.1" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="campos">
+        <div class="campo"><div class="l">nome</div><div class="v">ia</div></div>
+        <div class="campo"><div class="l">setor</div><div class="v">trabalho braçal</div></div>
+        <div class="campo"><div class="l">chefe</div><div class="v">a emi</div></div>
+      </div>
+      <div class="lista">
+        <div class="l">faz</div>
+        <div class="chips">
+          <span class="chip">mockup</span><span class="chip">fundo</span><span class="chip">variação</span>
+          <span class="chip">redimensionar</span><span class="chip">1º rascunho de legenda</span>
+        </div>
+      </div>
+      <div class="nao"><span class="l">não faz</span><span class="v">a ideia <span style="font:italic 400 26px/1 'Instrument Serif';color:#dd34a8">(essa é minha)</span></span></div>
+    </div>
+  </div>
+
+  <!-- grão por cima de tudo -->
+  <svg class="layer" width="1080" height="1350" style="mix-blend-mode:overlay;opacity:.3">
+    <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="1080" height="1350" filter="url(#grao)"/>
+  </svg>
+</div>
+<script>
+// estrela em retícula: pontos que somem do centro pra borda
+(function(){
+  const svg=document.getElementById('estrela'), NS='http://www.w3.org/2000/svg';
+  function star(cx,cy,R,rot,step,maxr,color,op){
+    const pts=[];for(let i=0;i<10;i++){const a=rot+i*Math.PI/5-Math.PI/2,r=i%2?R*.42:R;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+    const inside=(x,y)=>{let c=false;for(let i=0,j=9;i<10;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+    const g=document.createElementNS(NS,'g');g.setAttribute('fill',color);g.setAttribute('opacity',op);
+    for(let x=cx-R;x<cx+R;x+=step)for(let y=cy-R;y<cy+R;y+=step){
+      if(!inside(x,y))continue;const d=Math.hypot(x-cx,y-cy)/R;const r=maxr*Math.pow(1-d,.75);
+      if(r<.6)continue;const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);g.appendChild(c)}
+    svg.appendChild(g)}
+  star(1030,330,420,.15,15,6,'#7b4df2',.6);
+  star(-40,1180,300,-.2,13,5,'#fffbde',.16);
+})();
+document.fonts.ready.then(()=>{window.READY=true});
+</script>
+</body>
+</html>
