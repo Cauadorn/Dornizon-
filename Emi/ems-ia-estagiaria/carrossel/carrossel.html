@@ -33,6 +33,16 @@
   .ck b{font-weight:600}
   .ck::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;margin-top:2px;
     background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fffbde' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+  .sel{position:absolute;border:1.5px solid var(--violeta);z-index:6;pointer-events:none}
+  .sel i{position:absolute;width:11px;height:11px;background:var(--ivory);border:1.5px solid var(--violeta)}
+  .sel i:nth-child(1){left:-6px;top:-6px}.sel i:nth-child(2){right:-6px;top:-6px}.sel i:nth-child(3){left:-6px;bottom:-6px}.sel i:nth-child(4){right:-6px;bottom:-6px}
+  .emi{position:absolute;z-index:8;width:90px;height:60px}
+  .emi span{position:absolute;left:24px;top:24px;background:var(--pink);color:var(--ivory);font:600 19px/1 Poppins;padding:6px 10px;border-radius:6px}
+  .postit{position:absolute;z-index:5;width:165px;height:165px;padding:20px 18px;font:500 21px/1.25 Poppins;color:var(--tinta);
+    box-shadow:0 14px 14px -10px rgba(42,20,51,.45),0 1px 0 rgba(42,20,51,.12);
+    background-image:linear-gradient(135deg,transparent 78%,rgba(42,20,51,.10) 92%,rgba(255,255,255,.25) 100%),linear-gradient(rgba(42,20,51,.06),transparent 22%)}
+  .postit b{display:block;font-weight:600;margin-bottom:6px}
+  .tag5{position:absolute;z-index:7;font:600 22px/1 Poppins;color:var(--tinta);background:var(--ivory);border:2.5px solid var(--tinta);border-radius:999px;padding:9px 16px 8px;box-shadow:4px 4px 0 var(--tinta)}
 </style>
 </head>
 <body>
@@ -78,19 +88,25 @@
     </div>
   </section>
 
-  <!-- 2 · 50 IDEIAS · ref LilyConts 2 · matéria: papel com fibra -->
+  <!-- 2 · 50 IDEIAS · ref LilyConts 2 · matéria: papel com fibra · grafismo: seleção do figma + cursor emi -->
   <section class="s" style="left:1080px;background:var(--ivory)">
     <svg class="mat" style="mix-blend-mode:multiply;opacity:.5"><rect width="100%" height="100%" filter="url(#fibra)"/></svg>
     <div class="head" style="color:var(--tinta)"><span>@itsemsdesign</span><span>o muse no estúdio</span><span>02 / 07</span></div>
     <div class="z" style="left:90px;top:160px;width:900px;text-align:center;color:var(--tinta)">
       <div style="font:600 44px/1 Poppins">ele me dá</div>
       <div class="anton" data-fit="900" style="color:var(--violeta);margin-top:14px">50 ideias</div>
-      <div class="serif" style="font-size:170px;color:var(--pink);margin-top:-4px"><i>de post</i></div>
-      <span class="pill" style="background:var(--tinta);color:var(--ivory);margin-top:22px">em 10 segundos.</span>
-      <div class="apoio" style="margin-top:26px">pede assim: <b>“meu perfil é de [x], quero<br>cliente, me dá 50 ideias.”</b> umas 5 prestam:<br>as que só você postaria.</div>
+      <div style="display:inline-block;position:relative;margin-top:-4px;padding:0 16px">
+        <div class="serif" style="font-size:170px;color:var(--pink)"><i>de post</i></div>
+        <div class="sel" style="inset:14px 0 -8px 0"><i></i><i></i><i></i><i></i></div>
+        <div class="emi" style="right:-70px;bottom:-44px"><svg width="26" height="28" viewBox="0 0 24 26" style="position:absolute;left:0;top:0"><path d="M3 2 L21 11 L12.5 13.5 L9 23 Z" fill="#dd34a8" stroke="#fffbde" stroke-width="1.6" stroke-linejoin="round"/></svg><span>emi</span></div>
+      </div>
+      <div><span class="pill" style="background:var(--tinta);color:var(--ivory);margin-top:26px">em 10 segundos.</span></div>
+      <div class="apoio" style="margin-top:24px">pede assim: <b>“meu perfil é de [x], quero<br>cliente, me dá 50 ideias.”</b> umas 5 prestam:<br>as que só você postaria.</div>
     </div>
-    <div class="z" style="left:90px;top:880px;transform:rotate(-5deg);width:270px;height:170px;background:var(--manteiga);padding:26px 24px;font:500 23px/1.3 Poppins;color:var(--tinta);box-shadow:6px 8px 0 rgba(42,20,51,.22)"><b style="font-weight:600">01</b><br>o que eu descarto<br>e por quê</div>
-    <div class="z" style="left:150px;top:1030px;transform:rotate(4deg);width:270px;height:150px;background:var(--lavanda-2);padding:26px 24px;font:500 23px/1.3 Poppins;color:var(--tinta);box-shadow:6px 8px 0 rgba(42,20,51,.22)"><b style="font-weight:600">02</b><br>do briefing ao feed</div>
+    <div class="postit" style="left:90px;top:860px;background-color:var(--manteiga);transform:rotate(-3deg)"><b>01</b>o que eu descarto</div>
+    <div class="postit" style="left:271px;top:852px;background-color:var(--lavanda-2);transform:rotate(2deg)"><b>02</b>do briefing ao feed</div>
+    <div class="postit" style="left:96px;top:1036px;background-color:var(--lavanda);transform:rotate(1.5deg)"><b>03</b><s style="text-decoration-color:var(--pink);text-decoration-thickness:3px">5 dicas de design</s></div>
+    <div class="postit" style="left:277px;top:1030px;background-color:var(--manteiga);transform:rotate(-2deg)"><b>04</b>o erro que eu já cometi</div>
     <img class="obj" src="obj/r1.png" style="left:470px;top:900px;width:590px">
   </section>
 
@@ -137,26 +153,25 @@
         <div style="height:16px;border-radius:8px;background:rgba(255,251,222,.35);width:9%"></div>
       </div>
     </div>
-    <img class="obj" src="obj/r4.png" style="left:500px;top:690px;width:540px">
+    <img class="obj" src="obj/r4.png" style="left:560px;top:690px;width:600px">
   </section>
 
-  <!-- 5 · SALVOS · ref Nicole Holz 8 · matéria: papel amassado -->
+  <!-- 5 · SALVOS · ref Nicole Holz 8 · matéria: papel amassado · grafismo: estrela em retícula + adesivos com sombra dura -->
   <section class="s" style="left:4320px;background:var(--ivory-2)">
     <svg class="mat" style="mix-blend-mode:multiply;opacity:.35"><rect width="100%" height="100%" filter="url(#amassado)"/></svg>
     <div class="head" style="color:var(--tinta)"><span>@itsemsdesign</span><span>o muse no estúdio</span><span>05 / 07</span></div>
-    <div class="z" style="left:90px;top:170px;width:900px;display:flex;justify-content:center">
+    <div class="z" style="left:90px;top:165px;width:900px;display:flex;justify-content:center">
       <div style="background:var(--lavanda-2);color:var(--tinta);font:500 26px/1.3 Poppins;padding:18px 30px;text-align:center;box-shadow:5px 6px 0 rgba(42,20,51,.18)">sabe aquela pasta com <b style="font-weight:600">800 referências</b><br>que você nunca mais abriu?</div>
     </div>
-    <div class="z" style="left:90px;top:330px;width:900px;color:var(--tinta)">
-      <div class="serif" style="font-size:180px">ele arruma</div>
-      <div style="display:flex;align-items:center;gap:30px;margin-top:6px">
-        <div class="serif" style="font-size:180px">os seus</div>
-        <div style="font:500 25px/1.3 Poppins;width:300px">uma pasta por assunto: <b style="font-weight:600">textura, paleta, letra, capa.</b></div>
-      </div>
-      <div class="serif" style="font-size:280px;color:var(--violeta);margin-top:-6px"><i>salvos</i></div>
+    <div class="z" style="left:90px;top:300px;width:900px;color:var(--tinta);text-align:center">
+      <div class="serif" style="font-size:128px">ele arruma os seus</div>
+      <div class="serif" style="font-size:300px;color:var(--violeta);margin-top:-14px"><i>salvos</i></div>
+      <div class="apoio" style="margin-top:10px">uma pasta por assunto, e a referência aparece<br><b>em 2 segundos,</b> não em 20 minutos.</div>
     </div>
-    <img class="obj" src="obj/r5.png" style="left:480px;top:890px;width:540px">
-    <div class="z apoio" style="left:90px;top:960px;width:400px;color:var(--tinta)">e a referência aparece <b>em 2 segundos,</b> não em 20 minutos.</div>
+    <img class="obj" id="r5" src="obj/r5.png" style="left:250px;top:815px;width:680px">
+    <div class="tag5" id="t1" style="transform:rotate(-4deg)">textura</div>
+    <div class="tag5" id="t2" style="transform:rotate(3deg)">paleta</div>
+    <div class="tag5" id="t3" style="transform:rotate(-2deg)">letra</div>
   </section>
 
   <!-- 6 · ROTEIRO · ref LilyConts 9 · matéria: listrado -->
@@ -204,6 +219,9 @@
   <div class="cruza" style="left:6360px;top:180px;font:italic 400 520px/1 'Instrument Serif';color:rgba(221,52,168,.22)">?</div>
   <svg class="cruza" width="7560" height="1350" data-star="7560,1250,300,.2,10,4.5,#dd34a8,.3"></svg>
 
+  <svg class="cruza" width="7560" height="1350" data-star="1040,90,210,.25,8,3.8,#c0a5c4,.45"></svg>
+  <svg class="cruza" width="7560" height="1350" data-star="3290,1330,190,.4,8,3.8,#7b4df2,.55"></svg>
+  <svg class="cruza" width="7560" height="1350" data-star="5360,300,170,.15,8,3.6,#c0a5c4,.55"></svg>
   <div id="handles"></div>
 
   <!-- relevo de papel + grão de impressão, contínuo na faixa (valores aprovados) -->
@@ -234,6 +252,9 @@
     s.innerHTML='@itsemsdesign<svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 2 L21 10 L12.5 12.5 L9 21 Z" fill="#2a1433" stroke="#fffbde" stroke-width="1.5" stroke-linejoin="round"/></svg>';h.appendChild(s)}
 })();
 function ajusta(){
+  const r5=document.getElementById('r5'),k5=680/780,L5=parseFloat(r5.style.left),T5=parseFloat(r5.style.top);
+  [['t1',279],['t2',477],['t3',690]].forEach(([id,cx])=>{const t=document.getElementById(id);
+    t.style.left=(L5+cx*k5-t.offsetWidth/2)+'px';t.style.top=(T5+408*k5-t.offsetHeight/2)+'px'});
   // palavra em Anton preenche a largura exata da coluna
   document.querySelectorAll('[data-fit]').forEach(el=>{
     const W=+el.dataset.fit;el.style.fontSize='100px';el.style.display='inline-block';
