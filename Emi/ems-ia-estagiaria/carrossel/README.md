@@ -37,3 +37,7 @@ A ligação entre as lâminas é feita pelas estrelas em retícula em cada corte
 > #designgrafico #identidadevisual #branding #muse #instagram
 
 A mensagem do direct (os 5 prompts) está no `../README.md`, em "Mensagem do direct".
+
+## Drive
+
+PNGs finais, visão geral e legenda: [Perfil pessoal · @itsemsdesign / 2026-12 · o muse no estúdio](https://drive.google.com/drive/folders/1CvTU58us1fQIL7OXIIlaRBiEgzeIjT3u)
