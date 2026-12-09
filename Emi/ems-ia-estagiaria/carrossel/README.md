@@ -5,17 +5,18 @@ Substitui o post único (reprovado em 09/12/2026: "só vetor, cadê a foto do Mu
 - `carrossel.html`: a faixa inteira (7560 × 1350). Renderizar e cortar a cada 1080px. As lâminas prontas estão em `../entrega/carrossel-muse-0X-*.png`.
 - `fotos/`: 7 fotos de cena com o Jolly, mascote do Muse, geradas no Figma (gpt-image-2.5-sunburst) com as cores da EMS em hex. Os prompts estão no arquivo "EMS · carrossel Muse (fotos)" do Figma. Cada lâmina tem uma foto diferente, e as fotos são a cena inteira, sem recorte.
 
-| # | lâmina | composição | matéria |
+| # | lâmina | referência de diagramação | matéria |
 |---|---|---|---|
-| 01 | contratei o *muse* pro meu estúdio | peso modular sobre foto, pílula rosa | retícula |
-| 02 | 50 ideias de *post* | folha de caderno, texto sentado na pauta | papel pautado |
-| 03 | em *alta* | verbete de dicionário + balão do Muse | grão |
-| 04 | ele lê os seus *números* | cupom de papel térmico | papel térmico |
-| 05 | ele arruma os seus *salvos* | leque de pastas | papel amassado |
-| 06 | ele rascunha o *roteiro* | página de roteiro | linho / listrado |
-| 07 | a ideia *boa.* | texto dentro do balão, na inclinação dele | meio-tom |
+| 01 | contratei o MUSE pro meu *estúdio.* | LilyConts 1: serifa + Anton gigante + objeto | linho |
+| 02 | ele me dá 50 IDEIAS *de post* | LilyConts 2: bloco central, pílula escura, corpo | papel com fibra |
+| 03 | O QUE TÁ EM ALTA *no seu nicho* | LilyConts 4: nota escura + Anton empilhado à direita | meio-tom |
+| 04 | ele lê os seus números e acha o que *funciona* | LilyConts 3: prancheta escura com objeto na borda | grão |
+| 05 | ele arruma os seus *salvos* | Nicole Holz 8: serifa grande com coluna miúda ao lado | papel amassado |
+| 06 | ROTEIRO DE REELS: | LilyConts 9: Anton em duas cores + checklist | listrado |
+| 07 | e o que ele *não* faz? | LilyConts 10: título serifado + objeto + balão | papel de revista |
 
-Ligação nos cortes, atrás do conteúdo e variando o recurso: estrela em retícula, "?" em contorno, "&" manteiga.
+O Muse entra como objeto recortado (`obj/`), um recorte diferente por lâmina, nunca como foto de fundo.
+Ligação nos cortes, atrás do conteúdo e variando o recurso: estrela em retícula, "?" em contorno, "&" em Anton, "?" em itálico.
 
 A ligação entre as lâminas é feita pelas estrelas em retícula em cada corte, junto com o relevo de papel e o grão contínuos por cima da faixa.
 
