@@ -2,78 +2,70 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>CO-OP · Manual da marca</title>
+<title>Agência CO-OP · Manual da marca</title>
 <link rel="stylesheet" href="brand.css">
 <style>
   @font-face { font-family: 'PS2P'; src: url('../02-cores-e-fontes/fontes/PressStart2P-Regular.ttf') format('truetype'); }
   @page { size: 1920px 1080px; margin: 0; }
   html, body { background: transparent; }
-  :root { --degrau: polygon(7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px),
-          calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px), 0 7px, 7px 7px); }
   .pagina { position: relative; width: 1920px; height: 1080px; overflow: hidden; break-after: page; page-break-after: always; }
   .pagina:last-child { break-after: auto; page-break-after: auto; }
   .grao { opacity: .45; }
   .abs { position: absolute; }
-  .px { line-height: 1.35; }
   .tx { font-family: var(--grotesk); font-weight: 500; line-height: 1.34; }
   .tx b { font-weight: 700; }
-  .gt { font-family: var(--grotesk); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
-  .hud { position: absolute; left: 120px; right: 120px; top: 58px; display: flex; justify-content: space-between; font-family: var(--pixel); font-size: 18px; line-height: 1; }
-  .hud span { display: inline-flex; gap: 14px; align-items: center; }
-  .canto { position: absolute; border: 0 solid var(--c); }
-  /* caixa pixel com sombra sólida (sem filtro: fica vetorial no PDF) */
-  .bx { position: relative; display: inline-flex; vertical-align: top; }
-  .bx > i { position: absolute; inset: 0; transform: translate(var(--o, 7px), var(--o, 7px)); background: var(--s); clip-path: var(--degrau); }
-  .bx > span { position: relative; display: inline-flex; align-items: center; gap: .55em; font-family: var(--pixel); line-height: 1; padding: .8em .9em .75em;
-               border: 6px solid var(--b); background: var(--f); color: var(--c); white-space: nowrap; clip-path: var(--degrau); }
-  .cartao { position: absolute; }
-  .cartao > i { position: absolute; inset: 0; transform: translate(10px, 10px); background: var(--s); clip-path: var(--degrau); }
-  .cartao > div { position: relative; height: 100%; border: 6px solid var(--b, #141118); background: var(--f); clip-path: var(--degrau); padding: 30px 32px; }
-  .rotulo { font-family: var(--pixel); font-size: 18px; line-height: 1.3; }
-  .lista-ok li { list-style: none; display: flex; gap: 16px; margin-bottom: 14px; }
-  .lista-ok li > b:first-child { font-family: var(--pixel); font-weight: 400; font-size: 20px; line-height: 1.75; flex: none; }
-  .ladrilho { position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .legenda { position: absolute; font-family: var(--grotesk); font-weight: 500; font-size: 20px; line-height: 1.3; }
-  .legenda b { display: block; font-family: var(--pixel); font-weight: 400; font-size: 16px; margin-bottom: 8px; }
+  .gt { font-family: var(--grotesk); font-weight: 700; letter-spacing: -0.04em; line-height: .95; }
+  .hud { position: absolute; left: 120px; right: 120px; top: 56px; display: flex; justify-content: space-between; }
+  .cx { display: inline-flex; align-items: center; gap: .55em; font-family: var(--pixel); line-height: 1; padding: .72em .85em .66em;
+        border-radius: 6px; white-space: nowrap; vertical-align: top; }
+  .bt { display: inline-flex; align-items: stretch; border-radius: 10px; overflow: hidden; font-family: var(--grotesk); font-weight: 700;
+        line-height: 1; text-transform: uppercase; white-space: nowrap; }
+  .bt .t { padding: .55em .7em .5em; }
+  .bt .g { display: flex; align-items: center; padding: 0 .55em; font-family: var(--pixel); font-size: .7em; }
+  .cartao { position: absolute; border-radius: 28px; padding: 34px 36px; overflow: hidden; }
+  .lista li { list-style: none; display: flex; gap: 18px; margin-bottom: 14px; align-items: baseline; }
+  .lista li > b:first-child { font-family: var(--pixel); font-weight: 400; font-size: 20px; flex: none; }
+  .ladrilho { position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center; border-radius: 18px; }
   .cel { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; }
   .cel .im { display: flex; align-items: center; justify-content: center; }
   .cel .im img { max-width: 100%; max-height: 100%; display: block; }
-  .cel small { font-family: var(--grotesk); font-weight: 500; font-size: 14px; color: #141118; opacity: .75; }
-  .simb { font-family: var(--pixel); font-size: .78em; font-weight: 400; line-height: 1; }
-  .marca-texto { background: linear-gradient(transparent 20%, var(--rosa) 20%, var(--rosa) 92%, transparent 92%); padding: 0 .08em; }
+  .cel small { font-family: var(--grotesk); font-weight: 500; font-size: 14px; color: #202020; opacity: .75; }
 </style>
 </head>
 <body>
 <div id="livro"></div>
 <script src="logo-parts.js"></script>
 <script src="pixel-icones.js"></script>
+<script src="analogico.js"></script>
 <script>
-const T = '#141118', R = '#FF3D6E', Y = '#FFD23F', P = '#F6ECDC', W = '#FFFDF8';
+const { K, G, P, W, O } = AN;
 const BB = 'build/bb/', SO = BB + 'social/', LG = '../01-logo/svg/', VID = BB + 'video/';
 const L = COOP.logo, SH = COOP.shadow;
 
 /* ---------- peças ---------- */
-const simb = h => h.replace(/[▶●★♥✓✗]/g, c => `<span class="simb">${c}</span>`);
+const sim = AN.simb;
 const img = (src, x, y, w, extra = '') => `<img class="abs" src="${src}" style="left:${x}px;top:${y}px;width:${w}px;${extra}">`;
 const fig = (p, x, y, w, extra = '') => img(`${BB}fig-${w <= 280 ? 'p' : 'm'}/${p}.png`, x, y, w, extra);
 const logo = (n, x, y, w, extra = '') => img(`${LG}${n}.svg`, x, y, w, extra);
-const px = (txt, fs, cor, sombra, extra = '') => `<div class="px" style="font-size:${fs}px;color:${cor};${sombra ? `text-shadow:.0667em .0667em 0 ${sombra};` : ''}${extra}">${txt}</div>`;
-const tx = (html, fs, cor, extra = '') => `<div class="tx" style="font-size:${fs}px;color:${cor};${extra}">${simb(html)}</div>`;
 const at = (x, y, html, extra = '') => `<div class="abs" style="left:${x}px;top:${y}px;${extra}">${html}</div>`;
-const bx = (txt, f, b, c, fs = 24, s = null, o = 7) =>
-  `<span class="bx" style="--s:${s || 'transparent'};--o:${o}px">${s ? '<i></i>' : ''}<span style="--f:${f};--b:${b};--c:${c};font-size:${fs}px">${txt}</span></span>`;
-const cartao = (x, y, w, h, f, s, html, b = T) => `<div class="cartao" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--f:${f};--s:${s};--b:${b}"><i></i><div>${html}</div></div>`;
-const cantos = (m, cor, tam = 100, esp = 11) => [['top', 'left'], ['top', 'right'], ['bottom', 'left'], ['bottom', 'right']].map(([v, h]) =>
-  `<div class="canto" style="--c:${cor};${v}:${m}px;${h}:${m}px;width:${tam}px;height:${tam}px;border-${v}-width:${esp}px;border-${h}-width:${esp}px"></div>`).join('');
-const titulo = (txt, cor, sombra, fs = 60) => at(120, 130, px(txt, fs, cor, sombra));
-const rotulo = (txt, cor) => `<div class="rotulo" style="color:${cor}">${txt}</div>`;
-const ok = (sim, html, cor = T) => `<li style="color:${cor}"><b style="color:${sim ? '#1f9d55' : R}">${sim ? '✓' : '✗'}</b><span>${simb(html)}</span></li>`;
-const progresso = (n, cor, ativo, total = 6, q = 16) => `<span style="display:inline-flex;gap:${q / 2}px">${Array.from({ length: total }, (_, i) =>
-  `<span style="display:block;width:${i === n - 1 ? q * 2.5 : q}px;height:${q}px;border:${q / 4}px solid ${i === n - 1 ? ativo : cor};background:${i < n ? (i === n - 1 ? ativo : cor) : 'transparent'}"></span>`).join('')}</span>`;
-const fundoGrao = cor => `<div class="abs" style="inset:0;background:${cor}"></div><div class="grao"></div>`;
+const tx = (html, fs, cor, extra = '') => `<div class="tx" style="font-size:${fs}px;color:${cor};${extra}">${sim(html)}</div>`;
+const gt = (t, fs, c, extra = '') => `<div class="gt" style="font-size:${fs}px;color:${c};${extra}">${t}</div>`;
+const leg = (t, fs, c, extra = '') => AN.leg(t, fs, c, extra);
+const osd = (t, fs, c, sombra = null, extra = '') => AN.osd(t, fs, c, sombra, extra);
+const cx = (html, fs, f, c) => `<span class="cx" style="font-size:${fs}px;background:${f};color:${c}">${html}</span>`;
+const ac = (t, c) => `<span style="color:${c}">${t}</span>`;
+const bt = (txt, g, fs, f, c, gf, gc) => `<span class="bt" style="font-size:${fs}px"><span class="t" style="background:${f};color:${c}">${txt}</span><span class="g" style="background:${gf};color:${gc}">${g}</span></span>`;
+const titulo = (txt, cor, fs = 84) => at(120, 130, gt(txt, fs, cor));
+const rotulo = (txt, cor) => leg(txt, 18, cor);
+const ok = (s, html, cor = K) => `<li style="color:${cor}"><b style="color:${s ? cor : O}">${s ? '✓' : '✗'}</b><span class="tx" style="font-size:24px">${sim(html)}</span></li>`;
+const cartao = (x, y, w, h, f, html) => `<div class="cartao" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${f}">${html}</div>`;
+const sombraDe = (x, y, w, h, rot = 0, r = 0) => `<div class="abs" style="left:${x + 12}px;top:${y + 14}px;width:${w}px;height:${h}px;border-radius:${r}px;background:rgba(0,0,0,.16);transform:rotate(${rot}deg)"></div>`;
+const telaLogo = (w, cima = '▶ PLAY', baixo = 'CH 01', fs = 16) => `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${AN.marca(P, O, w)}</div>
+  <div style="position:absolute;left:7%;top:7%">${osd(cima, fs, P)}</div><div style="position:absolute;right:7%;bottom:7%">${osd(baixo, fs, P)}</div>`;
+const claro = f => f === P || f === W;
 
 /* logo desenhado aqui mesmo (para construção e usos incorretos) */
-const logoSvg = ({ fg = R, sh = T, dx = SH, dy = SH, w = 300, margem = 60, filtro = false, contorno = false } = {}) => {
+const logoSvg = ({ fg = K, sh = O, dx = SH, dy = SH, w = 300, margem = 60, filtro = false, contorno = false } = {}) => {
   const vb = [-margem, -margem, L.w + SH + 2 * margem, L.h + SH + 2 * margem];
   const sombra = sh ? `<path d="${L.d}" fill="${sh}" transform="translate(${dx} ${dy})" ${filtro ? 'filter="url(#borrado)"' : ''}/>` : '';
   const frente = contorno ? `<path d="${L.d}" fill="none" stroke="${fg}" stroke-width="28"/>` : `<path d="${L.d}" fill="${fg}"/>`;
@@ -82,446 +74,480 @@ const logoSvg = ({ fg = R, sh = T, dx = SH, dy = SH, w = 300, margem = 60, filtr
 };
 
 /* ---------- páginas ---------- */
-const SEC = { marca: ['01', 'A MARCA'], logo: ['02', 'LOGO'], cores: ['03', 'CORES'], tipo: ['04', 'TIPOGRAFIA'], elem: ['05', 'ELEMENTOS'],
-              voz: ['06', 'TOM DE VOZ'], video: ['07', 'VÍDEO'], social: ['08', 'SOCIAL MEDIA'], apl: ['09', 'APLICAÇÕES'], arq: ['10', 'ARQUIVOS'] };
+const SEC = { marca: ['01', 'A marca'], logo: ['02', 'Logo'], cores: ['03', 'Cores'], tipo: ['04', 'Tipografia'], elem: ['05', 'Elementos'],
+              voz: ['06', 'Tom de voz'], video: ['07', 'Vídeo'], social: ['08', 'Social media'], apl: ['09', 'Aplicações'], arq: ['10', 'Arquivos'] };
 const PAGS = [];
 const pagina = (secao, fundo, corpo, opt = {}) => PAGS.push({ secao, fundo, corpo, opt });
 
-// 01 · capa
-pagina(null, T, `${cantos(64, P, 120, 12)}
-  ${at(120, 108, px(`<span style="color:${R}">●</span> REC`, 26, P))}
-  <div class="abs" style="right:120px;top:108px">${px(`<span style="color:${Y}">▶</span> PLAY`, 26, P)}</div>
-  ${logo('coop-logo-principal', 410, 365, 1100)}
-  <div class="abs" style="left:0;right:0;top:650px;text-align:center">${px('MANUAL DA MARCA', 44, P, R)}</div>
-  <div class="abs tx" style="left:0;right:0;top:735px;text-align:center;font-size:30px;color:${P};opacity:.75">estúdio criativo · vídeo, foto, design e histórias</div>
-  ${at(120, 950, px('00:00:00:00', 24, P))}
-  <div class="abs" style="right:120px;top:950px">${px('V1 • 2026', 24, P)}</div>
-  ${fig('icones/coracao', 300, 190, 170)}${fig('icones/estrela', 1470, 200, 150)}
-  ${fig('marca/cassete-coop', 280, 680, 300)}${fig('etiquetas/da-o-play', 1330, 810, 360)}`, { semHud: true });
+// capa
+pagina(null, K, `
+  ${at(120, 64, leg('Agência CO-OP', 20, P))}<div class="abs" style="right:120px;top:64px">${leg('Manual da marca', 20, P)}</div>
+  <div class="abs" style="left:120px;bottom:64px">${leg('Versão 2 · 2026', 20, P)}</div><div class="abs" style="right:120px;bottom:64px">${leg('@agencia.coop', 20, O)}</div>
+  ${at(120, 290, AN.assinatura(P, O, 800))}
+  ${at(120, 640, gt('Manual da marca', 84, P))}
+  ${at(124, 750, leg('Vídeo · Foto · Design · Histórias', 24, P, 'opacity:.8'))}
+  ${at(1120, 190, AN.crt({ w: 680, tela: telaLogo(290, '● REC', 'CH 01', 15) }))}
+  ${AN.fitaSet({ comp: 1100, alt: 96, cor: O, corTxt: K, txt: 'Agência CO-OP', sep: '●', x: 1000, y: 870, rot: -6, sombra: false })}`, { semHud: true });
 
-// 02 · sumário (preenchido no fim)
+// sumário (preenchido no fim)
 pagina(null, P, '__SUMARIO__');
 
-// 03 · quem é a CO-OP
-pagina('marca', P, `${titulo('QUEM É A CO-OP', T, R)}
-  ${at(120, 260, tx('A CO-OP é um <b>estúdio criativo de vídeo, foto, design e histórias</b>, feito por dois criadores que trabalham lado a lado: entre si e com quem contrata.', 40, T), 'width:900px')}
-  ${at(120, 540, tx('A gente não tem nicho: tem repertório. Filme, série, anime, jogo, rock, emo e cultura pop viram referência para contar a história de cada marca, com a linguagem certa para cada público.', 30, T), 'width:880px')}
-  ${at(120, 790, `<div style="display:flex;gap:22px">${['VÍDEO', 'FOTO', 'DESIGN', 'HISTÓRIAS'].map((t, i) => bx(`<span style="color:${R}">▶</span>${t}`, [W, Y, R, W][i], T, T, 22, T)).join('')}</div>`)}
-  ${cartao(1130, 230, 670, 720, T, R, `
-     ${rotulo('O NOME', Y)}
-     ${tx('<b>Co-op</b> é o modo cooperativo dos jogos: dois jogadores no mesmo time, cada um com sua habilidade, buscando o mesmo objetivo. É exatamente assim que a gente trabalha.', 28, P, 'margin:14px 0 34px')}
-     ${rotulo('SLOGAN', Y)}
-     ${px('NINGUÉM ZERA SOZINHO.', 30, P, R, 'margin:16px 0 34px;line-height:1.5')}
-     ${rotulo('DESCRITOR', Y)}
-     ${tx('estúdio criativo', 30, P, 'margin:10px 0 36px')}
-     <div style="display:flex;gap:18px">${bx(`P1 <span style="color:${Y}">✓</span>`, T, P, P, 22, R)}${bx(`P2 <span style="color:${Y}">✓</span>`, T, P, P, 22, R)}</div>`)}
-  ${fig('icones/coracao', 1690, 170, 150)}`);
+// quem é a CO-OP
+pagina('marca', P, `${titulo('Quem é a CO-OP', K)}
+  ${at(120, 280, tx('A <b>Agência CO-OP</b> é uma agência criativa de <b>vídeo, foto, design e histórias</b>, feita por dois criadores que trabalham lado a lado: entre si e com quem contrata.', 40, K), 'width:900px')}
+  ${at(120, 560, tx('A gente não tem nicho: tem repertório. Cinema, séries, música e cultura pop viram referência para contar a história de cada marca, com a linguagem certa para cada público.', 30, K), 'width:880px')}
+  ${at(120, 790, `<div style="display:flex;gap:20px">${['VÍDEO', 'FOTO', 'DESIGN', 'HISTÓRIAS'].map((t, i) => cx(`${ac('▶', i === 1 ? K : O)}${t}`, 22, [K, O, W, G][i], [P, K, K, P][i])).join('')}</div>`)}
+  ${cartao(1130, 230, 670, 740, K, `
+     ${rotulo('O nome', O)}
+     ${tx('<b>CO-OP</b> vem de <b>cooperação</b>: duas pessoas, duas especialidades e o mesmo objetivo. O hífen é o ponto de encontro entre as duas metades.', 27, P, 'margin:14px 0 34px')}
+     ${rotulo('Slogan', O)}
+     ${gt('Ninguém cria sozinho.', 50, P, 'margin:16px 0 34px')}
+     ${rotulo('Descritor', O)}
+     ${tx('agência criativa', 30, P, 'margin:10px 0 34px')}
+     ${rotulo('Como escrever', O)}
+     ${tx('Agência CO-OP: CO-OP sempre em caixa alta e com hífen.', 24, P, 'margin-top:10px;opacity:.85')}`)}`);
 
-// 04 · manifesto
-pagina('marca', T, `${at(120, 130, bx('MANIFESTO', R, R, T, 22))}
-  ${at(120, 225, `<div class="gt" style="font-size:92px;color:${R}">Tem jogo que não dá pra zerar sozinho.</div>`, 'width:1300px')}
-  ${at(120, 470, tx(`A gente sabe disso porque somos dois: dois olhares, duas especialidades, um mesmo objetivo. É assim que a gente trabalha com você: <span style="color:${Y}">lado a lado, no mesmo time.</span><br><br>Você conhece o seu negócio. A gente conhece história, imagem e design. Junta tudo e a fase fica mais fácil.<br><br>Sem cliente de um lado e agência do outro. <span style="color:${Y}">É modo cooperativo.</span>`, 36, P, 'line-height:1.3'), 'width:1300px')}
-  ${at(120, 900, px(`PEGA O CONTROLE. <span style="color:${Y}">▶</span>`, 34, P, R))}
-  ${logo('coop-logo-principal', 1420, 890, 380)}
-  ${fig('icones/coracao', 1620, 360, 170)}${fig('fitas/fita-amarela', 1560, 120, 260)}`);
+// manifesto
+pagina('marca', K, `${at(120, 140, osd(`${ac('●', O)} MANIFESTO · LADO A`, 22, P))}
+  ${at(120, 205, gt('Toda boa ideia começa numa conversa.', 104, O, 'width:1100px'))}
+  ${at(120, 470, tx(`A CO-OP nasceu de dois criadores que decidiram trabalhar juntos: dois olhares, duas especialidades e o mesmo cuidado. É assim que a gente trabalha com você: <span style="color:${O}">lado a lado, do roteiro à entrega.</span><br><br>Você conhece o seu negócio. A gente conhece história, imagem e design. Junta tudo e a ideia sai do papel.<br><br>Sem cliente de um lado e agência do outro. <span style="color:${O}">Cooperação.</span>`, 33, P, 'line-height:1.32'), 'width:1080px')}
+  ${at(120, 930, osd(`${ac('●', O)} APERTA O REC.`, 28, P))}
+  ${at(1290, 330, AN.vhs({ w: 560, titulo: 'manifesto', sub: 'lado A · agência co-op', rot: -8 }))}
+  ${logo('coop-logo-principal', 1430, 860, 340)}`);
 
-// 05 · personalidade
-const pilares = [['01', 'PARCERIA', 'A gente cria junto, não para. Quem contrata faz parte do time, não fica na plateia.', R],
-  ['02', 'REPERTÓRIO', 'Cultura pop é a nossa caixa de ferramentas: filme, série, anime, jogo e música viram ideia.', Y],
-  ['03', 'CAPRICHO', 'Ideia boa merece acabamento bom. Cada corte, cor e palavra é pensado.', T],
-  ['04', 'LEVEZA', 'Dá pra ser profissional sem ser engessado. Humor na medida, sempre com respeito.', R]];
-const ehNao = [['CRIATIVA', 'caótica'], ['DIVERTIDA', 'infantil'], ['POP', 'com cara de jogo'], ['PRÓXIMA', 'desleixada'], ['CHEIA DE REFERÊNCIA', 'cópia']];
-pagina('marca', P, `${titulo('PERSONALIDADE', T, R)}
-  ${pilares.map(([n, t, d, s], i) => cartao(120 + i * 425, 270, 395, 360, W, s, `
-     ${px(n, 22, R)}${px(t, 30, T, null, 'margin:16px 0 18px')}${tx(d, 26, T)}`)).join('')}
-  ${at(120, 700, rotulo('A CO-OP É... MAS NÃO É...', T))}
-  ${at(120, 750, `<div style="display:flex;gap:20px">${ehNao.map(([a, b]) => `<div style="width:320px;border-top:6px solid ${T};padding-top:22px">
-     ${px(`<span style="color:#1f9d55">✓</span> ${a}`, 22, T, null, 'line-height:1.5')}
-     ${tx(`<span style="color:${R};font-family:var(--pixel);font-size:20px">✗</span>&nbsp; ${b}`, 28, T, 'margin-top:14px;opacity:.8')}</div>`).join('')}</div>`)}`);
+// personalidade
+const pilares = [['01', 'Parceria', 'A gente cria junto, não para. Quem contrata faz parte do processo, não fica na plateia.'],
+  ['02', 'Repertório', 'Cinema, séries, música e cultura pop são a nossa caixa de ferramentas.'],
+  ['03', 'Capricho', 'Ideia boa merece acabamento bom. Cada corte, cor e palavra é pensado.'],
+  ['04', 'Maturidade', 'Leve no jeito, sério no trabalho. Prazo, processo e resultado vêm primeiro.']];
+const ehNao = [['CRIATIVA', 'caótica'], ['MADURA', 'engessada'], ['ANALÓGICA', 'com cara de videogame'], ['PRÓXIMA', 'desleixada'], ['CHEIA DE REFERÊNCIA', 'cópia']];
+pagina('marca', P, `${titulo('Personalidade', K)}
+  ${pilares.map(([n, t, d], i) => cartao(120 + i * 425, 270, 395, 360, i === 3 ? K : W, `
+     ${osd(n, 22, O)}${gt(t, 46, i === 3 ? P : K, 'margin:22px 0 18px')}${tx(d, 25, i === 3 ? P : K)}`)).join('')}
+  ${at(120, 700, rotulo('A CO-OP é… mas não é…', K))}
+  ${at(120, 750, `<div style="display:flex;gap:20px">${ehNao.map(([a, b]) => `<div style="width:320px;border-top:5px solid ${K};padding-top:22px">
+     ${osd(`✓ ${a}`, 20, K, null, 'display:block;white-space:normal;line-height:1.5')}
+     ${tx(`<span style="color:${O}">✗</span>&nbsp; ${b}`, 27, K, 'margin-top:14px;opacity:.8')}</div>`).join('')}</div>`)}`);
 
-// 06 · conceito visual
-const visor = (x, y, w, h) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:url(${BB}cena-16x9.jpg) center/cover">
+// conceito visual
+const visor = (x, y, w, h) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:18px;overflow:hidden;background:url(${BB}cena-16x9.jpg) center/cover">
   <img src="${VID}visor-de-camera/visor-camera-16x9.png" style="position:absolute;inset:0;width:100%;height:100%"></div>`;
-pagina('marca', T, `${titulo('CONCEITO VISUAL', P, R)}
-  ${at(120, 240, tx('Câmera + papel + mixtape. O pixel da CO-OP vem do <b>visor da câmera</b>, não do videogame.', 36, P), 'width:1500px')}
-  ${visor(120, 360, 520, 293)}
-  <div class="abs" style="left:700px;top:360px;width:520px;height:293px;background:${P}"><div class="grao"></div></div>
-  ${fig('icones/coracao', 730, 380, 130)}${fig('etiquetas/bastidores', 870, 395, 320)}${fig('notas/olha-isso', 760, 520, 270)}${fig('icones/estrela', 1080, 520, 110)}
-  <div class="abs" style="left:1280px;top:360px;width:520px;height:293px;display:flex">${[R, Y, P, T].map(c => `<div style="flex:1;background:${c};${c === T ? `box-shadow:inset 0 0 0 3px ${P}` : ''}"></div>`).join('')}</div>
-  ${fig('marca/cassete-coop', 1400, 420, 280)}
-  ${[['O PIXEL É DE CÂMERA', 'REC, timecode, ▶ PLAY e cantos de enquadramento: o pixel é a tela da câmera. Por isso a marca parece produtora, e não jogo.'],
-     ['PAPEL RECORTADO', 'Os elementos são figurinhas recortadas à mão, como num caderno de referências: borda branca, sombra curta e um pouco tortas.'],
-     ['CORES DE MIXTAPE', 'Rosa, amarelo, papel e tinta. A paleta vem das capas de fita cassete e dos zines: quente, pop e com contraste.']].map(([t, d], i) =>
-     at(120 + i * 580, 690, `${px(t, 24, Y)}${tx(d, 25, P, 'margin-top:16px;width:520px')}`)).join('')}
-  ${at(120, 925, `<div style="display:flex;gap:22px;align-items:center">${bx('REGRA DE OURO', R, R, T, 20)}${tx('Se começou a parecer tela de jogo, tem pixel demais. Equilibre com foto, papel e texto em Space Grotesk.', 27, P)}</div>`)}`);
+pagina('marca', K, `${titulo('Conceito visual', P)}
+  ${at(120, 240, tx(`<b>Memória analógica, olhar contemporâneo.</b> A CO-OP pega o que o vídeo analógico tem de melhor (a fita, a TV de tubo, as letras da tela) e organiza com o rigor de uma agência de hoje.`, 32, P), 'width:1500px')}
+  ${visor(120, 380, 520, 293)}
+  <div class="abs" style="left:700px;top:380px;width:520px;height:293px;border-radius:18px;background:${P};overflow:hidden">
+    ${at(90, 40, AN.vhs({ w: 340, titulo: 'memória analógica', sub: 'vol. 01', rot: -6 }))}
+    ${AN.fitaSet({ comp: 600, alt: 50, cor: O, corTxt: K, txt: 'Agência CO-OP', sep: '●', x: -40, y: 226, rot: -4, sombra: false })}</div>
+  <div class="abs" style="left:1280px;top:380px;width:520px;height:293px;border-radius:18px;overflow:hidden;display:flex">${[O, K, G, P, W].map(c => `<div style="flex:1;background:${c};${c === K ? 'box-shadow:inset 0 0 0 2px #3a3a3a' : ''}"></div>`).join('')}</div>
+  ${[['O pixel é da tela', 'REC, timecode, ▶ PLAY e o próprio logo vêm das letras da tela do videocassete e da câmera. É tecnologia de vídeo, não de videogame.'],
+     ['Objetos analógicos', 'Fita VHS, TV de tubo, barras de cor e fita de set aparecem como objetos reais, desenhados com cuidado, nunca em versão cartoon.'],
+     ['Laranja, preto e cinza', 'O laranja é a luz do REC. Preto e grafite são o plástico dos equipamentos; cinza e branco, o papel das etiquetas.']].map(([t, d], i) =>
+     at(120 + i * 580, 710, `${leg(t, 20, O)}${tx(d, 24, P, 'margin-top:14px;width:520px')}`)).join('')}
+  ${at(120, 930, `<div style="display:flex;gap:22px;align-items:center;width:1680px">${cx('REGRA DE OURO', 18, O, K)}${tx('Se começou a parecer tela de jogo, tem pixel demais. O pixel é detalhe: quem manda é o título em Space Grotesk e o objeto analógico.', 25, P)}</div>`)}`);
 
-// 07 · logo principal
-pagina('logo', T, `${logo('coop-logo-principal', 260, 330, 1400)}
-  ${at(120, 830, bx('LOGO PRINCIPAL', R, R, T, 20))}
-  ${at(120, 900, tx('O nome CO-OP em letras de pixel, com uma sombra sólida deslocada. É o mesmo desenho da apresentação de nomes: só ganhou a paleta nova, rosa com sombra amarela.', 28, P), 'width:1100px')}
-  <div class="abs" style="right:120px;top:960px">${px('01-LOGO/SVG/COOP-LOGO-PRINCIPAL.SVG', 14, P, null, 'opacity:.55')}</div>`);
+// logo principal
+pagina('logo', K, `${logo('coop-logo-principal', 260, 360, 1400)}
+  ${at(120, 800, cx('LOGO PRINCIPAL', 18, O, K))}
+  ${at(120, 870, tx('O nome CO-OP em letras de pixel, como as letras da tela de um videocassete, com uma sombra sólida laranja: a luz do REC. É o mesmo desenho da primeira versão, agora em cinza e laranja.', 27, P), 'width:1150px')}
+  <div class="abs" style="right:120px;top:960px">${osd('01-LOGO/SVG/COOP-LOGO-PRINCIPAL.SVG', 14, P, null, 'opacity:.55')}</div>`);
 
-// 08 · construção
+// construção
 const svgConstrucao = () => {
   let g = '';
   for (let i = 0; i <= 39; i++) g += `<line x1="${i * 125}" y1="0" x2="${i * 125}" y2="875"/>`;
   for (let j = 0; j <= 7; j++) g += `<line x1="0" y1="${j * 125}" x2="4875" y2="${j * 125}"/>`;
   const vb = [-120, -380, 5420, 1560];
   const W_ = 1680;
-  const t = (x, y, s, txt, anc = 'middle', cor = T) => `<text x="${x}" y="${y}" font-family="CO-OP Pixel" font-size="${s}" fill="${cor}" text-anchor="${anc}">${txt}</text>`;
+  const t = (x, y, s, txt, anc = 'middle', cor = K) => `<text x="${x}" y="${y}" font-family="CO-OP Pixel" font-size="${s}" fill="${cor}" text-anchor="${anc}">${txt}</text>`;
   return `<svg viewBox="${vb.join(' ')}" width="${W_}" height="${W_ * vb[3] / vb[2]}" style="display:block;overflow:visible">
-    <path d="${L.d}" fill="${T}" transform="translate(${SH} ${SH})"/>
-    <path d="${L.d}" fill="${R}"/>
-    <g stroke="${T}" stroke-width="5" opacity=".28">${g}</g>
-    <rect x="250" y="0" width="125" height="125" fill="${Y}" stroke="${T}" stroke-width="10"/>
-    <g stroke="${T}" stroke-width="10" fill="none">
+    <path d="${L.d}" fill="${O}" transform="translate(${SH} ${SH})"/>
+    <path d="${L.d}" fill="${K}"/>
+    <g stroke="${K}" stroke-width="5" opacity=".22">${g}</g>
+    <rect x="250" y="0" width="125" height="125" fill="${O}" stroke="${K}" stroke-width="10"/>
+    <g stroke="${K}" stroke-width="10" fill="none">
       <path d="M0 -150 H4875 M0 -195 V-105 M4875 -195 V-105"/>
       <path d="M5080 0 V875 M5035 0 H5125 M5035 875 H5125"/>
       <path d="M312 -40 L312 -290 L700 -290"/>
+      <path d="M4200 950 L4200 1080 L3720 1080"/>
     </g>
     ${t(2437, -200, 64, '39X')}${t(5160, 470, 64, '7X', 'start')}${t(730, -268, 56, 'X = 1 PIXEL DA LETRA', 'start')}
-    <g stroke="${T}" stroke-width="10" fill="none"><path d="M4800 941 L4800 1080 L4300 1080"/></g>
-    ${t(4260, 1100, 52, 'SOMBRA = 1/15 DO CORPO (~1/2 X)', 'end')}
+    ${t(3680, 1100, 52, 'SOMBRA = 1/15 DO CORPO (~1/2 X)', 'end')}
   </svg>`;
 };
-pagina('logo', P, `${titulo('CONSTRUÇÃO', T, R)}
+pagina('logo', P, `${titulo('Construção', K)}
   ${at(120, 300, svgConstrucao())}
   ${[['MÓDULO', 'O logo é desenhado num grid de pixels: 39 de largura por 7 de altura. Cada pixel da letra é o módulo <b>x</b>.'],
      ['SOMBRA', 'Uma cópia do logo, deslocada cerca de ½x para baixo e para a direita (1/15 do corpo da fonte). Sempre sólida, nunca borrada.'],
-     ['ORIGEM', 'Letras da Press Start 2P (licença OFL) convertidas em curvas. Não digite o logo: use sempre os arquivos prontos.']].map(([a, b], i) =>
-     at(120 + i * 580, 830, `${bx(a, T, T, P, 18)}${tx(b, 25, T, 'margin-top:22px;width:530px')}`)).join('')}`);
+     ['ORIGEM', 'Letras da Press Start 2P (licença OFL), ajustadas e convertidas em curvas. Não digite o logo: use sempre os arquivos prontos.']].map(([a, b], i) =>
+     at(120 + i * 580, 830, `${cx(a, 18, K, P)}${tx(b, 25, K, 'margin-top:22px;width:530px')}`)).join('')}`);
 
-// 09 · área de proteção e tamanho mínimo
+// área de proteção e tamanho mínimo
 const svgProtecao = () => {
   const m = 250, vb = [-m - 60, -m - 60, L.w + SH + 2 * m + 120, L.h + SH + 2 * m + 120], W_ = 1000;
-  const q = (x, y) => `<rect x="${x}" y="${y}" width="250" height="250" fill="${Y}" stroke="${T}" stroke-width="8"/><text x="${x + 125}" y="${y + 160}" font-family="CO-OP Pixel" font-size="80" text-anchor="middle" fill="${T}">2X</text>`;
+  const q = (x, y) => `<rect x="${x}" y="${y}" width="250" height="250" fill="${O}" stroke="${K}" stroke-width="8"/><text x="${x + 125}" y="${y + 160}" font-family="CO-OP Pixel" font-size="80" text-anchor="middle" fill="${K}">2X</text>`;
   return `<svg viewBox="${vb.join(' ')}" width="${W_}" height="${W_ * vb[3] / vb[2]}" style="display:block;overflow:visible">
-    <rect x="${-m}" y="${-m}" width="${L.w + SH + 2 * m}" height="${L.h + SH + 2 * m}" fill="${W}" stroke="${T}" stroke-width="10" stroke-dasharray="40 26"/>
-    <path d="${L.d}" fill="${T}" transform="translate(${SH} ${SH})"/><path d="${L.d}" fill="${R}"/>
+    <rect x="${-m}" y="${-m}" width="${L.w + SH + 2 * m}" height="${L.h + SH + 2 * m}" fill="${W}" stroke="${K}" stroke-width="10" stroke-dasharray="40 26"/>
+    <path d="${L.d}" fill="${O}" transform="translate(${SH} ${SH})"/><path d="${L.d}" fill="${K}"/>
     ${q(-m, -m)}${q(L.w + SH, L.h + SH)}
   </svg>`;
 };
-pagina('logo', P, `${titulo('PROTEÇÃO E TAMANHO', T, R)}
+pagina('logo', P, `${titulo('Proteção e tamanho', K)}
   ${at(120, 290, svgProtecao())}
-  ${at(120, 620, `${rotulo('ÁREA DE PROTEÇÃO', T)}${tx('Em volta do logo fica um espaço livre de <b>2x</b> (dois pixels da letra), contado a partir da sombra. Nada de texto, figurinha ou borda dentro dessa área.', 27, T, 'margin-top:16px;width:960px')}`)}
-  ${at(1250, 290, rotulo('TAMANHO MÍNIMO', T))}
+  ${at(120, 620, `${rotulo('Área de proteção', K)}${tx('Em volta do logo fica um espaço livre de <b>2x</b> (dois pixels da letra), contado a partir da sombra. Nada de texto, figurinha ou borda dentro dessa área.', 27, K, 'margin-top:16px;width:960px')}`)}
+  ${at(1250, 290, rotulo('Tamanho mínimo', K))}
   ${at(1250, 360, `<div style="display:flex;flex-direction:column;gap:46px">
-     <div style="display:flex;gap:30px;align-items:center"><div style="width:170px"><img src="${LG}coop-logo-claro.svg" style="width:120px;display:block"></div>${tx('<b>Logo</b><br>120 px no digital<br>30 mm no impresso', 24, T)}</div>
-     <div style="display:flex;gap:30px;align-items:center"><div style="width:170px"><img src="${LG}coop-assinatura-vertical-claro.svg" style="width:160px;display:block"></div>${tx('<b>Assinatura vertical</b><br>160 px · 35 mm', 24, T)}</div>
-     <div style="display:flex;gap:30px;align-items:center"><div style="width:170px"><img src="${LG}coop-monograma-claro.svg" style="width:48px;display:block"></div>${tx('<b>Monograma</b><br>48 px · 12 mm', 24, T)}</div></div>`)}
-  ${at(1250, 690, tx('Menor que isso, os pixels se perdem: use o monograma.', 24, T, 'width:540px'))}`);
+     <div style="display:flex;gap:30px;align-items:center"><div style="width:170px"><img src="${LG}coop-logo-claro.svg" style="width:120px;display:block"></div>${tx('<b>Logo</b><br>120 px no digital<br>30 mm no impresso', 24, K)}</div>
+     <div style="display:flex;gap:30px;align-items:center"><div style="width:170px"><img src="${LG}coop-assinatura-vertical-claro.svg" style="width:160px;display:block"></div>${tx('<b>Assinatura vertical</b><br>160 px · 35 mm', 24, K)}</div>
+     <div style="display:flex;gap:30px;align-items:center"><div style="width:170px"><img src="${LG}coop-monograma-claro.svg" style="width:48px;display:block"></div>${tx('<b>Monograma</b><br>48 px · 12 mm', 24, K)}</div></div>`)}
+  ${at(1250, 760, tx('Menor que isso, os pixels se perdem: use o monograma.', 24, K, 'width:540px'))}`);
 
-// 10 · assinaturas
-const assin = [['VERTICAL', T, 'coop-assinatura-vertical-principal', 400, 'Capas, posts, fim de vídeo e materiais com mais altura.'],
+// assinaturas
+const assin = [['VERTICAL', K, 'coop-assinatura-vertical-principal', 400, 'Capas, posts, fim de vídeo e materiais com mais altura.'],
   ['HORIZONTAL', W, 'coop-assinatura-horizontal-claro', 470, 'Cabeçalhos, site, assinatura de e-mail, documentos e rodapés.'],
-  ['MONOGRAMA', R, 'coop-monograma-sobre-rosa', 210, 'Foto de perfil, ícones, marca d’água pequena e espaços quadrados.']];
-pagina('logo', P, `${titulo('ASSINATURAS', T, R)}
-  ${assin.map(([n, f, a, w, d], i) => `<div class="ladrilho" style="left:${120 + i * 570}px;top:270px;width:540px;height:500px;background:${f};${f === W ? `box-shadow:inset 0 0 0 3px ${T}` : ''}"><img src="${LG}${a}.svg" style="width:${w}px"></div>
-     ${at(120 + i * 570, 800, `${bx(n, T, T, P, 18)}${tx(d, 25, T, 'margin-top:20px;width:520px')}`)}`).join('')}
-  ${at(120, 990, tx('O descritor <b>ESTÚDIO CRIATIVO</b> usa Space Grotesk SemiBold, em caixa alta, alinhado à largura do logo.', 22, T, 'opacity:.8'))}`);
+  ['MONOGRAMA', O, 'coop-monograma-sobre-laranja', 210, 'Foto de perfil, ícones, marca d’água pequena e espaços quadrados.']];
+pagina('logo', P, `${titulo('Assinaturas', K)}
+  ${assin.map(([n, f, a, w, d], i) => `<div class="ladrilho" style="left:${120 + i * 570}px;top:270px;width:540px;height:500px;background:${f};${f === W ? `box-shadow:inset 0 0 0 3px ${K}` : ''}"><img src="${LG}${a}.svg" style="width:${w}px"></div>
+     ${at(120 + i * 570, 800, `${cx(n, 18, K, P)}${tx(d, 25, K, 'margin-top:20px;width:520px')}`)}`).join('')}
+  ${at(120, 985, tx('O descritor <b>AGÊNCIA</b> usa Space Grotesk SemiBold, em caixa alta, com espaçamento de 32%: acima do logo na vertical e à esquerda, separado por um fio, na horizontal.', 22, K, 'opacity:.85'))}`);
 
-// 11 · cores do logo por fundo
-const versoes = [[T, 'coop-logo-principal', 'Principal', 'sobre tinta'], [P, 'coop-logo-claro', 'Claro', 'sobre papel e branco'],
-  [R, 'coop-logo-sobre-rosa', 'Sobre rosa', 'papel com sombra tinta'], [Y, 'coop-logo-claro', 'Claro', 'também sobre amarelo'],
-  [T, 'coop-logo-papel-e-rosa', 'Papel e rosa', 'alternativa sobre tinta'], [T, 'coop-logo-amarelo-e-rosa', 'Amarelo e rosa', 'alternativa sobre tinta'],
-  ['foto', 'coop-logo-mono-branco', 'Branco', 'sobre foto e vídeo'], [W, 'coop-logo-mono-tinta', 'Uma cor', 'carimbo, gravação, bordado']];
-pagina('logo', P, `${titulo('CORES DO LOGO', T, R)}
-  ${at(120, 228, tx('Cada fundo tem a sua versão. Na dúvida: tinta → principal; papel, branco ou amarelo → claro; rosa → sobre rosa.', 27, T))}
-  ${versoes.map(([f, a, n, d], i) => { const x = 120 + (i % 4) * 425, y = 300 + Math.floor(i / 4) * 360;
+// cores do logo por fundo
+const versoes = [[K, 'coop-logo-principal', 'Principal', 'sobre preto e grafite'], [P, 'coop-logo-claro', 'Claro', 'sobre cinza e branco'],
+  [O, 'coop-logo-sobre-laranja', 'Sobre laranja', 'preto com sombra cinza'], [G, 'coop-logo-principal', 'Principal', 'também sobre grafite'],
+  [W, 'coop-logo-laranja-e-preto', 'Laranja e preto', 'alternativa sobre claro'], ['foto', 'coop-logo-branco-e-laranja', 'Branco e laranja', 'sobre foto e vídeo'],
+  ['foto', 'coop-logo-mono-branco', 'Branco', 'sobre foto e vídeo, uma cor'], [W, 'coop-logo-mono-preto', 'Uma cor', 'carimbo, gravação, bordado']];
+pagina('logo', P, `${titulo('Cores do logo', K)}
+  ${at(120, 236, tx('Cada fundo tem a sua versão. Na dúvida: preto ou grafite → principal; cinza ou branco → claro; laranja → sobre laranja.', 27, K))}
+  ${versoes.map(([f, a, n, d], i) => { const x = 120 + (i % 4) * 425, y = 310 + Math.floor(i / 4) * 360;
      const fundo = f === 'foto' ? `background:url(${BB}cena-16x9.jpg) 30% 40%/cover` : `background:${f}`;
-     return `<div class="ladrilho" style="left:${x}px;top:${y}px;width:405px;height:250px;${fundo};${f === W || f === P ? `box-shadow:inset 0 0 0 3px ${T}` : ''}"><img src="${LG}${a}.svg" style="width:300px"></div>
-       ${at(x, y + 268, `${px(n.toUpperCase(), 16, T)}${tx(d, 20, T, 'margin-top:6px;opacity:.8')}`)}`; }).join('')}`);
+     return `<div class="ladrilho" style="left:${x}px;top:${y}px;width:405px;height:250px;${fundo};${claro(f) ? `box-shadow:inset 0 0 0 3px ${K}` : ''}"><img src="${LG}${a}.svg" style="width:300px"></div>
+       ${at(x, y + 268, `${leg(n, 17, K)}${tx(d, 20, K, 'margin-top:6px;opacity:.8')}`)}`; }).join('')}`);
 
-// 12 · usos incorretos
-const ladr = (x, y, fundo, html, d) => `<div class="ladrilho" style="left:${x}px;top:${y}px;width:405px;height:250px;background:${fundo};box-shadow:inset 0 0 0 3px ${T}">${html}</div>
-  ${at(x - 10, y - 14, bx('✗', R, R, T, 20))}${at(x, y + 268, tx(d, 22, T, 'width:400px'))}`;
+// usos incorretos
+const ladr = (x, y, fundo, html, d) => `<div class="ladrilho" style="left:${x}px;top:${y}px;width:405px;height:250px;background:${fundo};${claro(fundo) ? `box-shadow:inset 0 0 0 3px ${K}` : ''}">${html}</div>
+  ${at(x - 10, y - 14, cx('✗', 20, O, K))}${at(x, y + 268, tx(d, 22, K, 'width:400px'))}`;
 const errados = [
   [W, `<img src="${LG}coop-logo-claro.svg" style="width:300px;transform:scaleX(1.25) scaleY(.75)">`, 'Não distorça nem achate.'],
   [W, `<img src="${LG}coop-logo-claro.svg" style="width:290px;transform:rotate(-14deg)">`, 'Não gire.'],
-  [W, `<div class="gt" style="font-size:96px;color:${R};text-shadow:6px 6px 0 ${T};letter-spacing:-.02em">Co-op</div>`, 'Não troque a fonte nem a grafia.'],
-  [W, logoSvg({ fg: '#b6ff3b', sh: '#2b5cff' }), 'Não use outras cores (nem as da apresentação antiga).'],
+  [W, `<div class="gt" style="font-size:96px;color:${K};text-shadow:6px 6px 0 ${O};letter-spacing:-.02em">Co-op</div>`, 'Não troque a fonte nem a grafia.'],
+  [W, logoSvg({ fg: '#FF3D6E', sh: '#FFD23F' }), 'Não use outras cores, nem as da versão antiga.'],
   [W, logoSvg({ filtro: true }), 'Não borre a sombra.'],
   [W, logoSvg({ dx: -SH * 1.4, dy: -SH * 1.4 }), 'Não inverta nem aumente a sombra.'],
   [W, logoSvg({ sh: null, contorno: true }), 'Não use só o contorno.'],
-  [Y, `<img src="${LG}coop-logo-principal.svg" style="width:300px">`, 'Não aplique sem contraste (aqui a sombra some).']];
-pagina('logo', P, `${titulo('USOS INCORRETOS', T, R)}
-  ${errados.map(([f, h, d], i) => ladr(120 + (i % 4) * 425, 270 + Math.floor(i / 4) * 380, f, h, d)).join('')}`);
+  [O, `<img src="${LG}coop-logo-principal.svg" style="width:300px">`, 'Não aplique sem contraste (aqui a sombra some).']];
+pagina('logo', P, `${titulo('Usos incorretos', K)}
+  ${errados.map(([f, h, d], i) => ladr(120 + (i % 4) * 425, 290 + Math.floor(i / 4) * 370, f, h, d)).join('')}`);
 
-// 13 · paleta
-const cores = [['ROSA REC', R, '255 61 110', '0 76 57 0', T], ['AMARELO FITA', Y, '255 210 63', '0 18 75 0', T], ['PAPEL', P, '246 236 220', '0 4 11 4', T],
-  ['TINTA', T, '20 17 24', '17 29 0 91', P], ['FIGURINHA', W, '255 253 248', '0 1 3 0', T]];
-const prop = [[T, 30, 'Tinta'], [P, 25, 'Papel'], [R, 25, 'Rosa'], [Y, 15, 'Amarelo'], [W, 5, 'Figurinha']];
-pagina('cores', P, `${titulo('PALETA', T, R)}
-  ${cores.map(([n, h, rgb, cmyk, c], i) => `<div class="abs" style="left:${120 + i * 340}px;top:250px;width:320px;height:540px;background:${h};padding:30px 28px;${h === W || h === P ? `box-shadow:inset 0 0 0 3px ${T}` : ''}">
-     ${px(n, 22, c)}
-     <div class="gt" style="font-size:50px;color:${c};margin-top:250px">${h}</div>
+// paleta
+const cores = [['LARANJA REC', O, '255 98 0', '0 62 100 0', K], ['PRETO', K, '32 32 32', '0 0 0 87', P], ['GRAFITE', G, '45 45 45', '0 0 0 82', P],
+  ['CINZA', P, '230 230 230', '0 0 0 10', K], ['BRANCO', W, '255 255 255', '0 0 0 0', K]];
+const prop = [[K, 40, 'Preto'], [P, 25, 'Cinza'], [O, 15, 'Laranja'], [G, 15, 'Grafite'], [W, 5, 'Branco']];
+pagina('cores', P, `${titulo('Paleta', K)}
+  ${cores.map(([n, h, rgb, cmyk, c], i) => `<div class="abs" style="left:${120 + i * 340}px;top:250px;width:320px;height:540px;border-radius:22px;background:${h};padding:30px 28px;${claro(h) ? `box-shadow:inset 0 0 0 3px ${K}` : ''}">
+     ${osd(n, 20, c)}
+     <div class="gt" style="font-size:50px;color:${c};margin-top:258px">${h}</div>
      ${tx(`RGB ${rgb}<br>CMYK ${cmyk}`, 22, c, 'margin-top:16px;opacity:.85')}</div>`).join('')}
-  ${at(120, 830, rotulo('PROPORÇÃO DE USO', T))}
-  <div class="abs" style="left:120px;top:875px;width:1680px;height:56px;display:flex;box-shadow:0 0 0 3px ${T}">${prop.map(([c, p]) => `<div style="width:${p}%;background:${c}"></div>`).join('')}</div>
-  <div class="abs" style="left:120px;top:946px;width:1680px;display:flex">${prop.map(([c, p, n]) => `<div style="width:${p}%">${tx(`${n} ${p}%`, 18, T)}</div>`).join('')}</div>
-  ${at(120, 990, tx('Rosa e amarelo são as cores de destaque. CMYK aproximado: peçam prova de cor na gráfica antes de imprimir.', 20, T, 'opacity:.8'))}`);
+  ${at(120, 830, rotulo('Proporção de uso', K))}
+  <div class="abs" style="left:117px;top:872px;width:1686px;height:62px;padding:3px;border-radius:12px;background:${K}"><div style="display:flex;height:56px;border-radius:9px;overflow:hidden">${prop.map(([c, p]) => `<div style="width:${p}%;background:${c}"></div>`).join('')}</div></div>
+  <div class="abs" style="left:120px;top:946px;width:1680px;display:flex">${prop.map(([c, p, n]) => `<div style="width:${p}%;white-space:nowrap">${tx(`${n} ${p}%`, 18, K)}</div>`).join('')}</div>
+  ${at(120, 995, tx('Laranja é destaque. CMYK aproximado: peçam prova de cor na gráfica. Preto em área grande: preto composto (C60 M40 Y40 K100).', 20, K, 'opacity:.85'))}`);
 
-// 14 · contraste
-const pares = [[T, P, '16:1', 1], [P, T, '16:1', 1], [T, R, '5,5:1', 1], [T, Y, '13:1', 1], [R, T, '5,5:1', 1],
-  [Y, T, '13:1', 1], [P, R, '2,9:1', 2], [R, P, '2,9:1', 2], [R, Y, '2,4:1', 0], [Y, P, '1,2:1', 0]];
-const veredito = { 1: ['✓', 'TEXTO OK', '#1f9d55'], 2: ['!', 'SÓ TÍTULO COM SOMBRA', '#c97a00'], 0: ['✗', 'EVITAR', R] };
-pagina('cores', P, `${titulo('COMBINAÇÕES', T, R)}
-  ${at(120, 228, tx('Contraste entre texto e fundo, medido pela WCAG 2.1. A partir de 4,5:1 vale para qualquer texto.', 27, T))}
-  ${pares.map(([c, f, r, v], i) => { const x = 120 + (i % 5) * 340, y = 300 + Math.floor(i / 5) * 360; const [s, t, k] = veredito[v];
-     return `<div class="abs" style="left:${x}px;top:${y}px;width:320px;height:250px;background:${f};padding:26px 28px;${f === P || f === W ? `box-shadow:inset 0 0 0 3px ${T}` : ''}">
-       <div class="gt" style="font-size:90px;color:${c};${v === 2 ? `text-shadow:6px 6px 0 ${T}` : ''}">Aa</div>${tx('Texto de exemplo', 24, c, `margin-top:14px;${v === 2 ? 'opacity:.6' : ''}`)}
-       <div class="px" style="position:absolute;right:24px;top:30px;font-size:16px;color:${c}">${r}</div></div>
-       ${at(x, y + 268, `<div style="display:flex;gap:12px;align-items:center;width:320px">${px(s, 18, k)}${px(t, 13, T, null, 'line-height:1.4')}</div>`)}`; }).join('')}`);
+// contraste
+const pares = [[P, K, '13:1', 1], [W, K, '16:1', 1], [O, K, '5,4:1', 1], [P, G, '11:1', 1], [O, G, '4,6:1', 1],
+  [K, O, '5,4:1', 1], [K, P, '13:1', 1], [O, P, '2,4:1', 2], [O, W, '3:1', 2], [K, G, '1,2:1', 0]];
+const veredito = { 1: ['✓', 'TEXTO OK', K], 2: ['!', 'SÓ TÍTULO GRANDE', O], 0: ['✗', 'EVITAR', O] };
+pagina('cores', P, `${titulo('Combinações', K)}
+  ${at(120, 236, tx('Contraste entre texto e fundo, medido pela WCAG 2.1. A partir de 4,5:1 vale para qualquer texto.', 27, K))}
+  ${pares.map(([c, f, r, v], i) => { const x = 120 + (i % 5) * 340, y = 310 + Math.floor(i / 5) * 360; const [s, t, k] = veredito[v];
+     return `<div class="abs" style="left:${x}px;top:${y}px;width:320px;height:250px;border-radius:18px;background:${f};padding:26px 28px;${claro(f) ? `box-shadow:inset 0 0 0 3px ${K}` : ''}">
+       <div class="gt" style="font-size:96px;color:${c}">Aa</div>${tx('Texto de exemplo', 24, c, 'margin-top:18px')}
+       <div style="position:absolute;right:24px;top:30px">${osd(r, 16, c)}</div></div>
+       ${at(x, y + 268, `<div style="display:flex;gap:12px;align-items:center;width:320px">${osd(s, 18, k)}${leg(t, 15, K)}</div>`)}`; }).join('')}`);
 
-// 15 · CO-OP Pixel
-pagina('tipo', T, `${at(120, 130, bx('FONTE 1', R, R, T, 20))}
-  ${at(120, 210, px('CO-OP PIXEL', 96, P, R))}
-  ${at(120, 380, ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', 'ÁÀÂÃÉÊÍÓÔÕÚÇ', '▶ ● ✓ ♥ ★', '← ↑ → ↓ ! ? &'].map(l => px(l, 48, P, null, 'line-height:1.7')).join(''))}
-  ${at(1000, 400, `${px('PARA QUÊ', 20, Y)}${tx('Logo, títulos curtos (até 4 palavras), etiquetas, números, timecode e botões.', 26, P, 'margin:14px 0 34px;width:800px')}
-     ${px('COMO', 20, Y)}${tx('Sempre em caixa alta. Tamanhos múltiplos de 8 px (16, 24, 32, 48, 64…) deixam os pixels nítidos. Sombra opcional: 1/15 do tamanho, para baixo e para a direita.', 26, P, 'margin:14px 0 34px;width:800px')}
-     ${px('POR QUE UMA FONTE PRÓPRIA?', 20, Y)}
+// CO-OP Pixel
+pagina('tipo', K, `${at(120, 130, cx('FONTE 1', 18, O, K))}
+  ${at(120, 210, osd('CO-OP PIXEL', 96, P, O))}
+  ${at(120, 380, ['ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ', '0123456789', 'ÁÀÂÃÉÊÍÓÔÕÚÇ', '◀ ▶ ● ✓ ✗', '← ↑ → ↓ ! ? &'].map(l => `<div>${osd(l, 48, P, null, 'line-height:1.7')}</div>`).join(''))}
+  ${at(1000, 400, `${leg('Para quê', 20, O)}${tx('Logo e letras de tela: REC, PLAY, timecode, etiquetas, números e botões. Nunca em textos longos.', 26, P, 'margin:14px 0 34px;width:800px')}
+     ${leg('Como', 20, O)}${tx('Sempre em caixa alta. Tamanhos múltiplos de 8 px (16, 24, 32, 48…) deixam os pixels nítidos. Sombra opcional: 1/15 do tamanho, para baixo e para a direita.', 26, P, 'margin:14px 0 34px;width:800px')}
+     ${leg('Por que uma fonte própria?', 20, O)}
      <div style="display:flex;gap:50px;margin:22px 0 18px;align-items:flex-end">
        <div><div style="font-family:PS2P;font-size:40px;color:${P};opacity:.55;line-height:1.3">NINGUÉM</div>${tx('Press Start 2P', 18, P, 'opacity:.6;margin-top:10px')}</div>
-       <div>${px('NINGUÉM', 40, P, R)}${tx('CO-OP Pixel', 18, P, 'margin-top:10px')}</div></div>
-     ${tx('Na fonte original o acento achata a maiúscula (É vira é). A CO-OP Pixel é a Press Start 2P (licença OFL) ajustada para o português, com ● e ✓ a mais.', 24, P, 'width:800px;opacity:.9')}`)}`);
+       <div>${osd('NINGUÉM', 40, P, O)}${tx('CO-OP Pixel', 18, P, 'margin-top:14px')}</div></div>
+     ${tx('Na fonte original o acento achata a maiúscula (É vira é). A CO-OP Pixel é a Press Start 2P (licença OFL) ajustada para o português, com ● ✓ e ✗ a mais.', 24, P, 'width:800px;opacity:.9')}`)}`);
 
-// 16 · Space Grotesk e Permanent Marker
+// Space Grotesk e Permanent Marker
 const pesos = [[300, 'Light'], [400, 'Regular'], [500, 'Medium'], [600, 'SemiBold'], [700, 'Bold']];
-pagina('tipo', P, `${at(120, 130, bx('FONTE 2', T, T, P, 20))}
-  ${at(120, 205, `<div class="gt" style="font-size:110px;color:${T}">Space Grotesk</div>`)}
-  ${at(120, 360, pesos.map(([w, n]) => `<div style="font-family:var(--grotesk);font-weight:${w};font-size:38px;line-height:1.45;color:${T}">${n} ${w} · Bora criar junto?</div>`).join(''))}
-  ${at(120, 700, tx('Títulos longos, textos, legendas e o nome nas tarjas. Títulos em <b>Bold</b>, com espaçamento −3%; textos em <b>Medium</b>, entrelinha 1,3.', 26, T), 'width:860px')}
-  <div class="abs" style="left:1080px;top:130px;height:720px;border-left:4px solid ${T}"></div>
-  ${at(1160, 130, bx('FONTE 3', R, R, T, 20))}
-  ${at(1160, 215, `<div class="mao" style="font-size:84px;color:${T};line-height:1.1">Permanent Marker</div>`)}
-  ${fig('notas/olha-isso', 1170, 420, 280)}${fig('notas/a-gente-ama', 1480, 470, 300)}
-  ${at(1160, 700, tx('Só para anotações curtas, como se fossem escritas à mão em cima da peça: <b>até 5 palavras</b>. Nunca em textos longos nem no título principal.', 26, T), 'width:640px')}
-  ${at(120, 930, tx('As três fontes são gratuitas e liberadas para uso comercial. Os arquivos estão em <b>02-cores-e-fontes/fontes</b>.', 22, T, 'opacity:.8'))}`);
+pagina('tipo', P, `${at(120, 130, cx('FONTE 2', 18, K, P))}
+  ${at(120, 205, gt('Space Grotesk', 116, K))}
+  ${at(120, 360, pesos.map(([w, n]) => `<div style="font-family:var(--grotesk);font-weight:${w};font-size:38px;line-height:1.45;color:${K}">${n} ${w} · Bora criar junto?</div>`).join(''))}
+  ${at(120, 700, tx('A voz principal da marca. Títulos em <b>Bold</b>, grandes, com espaçamento −4%; textos em <b>Medium</b>, entrelinha 1,3; legendas de canto em <b>SemiBold</b>, caixa alta, espaçamento +7%.', 26, K), 'width:880px')}
+  <div class="abs" style="left:1080px;top:130px;height:720px;border-left:4px solid ${K}"></div>
+  ${at(1160, 130, cx('FONTE 3', 18, O, K))}
+  ${at(1160, 215, `<div class="mao" style="font-size:72px;color:${K};line-height:1.1">Permanent<br>Marker</div>`)}
+  ${fig('notas/olha-isso', 1170, 440, 280)}${fig('notas/aprovado', 1490, 500, 280)}
+  ${at(1160, 700, tx('Só nas etiquetas de fita e em anotações curtas, como se fossem escritas à mão: <b>até 5 palavras</b>. Nunca em textos longos nem no título principal.', 26, K), 'width:640px')}
+  ${at(120, 930, tx('As três fontes são gratuitas e liberadas para uso comercial. Os arquivos estão em <b>02-cores-e-fontes/fontes</b>.', 22, K, 'opacity:.85'))}`);
 
-// 17 · hierarquia
-const niveis = [['ETIQUETA', 'CO-OP Pixel 22–24 px, dentro de caixa', bx(`<span style="color:${R}">▶</span>BASTIDORES`, T, T, P, 22)],
-  ['TÍTULO EM PIXEL', 'CO-OP Pixel 64–120 px + sombra', px('DÁ O PLAY', 64, T, R)],
-  ['TÍTULO EM TEXTO', 'Space Grotesk Bold 72–110 px, −3%', `<div class="gt" style="font-size:72px;color:${T}">Tem uma ideia?</div>`],
-  ['TEXTO', 'Space Grotesk Medium 32–44 px, entrelinha 1,3', tx('A gente tira do papel com você, do roteiro à entrega.', 34, T)],
-  ['NOTA À MÃO', 'Permanent Marker 36–48 px', `<div class="mao" style="font-size:42px;color:${R}">olha isso!</div>`]];
-pagina('tipo', P, `${titulo('HIERARQUIA', T, R)}
-  ${at(120, 228, tx('Tamanhos pensados para peças de 1080 px de largura (posts e stories).', 26, T))}
-  ${niveis.map(([n, d, h], i) => at(120, 310 + i * 145, `<div style="display:flex;gap:40px;align-items:center;border-top:3px solid ${T};padding-top:22px;width:1080px">
-     <div style="width:330px;flex:none">${px(n, 16, T)}${tx(d, 19, T, 'margin-top:8px;opacity:.8')}</div><div>${h}</div></div>`)).join('')}
-  ${img(SO + 'feed/feed-02-manifesto.jpg', 1330, 290, 470, `box-shadow:10px 10px 0 ${T}`)}
-  ${at(1330, 900, tx('Exemplo: post do manifesto.', 20, T, 'opacity:.8'))}`);
+// hierarquia
+const niveis = [['LEGENDA DE CANTO', 'Space Grotesk SemiBold 20–24 px, caixa alta', leg('Agência CO-OP · Nº 01', 22, K)],
+  ['TÍTULO', 'Space Grotesk Bold 100–200 px, −4%', gt('Tem uma ideia?', 80, K)],
+  ['TEXTO', 'Space Grotesk Medium 32–44 px, entrelinha 1,3', tx('A gente tira do papel com você, do roteiro à entrega.', 34, K)],
+  ['LETRAS DE TELA', 'CO-OP Pixel 22–30 px', cx(`${ac('●', O)}REC 00:00:00`, 24, K, P)],
+  ['ETIQUETA À MÃO', 'Permanent Marker 40–70 px, na etiqueta', AN.etiqueta({ txt: 'olha isso!', fs: 40, rot: -2 })]];
+pagina('tipo', P, `${titulo('Hierarquia', K)}
+  ${at(120, 236, tx('Tamanhos pensados para peças de 1080 px de largura (posts e stories).', 26, K))}
+  ${niveis.map(([n, d, h], i) => at(120, 310 + i * 145, `<div style="display:flex;gap:40px;align-items:center;border-top:3px solid ${K};padding-top:22px;width:1080px">
+     <div style="width:330px;flex:none">${leg(n, 17, K)}${tx(d, 19, K, 'margin-top:8px;opacity:.8')}</div><div>${h}</div></div>`)).join('')}
+  ${img(SO + 'feed/feed-02-manifesto.jpg', 1330, 290, 470, `border-radius:12px;box-shadow:0 0 0 3px ${K}`)}
+  ${at(1330, 900, tx('Exemplo: post do manifesto.', 20, K, 'opacity:.8'))}`);
 
-// 18 · visor de câmera
-const marcador = (x, y, n) => at(x, y, `<div style="width:44px;height:44px;border-radius:50%;background:${R};color:${T};display:flex;align-items:center;justify-content:center;font-family:var(--pixel);font-size:18px;box-shadow:3px 3px 0 ${T}">${n}</div>`);
-pagina('elem', T, `${titulo('VISOR DE CÂMERA', P, R)}
+// objetos analógicos
+pagina('elem', P, `${titulo('Objetos analógicos', K)}
+  ${at(120, 236, tx('Quatro objetos contam a história da marca. Eles são desenhados com cuidado (luz, parafusos, textura) e aparecem <b>um por peça</b>.', 27, K), 'width:1680px')}
+  <div class="ladrilho" style="left:120px;top:320px;width:405px;height:400px;background:${K}">${AN.vhs({ w: 340, titulo: 'portfólio', sub: 'vol. 01', rot: -6 })}</div>
+  <div class="ladrilho" style="left:545px;top:320px;width:405px;height:400px;background:${O}">${AN.crt({ w: 330, tela: telaLogo(140, '▶ PLAY', 'CH 01', 10) })}</div>
+  <div class="ladrilho" style="left:970px;top:320px;width:405px;height:400px;background:${G}"><div style="border-radius:8px;overflow:hidden">${AN.barras({ w: 330, h: 226 })}</div></div>
+  <div class="ladrilho" style="left:1395px;top:320px;width:405px;height:400px;background:${P};box-shadow:inset 0 0 0 3px ${K}">
+    ${AN.fitaSet({ comp: 520, alt: 62, cor: O, corTxt: K, txt: 'Agência CO-OP', sep: '●', x: -50, y: 90, rot: -8, sombra: false })}
+    ${AN.fitaSet({ comp: 520, alt: 62, cor: K, corTxt: P, txt: 'Vídeo ● Foto ● Design', sep: '●', x: -60, y: 185, rot: 6, sombra: false })}
+    ${AN.fitaSet({ comp: 520, alt: 62, cor: W, corTxt: K, txt: 'Ninguém cria sozinho', sep: '▶', x: -50, y: 275, rot: -3, sombra: false })}</div>
+  ${[['Fita VHS', 'Manifesto, coleções (vol. 01, 02…) e títulos escritos à mão na etiqueta.'],
+     ['TV de tubo', 'Moldura para o logo, chamadas e frases curtas na tela, com varredura.'],
+     ['Barras de cor', 'Abertura de vídeo, transição e fundo de capa. Só nas cores da marca.'],
+     ['Fita de set', 'Fita gaffer com texto repetido: cruza a peça, cola fotos e marca seções.']].map(([a, b], i) =>
+     at(120 + i * 425, 750, `${cx(a.toUpperCase(), 17, K, P)}${tx(b, 23, K, 'margin-top:18px;width:390px')}`)).join('')}
+  ${at(120, 960, tx('Os objetos estão prontos em <b>03-video/figurinhas/objetos</b> e <b>fitas</b>, e editáveis em <b>_fonte/analogico.js</b>.', 21, K, 'opacity:.85'))}`);
+
+// letras de tela e visor
+const marcador = (x, y, n) => at(x, y, `<div style="width:44px;height:44px;border-radius:50%;background:${O};color:${K};display:flex;align-items:center;justify-content:center;font-family:var(--pixel);font-size:18px">${n}</div>`);
+pagina('elem', K, `${titulo('Letras de tela e visor', P)}
   ${visor(120, 270, 1120, 630)}
-  ${marcador(126, 278, 1)}${marcador(276, 314, 2)}${marcador(966, 317, 3)}${marcador(372, 811, 4)}${marcador(1044, 811, 5)}${marcador(708, 520, 6)}
-  ${at(1320, 270, `<ol class="lista-ok" style="padding:0">${['Cantos de enquadramento', 'REC piscando', 'Logo + bateria', 'Timecode', '▶ PLAY', 'Mira central'].map((t, i) =>
-     `<li style="color:${P}"><b style="color:${R}">${i + 1}</b><span class="tx" style="font-size:26px">${simb(t)}</span></li>`).join('')}</ol>`)}
-  ${at(1320, 640, tx('Use para emoldurar capas, aberturas, bastidores e posts de chamada. Não precisa estar em tudo: no máximo 1 a cada 3 posts.<br><br>Nos posts, a barra de cima (etiqueta + numeração) é a versão mínima do visor.', 24, P), 'width:480px')}
-  ${at(120, 940, px('03-VIDEO/VISOR-DE-CAMERA', 14, P, null, 'opacity:.55'))}`);
+  ${marcador(150, 372, 1)}${marcador(280, 316, 2)}${marcador(966, 319, 3)}${marcador(376, 814, 4)}${marcador(1026, 814, 5)}${marcador(712, 564, 6)}
+  ${at(1320, 270, `<ol class="lista" style="padding:0">${['Cantos de enquadramento', '● REC piscando', 'Logo + bateria', 'Timecode', '▶ PLAY', 'Mira central'].map((t, i) =>
+     `<li style="color:${P}"><b style="color:${O}">${i + 1}</b><span class="tx" style="font-size:26px">${sim(t)}</span></li>`).join('')}</ol>`)}
+  ${at(1320, 640, tx('O visor emoldura capas, aberturas e bastidores. Não precisa estar em tudo: no máximo 1 a cada 3 posts.<br><br>Nos posts, a versão mínima são as legendas de canto e um REC ou timecode.', 24, P), 'width:480px')}
+  ${at(120, 940, osd('03-VIDEO/VISOR-DE-CAMERA', 14, P, null, 'opacity:.55'))}`);
 
-// 19 · caixas e etiquetas
-pagina('elem', P, `${titulo('CAIXAS E ETIQUETAS', T, R)}
-  ${at(120, 270, `<div style="--degrau: polygon(21px 0, calc(100% - 21px) 0, calc(100% - 21px) 21px, 100% 21px, 100% calc(100% - 21px), calc(100% - 21px) calc(100% - 21px), calc(100% - 21px) 100%, 21px 100%, 21px calc(100% - 21px), 0 calc(100% - 21px), 0 21px, 21px 21px)">
-     <span class="bx" style="--s:${T};--o:21px"><i></i><span style="--f:${R};--b:${T};--c:${T};font-size:72px;border-width:18px">▶ DÁ O PLAY</span></span></div>`)}
-  ${at(120, 520, `<ol class="lista-ok" style="padding:0">${[['Cantos em degrau', 'um pixel de 7 px cortado em cada canto'], ['Borda', '6 px, na mesma cor do texto ou da sombra'], ['Sombra sólida', '7 px para baixo e para a direita, sem desfoque'], ['Texto', 'CO-OP Pixel, com ▶ ● ✓ ♥ ★ quando fizer sentido']].map(([a, b], i) =>
-     `<li><b style="color:${R}">${i + 1}</b><span class="tx" style="font-size:25px;color:${T}"><b>${a}:</b> ${simb(b)}</span></li>`).join('')}</ol>`, 'width:900px')}
-  ${at(120, 800, `<div style="display:flex;gap:26px;flex-wrap:wrap;width:1000px">${bx(`<span style="color:${R}">●</span> REC`, T, T, P, 26, R)}${bx(`P1 <span style="color:${Y}">✓</span> PRONTO`, T, T, P, 26, Y)}
-     ${bx('01', R, T, T, 26, T)}${bx(`CHAMA NO DIRECT <span>▶</span>`, Y, T, T, 26, R)}${bx('SEM NICHO', P, T, T, 26, T)}</div>`)}
-  ${at(1240, 270, `${rotulo('TARJA DE VÍDEO', T)}<div style="margin-top:22px">${img(VID + 'tarjas/soltas/tarja-exemplo-rosa.png', 0, 0, 470, 'position:static;display:block')}</div>`)}
-  ${at(1240, 560, `${rotulo('PROGRESSO DO CARROSSEL', T)}<div style="margin-top:26px;display:flex;gap:20px;align-items:center">${progresso(3, T, R, 6, 24)}${px('3/6', 24, T)}</div>`)}
-  ${at(1240, 720, tx('A sombra deslocada é a assinatura da marca: está no logo, nas caixas e nos títulos. Sempre para baixo e para a direita, em tinta, rosa ou amarelo.', 25, T), 'width:560px')}`);
+// etiquetas, chamadas e tarjas
+pagina('elem', P, `${titulo('Etiquetas e chamadas', K)}
+  ${at(120, 280, `<div style="display:flex;gap:22px;width:1100px;align-items:center">
+     ${cx(`${ac('●', O)}REC`, 27, K, P)}${cx(`${ac('▶', K)}PLAY`, 27, O, K)}${cx('SP 00:00:00', 27, K, P)}
+     <span class="cx" style="font-size:27px;background:${K};color:${P};padding-right:0">PARTE<span style="background:${O};color:${K};margin:-.72em 0 -.66em .2em;padding:.72em .7em .66em;border-radius:0 6px 6px 0">1</span></span></div>`)}
+  ${at(120, 440, `<ol class="lista" style="padding:0">${[['Fundo chapado', 'preto, cinza ou laranja, com cantos de 6 px'], ['Texto', 'CO-OP Pixel em caixa alta'], ['Detalhe em laranja', '● ▶ ✓ ou uma célula com o número'], ['Sem sombra', 'o contraste vem do fundo; no vídeo, a borda branca da figurinha separa da imagem']].map(([a, b], i) =>
+     `<li><b style="color:${O}">${i + 1}</b><span class="tx" style="font-size:25px;color:${K}"><b>${a}:</b> ${sim(b)}</span></li>`).join('')}</ol>`, 'width:960px')}
+  ${at(120, 740, rotulo('Chamada', K))}
+  ${at(120, 785, bt('Segue a gente', '→', 44, K, P, O, K))}
+  ${at(560, 785, bt('Salva esse post', '↓', 44, O, K, K, P))}
+  ${at(120, 900, tx('Botão em Space Grotesk Bold, caixa alta, com a seta numa célula de outra cor.', 23, K, 'opacity:.85'))}
+  ${at(1240, 270, `${rotulo('Tarja de vídeo', K)}<div style="margin-top:22px">${img(VID + 'tarjas/soltas/tarja-exemplo-laranja.png', 0, 0, 500, 'position:static;display:block')}</div>`)}
+  ${at(1240, 540, `${rotulo('Etiqueta à mão', K)}<div style="margin-top:26px">${AN.etiqueta({ txt: 'bastidores', fs: 56, rot: -2 })}</div>`)}
+  ${at(1240, 760, tx('A faixa laranja da esquerda vem da etiqueta da fita VHS: ela aparece na tarja, na etiqueta à mão e na lombada.', 24, K), 'width:560px')}`);
 
-// 20 · figurinhas
-pagina('elem', P, `${titulo('FIGURINHAS RECORTADAS', T, R)}
-  ${fig('marca/selo', 130, 270, 520)}
-  ${at(730, 280, `<ol class="lista-ok" style="padding:0">${['Borda de papel branco (cor Figurinha)', 'Corte facetado, como feito à tesoura', 'Sombra curta e suave', 'Grão de papel por cima', 'Leve rotação, entre −6° e 6°'].map((t, i) =>
-     `<li><b style="color:${R}">${i + 1}</b><span class="tx" style="font-size:26px;color:${T}">${t}</span></li>`).join('')}</ol>`, 'width:520px')}
-  ${at(1300, 270, `${rotulo('PODE', T)}<ul class="lista-ok" style="margin-top:18px">${ok(1, '1 a 3 figurinhas por peça')}${ok(1, 'Nos cantos e nas bordas, "colando" na imagem')}${ok(1, 'Em vídeo, entrar com um pop rápido (6 a 8 quadros)')}</ul>
-     ${rotulo('NÃO PODE', T)}<ul class="lista-ok" style="margin-top:18px">${ok(0, 'Em cima de rosto, produto ou texto')}${ok(0, 'Esticada, recolorida ou sem a borda branca')}${ok(0, 'Todas do mesmo tamanho e alinhadas')}</ul>`, 'width:500px;font-family:var(--grotesk);font-size:25px')}
-  ${at(120, 905, `<div style="display:flex;gap:16px;flex-wrap:wrap;width:1680px">${[['24', 'etiquetas'], ['10', 'chamadas'], ['21', 'ícones'], ['6', 'letreiros'], ['6', 'notas à mão'], ['4', 'fitas'], ['5', 'de marca']].map(([n, t]) =>
-     bx(`<span style="color:${R}">${n}</span> ${t.toUpperCase()}`, W, T, T, 16)).join('')}</div>`)}
-  ${at(120, 850, tx('76 figurinhas em PNG transparente, até 2600 px, na pasta 03-video/figurinhas. Funcionam em vídeo, story e post.', 22, T, 'opacity:.8'))}`);
+// figurinhas
+pagina('elem', P, `${titulo('Figurinhas recortadas', K)}
+  ${fig('marca/selo', 130, 270, 500)}
+  ${at(720, 280, `<ol class="lista" style="padding:0">${['Borda de papel branco', 'Corte facetado, como feito à tesoura', 'Sombra curta e suave', 'Grão de impressão por cima', 'Leve rotação, entre −5° e 5°'].map((t, i) =>
+     `<li><b style="color:${O}">${i + 1}</b><span class="tx" style="font-size:26px;color:${K}">${t}</span></li>`).join('')}</ol>`, 'width:520px')}
+  ${at(1300, 270, `${rotulo('Pode', K)}<ul class="lista" style="margin-top:18px">${ok(1, '1 ou 2 figurinhas por peça')}${ok(1, 'Nos cantos e nas bordas, "colando" na imagem')}${ok(1, 'Em vídeo, entrar com um corte seco ou um pop rápido')}</ul>
+     <div style="height:16px"></div>${rotulo('Não pode', K)}<ul class="lista" style="margin-top:18px">${ok(0, 'Em cima de rosto, produto ou texto')}${ok(0, 'Esticada, recolorida ou sem a borda branca')}${ok(0, 'Uma em cima da outra, como colagem infantil')}</ul>`, 'width:500px')}
+  ${at(120, 850, tx('84 figurinhas em PNG transparente, até 2600 px, na pasta 03-video/figurinhas. Funcionam em vídeo, story e post.', 22, K, 'opacity:.85'))}
+  ${at(120, 905, `<div style="display:flex;gap:14px;flex-wrap:wrap;width:1680px">${[['27', 'etiquetas'], ['10', 'chamadas'], ['21', 'ícones'], ['6', 'letreiros'], ['6', 'notas à mão'], ['7', 'fitas'], ['4', 'de marca'], ['3', 'objetos']].map(([n, t]) =>
+     cx(`${ac(n, O)} ${t.toUpperCase()}`, 16, K, P)).join('')}</div>`)}`);
 
-// 21-22 · catálogo
+// catálogo
 const CAT = {
-  etiquetas: ['rec', 'play', 'acao', 'corta', 'take-01', 'bastidores', 'antes', 'depois', 'parte-1', 'parte-2', 'parte-3', 'novo', 'lancamento', 'em-breve', 'spoiler', 'plot-twist',
-    'continua', 'fim', 'dica', 'sim', 'nao', 'agenda-aberta', 'da-o-play', 'estudio-criativo'],
-  chamadas: ['segue-a-gente', 'salva-esse-post', 'compartilha', 'link-na-bio', 'comenta-aqui', 'assiste-ate-o-fim', 'arrasta-pro-lado', 'bora-criar-junto', 'chama-no-direct', 'ninguem-zera-sozinho'],
-  icones: ['camera', 'camera-foto', 'claquete', 'microfone', 'cassete', 'balao', 'bolinha-rec', 'botao-play', 'pause', 'coracao', 'estrela', 'brilho', 'lampada', 'raio', 'nota-musical',
+  etiquetas: ['rec', 'play', 'rew', 'ao-vivo', 'timecode', 'acao', 'corta', 'take-01', 'bastidores', 'antes', 'depois', 'parte-1', 'parte-2', 'parte-3', 'novo', 'lancamento',
+    'em-breve', 'spoiler', 'plot-twist', 'continua', 'fim', 'dica', 'sim', 'nao', 'agenda-aberta', 'da-o-play', 'agencia-coop'],
+  chamadas: ['segue-a-gente', 'salva-esse-post', 'compartilha', 'link-na-bio', 'comenta-aqui', 'assiste-ate-o-fim', 'arrasta-pro-lado', 'bora-criar-junto', 'chama-no-direct', 'ninguem-cria-sozinho'],
+  icones: ['camera', 'camera-foto', 'claquete', 'microfone', 'vhs', 'tv', 'cassete', 'foco', 'balao', 'bolinha-rec', 'botao-play', 'pause', 'lampada', 'raio', 'nota-musical',
     'check', 'xis', 'seta-direita', 'seta-esquerda', 'seta-cima', 'seta-baixo'],
-  letreiros: ['uau', 'opa', 'boom', 'haha', 'shhh', 'interrogacao'],
-  notas: ['olha-isso', 'bastidores-mao', 'a-gente-ama', 'salva-pra-depois', 'fala-com-a-gente', 'ninguem-zera-sozinho-mao'],
-  fitas: ['fita-amarela', 'fita-rosa', 'fita-papel', 'fita-listrada'],
-  marca: ['logo-figurinha', 'logo-etiqueta-tinta', 'monograma-figurinha', 'selo', 'cassete-coop']};
+  letreiros: ['uau', 'opa', 'haha', 'shhh', 'atencao', 'interrogacao'],
+  notas: ['olha-isso', 'bastidores-mao', 'aprovado', 'salva-pra-depois', 'fala-com-a-gente', 'ninguem-cria-sozinho-mao'],
+  fitas: ['fita-laranja', 'fita-preta', 'fita-cinza', 'fita-listrada', 'fita-agencia-coop', 'fita-video-foto-design', 'fita-ninguem-cria-sozinho'],
+  marca: ['logo-figurinha', 'logo-etiqueta-preta', 'monograma-figurinha', 'selo'],
+  objetos: ['vhs-coop', 'tv-coop', 'barras-de-cor']};
 const grade = (itens, cols, cw, ch) => `<div style="display:grid;grid-template-columns:repeat(${cols}, ${cw}px);gap:12px 12px">${itens.map(([p, n]) =>
   `<div class="cel" style="height:${ch}px"><div class="im" style="width:${cw - 10}px;height:${ch - 36}px"><img src="${BB}fig-p/${p}/${n}.png"></div><small>${p}/${n}</small></div>`).join('')}</div>`;
 const itensDe = (...ps) => ps.flatMap(p => CAT[p].map(n => [p, n]));
-pagina('elem', P, `${at(120, 130, px('CATÁLOGO DE FIGURINHAS • 1/2', 34, T, R))}
-  ${at(120, 205, tx('<b>Etiquetas</b> e <b>chamadas</b>', 24, T))}
-  ${at(120, 252, grade(itensDe('etiquetas', 'chamadas'), 7, 230, 136))}`);
-pagina('elem', P, `${at(120, 130, px('CATÁLOGO DE FIGURINHAS • 2/2', 34, T, R))}
-  ${at(120, 205, tx('<b>Ícones</b>, <b>letreiros</b>, <b>notas à mão</b>, <b>fitas</b> e <b>marca</b>', 24, T))}
-  ${at(120, 252, grade(itensDe('icones', 'letreiros', 'notas', 'fitas', 'marca'), 10, 158, 136))}`);
+pagina('elem', P, `${at(120, 130, gt('Catálogo de figurinhas · 1/2', 56, K))}
+  ${at(120, 212, tx('<b>Etiquetas de tela</b> e <b>chamadas</b>', 24, K))}
+  ${at(120, 262, grade(itensDe('etiquetas', 'chamadas'), 8, 199, 126))}`);
+pagina('elem', P, `${at(120, 130, gt('Catálogo de figurinhas · 2/2', 56, K))}
+  ${at(120, 212, tx('<b>Ícones</b>, <b>letreiros</b>, <b>notas à mão</b>, <b>fitas</b>, <b>marca</b> e <b>objetos</b>', 24, K))}
+  ${at(120, 262, grade(itensDe('icones', 'letreiros', 'notas', 'fitas', 'marca', 'objetos'), 10, 158, 134))}`);
 
-// 23 · como compor
-const exemplo = (x, html, sim, d) => `<div class="abs" style="left:${x}px;top:290px;width:400px;height:500px;overflow:hidden;box-shadow:0 0 0 3px ${T}">${html}</div>
-  ${at(x - 12, 276, bx(sim ? '✓' : '✗', sim ? '#1f9d55' : R, T, sim ? P : T, 20))}${at(x, 815, tx(d, 23, T, 'width:400px'))}`;
-const bagunca = [['icones/coracao', 20, 30, 120], ['icones/estrela', 260, 10, 110], ['etiquetas/novo', 120, 120, 200], ['chamadas/segue-a-gente', 40, 260, 260], ['icones/raio', 280, 220, 100],
-  ['letreiros/uau', 150, 330, 200], ['notas/olha-isso', 10, 400, 190], ['etiquetas/spoiler', 210, 430, 180], ['icones/camera', 300, 330, 90], ['fitas/fita-rosa', 90, 200, 160]];
-pagina('elem', P, `${titulo('COMO COMPOR', T, R)}
-  ${exemplo(120, `<img src="${BB}cena-9x16.jpg" style="position:absolute;left:0;top:-150px;width:400px"><img src="${SO}modelos/modelo-feed-quem-somos-com-foto.png" style="position:absolute;inset:0;width:400px">`, 1, '<b>Foto + título + 1 a 2 figurinhas.</b> Os modelos com janela transparente fazem isso pronto.')}
-  ${exemplo(580, `<img src="${SO}feed/feed-04-somos-dois.jpg" style="width:400px;display:block">`, 1, '<b>Fundo chapado + um título.</b> As figurinhas acompanham, não disputam atenção.')}
-  ${exemplo(1040, `<img src="${SO}feed/feed-04-somos-dois.jpg" style="width:400px;display:block">${bagunca.map(([p, x, y, w]) => `<img src="${BB}fig-p/${p}.png" style="position:absolute;left:${x}px;top:${y}px;width:${w}px">`).join('')}`, 0, '<b>Figurinha demais vira bagunça</b> e esconde a mensagem.')}
-  ${at(1500, 280, `${rotulo('FITAS', T)}<img src="${BB}fig-p/fitas/fita-amarela.png" style="width:220px;display:block;margin:14px 0 6px">${tx('Para "colar" fotos, notas e figurinhas na peça.', 21, T)}
-     <div style="height:30px"></div>${rotulo('NOTAS À MÃO', T)}<img src="${BB}fig-p/notas/salva-pra-depois.png" style="width:240px;display:block;margin:14px 0 6px">${tx('Comentários curtos, até 5 palavras.', 21, T)}
-     <div style="height:30px"></div>${rotulo('GRÃO', T)}<div style="position:relative;width:300px;height:80px;background:${T};margin:14px 0 8px"><div class="grao" style="opacity:.9"></div></div>${tx('Textura de papel sobre os fundos chapados, com 40 a 60% de opacidade.', 21, T)}`, 'width:300px')}`);
+// como compor
+const exemplo = (x, html, s, d) => `<div class="abs" style="left:${x}px;top:290px;width:400px;height:500px;overflow:hidden;border-radius:12px;box-shadow:0 0 0 3px ${K}">${html}</div>
+  ${at(x - 12, 276, cx(s ? '✓' : '✗', 20, s ? K : O, s ? P : K))}${at(x, 815, tx(d, 23, K, 'width:400px'))}`;
+const bagunca = [['letreiros/uau', 20, 30, 170], ['icones/raio', 260, 10, 110], ['etiquetas/novo', 120, 120, 200], ['chamadas/segue-a-gente', 40, 260, 260], ['icones/lampada', 280, 220, 100],
+  ['letreiros/haha', 150, 330, 200], ['notas/olha-isso', 10, 400, 190], ['etiquetas/spoiler', 210, 430, 180], ['icones/camera', 300, 330, 90], ['fitas/fita-listrada', 90, 200, 160]];
+pagina('elem', P, `${titulo('Como compor', K)}
+  ${exemplo(120, `<img src="${BB}cena-9x16.jpg" style="position:absolute;left:0;top:-150px;width:400px"><img src="${SO}modelos/modelo-feed-quem-somos-com-foto.png" style="position:absolute;inset:0;width:400px">`, 1, '<b>Foto + título + uma fita ou etiqueta.</b> Os modelos com janela transparente fazem isso pronto.')}
+  ${exemplo(580, `<img src="${SO}feed/feed-08-ninguem-cria-sozinho.jpg" style="width:400px;display:block">`, 1, '<b>Título grande + um objeto analógico + legendas de canto.</b> É o cartaz da marca.')}
+  ${exemplo(1040, `<img src="${SO}feed/feed-04-somos-dois.jpg" style="width:400px;display:block">${bagunca.map(([p, x, y, w]) => `<img src="${BB}fig-p/${p}.png" style="position:absolute;left:${x}px;top:${y}px;width:${w}px">`).join('')}`, 0, '<b>Figurinha demais vira colagem infantil</b> e esconde a mensagem.')}
+  ${at(1500, 280, `${rotulo('Fitas', K)}<img src="${BB}fig-p/fitas/fita-laranja.png" style="width:220px;display:block;margin:14px 0 6px">${tx('Para "colar" fotos e etiquetas na peça.', 21, K)}
+     <div style="height:30px"></div>${rotulo('Notas à mão', K)}<img src="${BB}fig-p/notas/salva-pra-depois.png" style="width:240px;display:block;margin:14px 0 6px">${tx('Comentários curtos, até 5 palavras.', 21, K)}
+     <div style="height:30px"></div>${rotulo('Grão e varredura', K)}<div style="position:relative;width:300px;height:80px;border-radius:8px;overflow:hidden;background:${K};margin:14px 0 8px"><div class="grao" style="opacity:.9"></div><div class="scan" style="opacity:.5"></div></div>${tx('Grão em todas as peças (40 a 60%). Varredura de TV só nos fundos escuros.', 21, K)}`, 'width:300px')}`);
 
-// 24 · tom de voz
-const principios = [['FALA COMO GENTE', 'Frases curtas, "a gente", "você". Nada de corporativês.'], ['REFERÊNCIA NA MEDIDA', 'A cultura pop tempera o texto, mas não vira piada interna.'],
-  ['SEMPRE JUNTO', 'Quem contrata faz parte do time: "bora", "junto", "lado a lado".'], ['CLARO ANTES DE ENGRAÇADO', 'Se a piada atrapalha a mensagem, sai a piada.']];
+// tom de voz
+const principios = [['Fala como gente', 'Frases curtas, "a gente", "você". Nada de corporativês.'], ['Referência na medida', 'Cultura pop tempera o texto, mas não vira piada interna.'],
+  ['Sempre junto', 'Quem contrata faz parte do processo: "junto", "lado a lado", "com você".'], ['Claro antes de engraçado', 'Se a piada atrapalha a mensagem, sai a piada.']];
 const falas = [['Bora criar junto?', 'Solicite já o seu orçamento!'], ['Tem uma ideia? A gente tira do papel.', 'Oferecemos soluções criativas 360°.'],
-  ['Ninguém zera sozinho.', 'GG, noob! Bora upar essa marca.'], ['Dá o play.', 'Clique aqui para saber mais.']];
-pagina('voz', R, `${titulo('TOM DE VOZ', P, T)}
-  ${at(120, 240, tx('A gente fala como um amigo que manja do assunto: perto, leve e cheio de referência, mas sempre claro.', 36, T, 'font-weight:600'), 'width:1050px')}
-  ${principios.map(([t, d], i) => cartao(120 + (i % 2) * 540, 400 + Math.floor(i / 2) * 200, 510, 175, T, P, `${px(t, 20, Y)}${tx(d, 23, P, 'margin-top:14px')}`)).join('')}
-  ${at(1260, 240, `<div style="display:flex;justify-content:space-between;width:540px">${rotulo('FALA ASSIM', T)}${rotulo('NÃO FALA ASSIM', T)}</div>`)}
-  ${falas.map(([a, b], i) => at(1260, 290 + i * 128, `<div style="width:540px;border-top:4px solid ${T};padding-top:16px;display:flex;gap:30px">
-     <div style="width:255px">${tx(`<span class="px" style="font-size:16px;color:${T}">✓</span> ${a}`, 22, T, 'font-weight:700')}</div>
-     <div style="width:255px">${tx(`<span class="px" style="font-size:16px;color:${P}">✗</span> ${b}`, 22, T, 'opacity:.75')}</div></div>`)).join('')}
-  ${at(120, 860, rotulo('EXPRESSÕES DA MARCA', T))}
-  ${at(120, 905, `<div style="display:flex;gap:18px;flex-wrap:wrap;width:1680px">${['DÁ O PLAY', 'BORA CRIAR JUNTO', 'CHAMA NO DIRECT', 'MODO COOPERATIVO', 'LADO A LADO', 'NINGUÉM ZERA SOZINHO'].map(t => bx(t, P, T, T, 15, T)).join('')}</div>`)}
-  ${at(120, 985, tx('Escrita: <b>CO-OP</b> sempre em caixa alta e com hífen. Emojis: prefiram ▶ ♥ ★ ✓, no máximo 2 por texto.', 22, T))}`);
+  ['Ninguém cria sozinho.', 'GG! Bora upar essa marca.'], ['Aperta o play.', 'Clique aqui para saber mais.']];
+pagina('voz', O, `${titulo('Tom de voz', K)}
+  ${at(120, 250, tx('A gente fala como quem entende do assunto: perto, direto e com repertório, sempre com clareza e profissionalismo.', 34, K, 'font-weight:600'), 'width:1060px')}
+  ${principios.map(([t, d], i) => cartao(120 + (i % 2) * 540, 410 + Math.floor(i / 2) * 200, 510, 175, K, `${leg(t, 19, O)}${tx(d, 23, P, 'margin-top:14px')}`)).join('')}
+  ${at(1260, 250, `<div style="display:flex;gap:30px;width:540px"><div style="width:255px">${rotulo('Fala assim', K)}</div><div style="width:255px">${rotulo('Não fala assim', K)}</div></div>`)}
+  ${falas.map(([a, b], i) => at(1260, 300 + i * 128, `<div style="width:540px;border-top:4px solid ${K};padding-top:16px;display:flex;gap:30px">
+     <div style="width:255px">${tx(`✓ ${a}`, 22, K, 'font-weight:700')}</div>
+     <div style="width:255px">${tx(`✗ ${b}`, 22, K, 'opacity:.7')}</div></div>`)).join('')}
+  ${at(120, 870, rotulo('Expressões da marca', K))}
+  ${at(120, 912, `<div style="display:flex;gap:16px;flex-wrap:wrap;width:1680px">${['APERTA O PLAY', 'BORA CRIAR JUNTO', 'CHAMA NO DIRECT', 'LADO A LADO', 'LADO A / LADO B', 'NINGUÉM CRIA SOZINHO'].map(t => cx(t, 15, K, P)).join('')}</div>`)}
+  ${at(120, 990, tx('Escrita: <b>Agência CO-OP</b>, com CO-OP sempre em caixa alta e com hífen. Símbolos: prefiram ▶ ● ✓ →, no máximo 2 por texto.', 22, K))}`);
 
-// 25 · tarjas
-const quadro = (x, y, w, h, bg, ...camadas) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:url(${bg}) center/cover">${camadas.map(c => `<img src="${c}" style="position:absolute;inset:0;width:100%;height:100%">`).join('')}</div>`;
-pagina('video', T, `${titulo('TARJAS', P, R)}
-  ${at(120, 228, tx('Nome em Space Grotesk Bold, função em CO-OP Pixel. Três cores: rosa, amarelo e tinta.', 27, P))}
-  ${quadro(120, 300, 960, 540, BB + 'cena-16x9.jpg', VID + 'tarjas/quadro-inteiro/tarja-16x9-rosa.png')}
-  ${quadro(1110, 300, 304, 540, BB + 'cena-9x16.jpg', VID + 'tarjas/quadro-inteiro/tarja-9x16-amarelo.png')}
-  ${at(1460, 300, `${rotulo('SOLTAS', P)}${['rosa', 'amarelo', 'tinta'].map(c => `<img src="${VID}tarjas/soltas/tarja-exemplo-${c}.png" style="width:300px;display:block;margin-top:22px">`).join('')}`)}
-  ${[['ONDE', 'Canto inferior esquerdo, dentro da área segura.'], ['COMO EDITAR', 'Usem as versões em branco e escrevam o nome no editor, com as fontes da marca.'], ['ANIMAÇÃO', 'Entra com um pop rápido, fica pelo menos 3 segundos e sai com corte seco.']].map(([a, b], i) =>
-     at(120 + i * 460, 880, `${px(a, 18, Y)}${tx(b, 22, P, 'margin-top:12px;width:420px')}`)).join('')}
+// tarjas
+const quadro = (x, y, w, h, bg, ...camadas) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:12px;overflow:hidden;background:url(${bg}) center/cover">${camadas.map(c => `<img src="${c}" style="position:absolute;inset:0;width:100%;height:100%">`).join('')}</div>`;
+pagina('video', K, `${titulo('Tarjas', P)}
+  ${at(120, 236, tx('Nome em Space Grotesk Bold, função em CO-OP Pixel. Três cores: laranja, preto e cinza.', 27, P))}
+  ${quadro(120, 300, 960, 540, BB + 'cena-16x9.jpg', VID + 'tarjas/quadro-inteiro/tarja-16x9-laranja.png')}
+  ${quadro(1110, 300, 304, 540, BB + 'cena-9x16.jpg', VID + 'tarjas/quadro-inteiro/tarja-9x16-cinza.png')}
+  ${at(1460, 300, `${rotulo('Soltas', P)}${['laranja', 'preto', 'cinza'].map(c => `<img src="${VID}tarjas/soltas/tarja-exemplo-${c}.png" style="width:300px;display:block;margin-top:22px">`).join('')}`)}
+  ${[['Onde', 'Canto inferior esquerdo, dentro da área segura.'], ['Como editar', 'Usem as versões em branco e escrevam o nome no editor, com as fontes da marca.'], ['Animação', 'Entra com um corte seco ou deslizando, fica pelo menos 3 segundos e sai com corte seco.']].map(([a, b], i) =>
+     at(120 + i * 460, 880, `${leg(a, 18, O)}${tx(b, 22, P, 'margin-top:12px;width:420px')}`)).join('')}
   ${at(1460, 880, tx('Pasta 03-video/tarjas: 3 exemplos, 9 em branco (curta, média e longa) e 6 em quadro inteiro (16:9 e 9:16).', 20, P, 'width:340px;opacity:.85'))}`);
 
-// 26 · marca d'água e área segura
-pagina('video', T, `${titulo("MARCA D'ÁGUA E ÁREA SEGURA", P, R, 52)}
+// marca d'água e área segura
+pagina('video', K, `${titulo("Marca d'água e área segura", P)}
   ${quadro(120, 290, 960, 540, BB + 'cena-16x9.jpg', VID + 'marca-dagua/marca-dagua-16x9.png')}
   ${quadro(1130, 290, 304, 540, BB + 'cena-9x16.jpg', VID + 'marca-dagua/marca-dagua-9x16.png')}
   ${quadro(1496, 290, 304, 540, BB + 'cena-9x16.jpg', VID + 'guias-de-edicao/guia-area-segura-9x16.png')}
-  ${[[120, "MARCA D'ÁGUA 16:9", 'Logo branco, 85% de opacidade, no canto inferior direito.', 420], [1130, "MARCA D'ÁGUA 9:16", 'No alto, centralizada, longe dos botões do app.', 304],
-     [1496, 'ÁREA SEGURA 9:16', 'Fora das linhas, os botões do Reels, TikTok e Shorts podem cobrir.', 304]].map(([x, a, b, w]) =>
-     at(x, 860, `${px(a, 16, Y)}${tx(b, 21, P, `margin-top:12px;width:${w}px`)}`)).join('')}
+  ${[[120, "Marca d'água 16:9", 'Logo branco, 85% de opacidade, no canto inferior direito.', 420], [1130, "Marca d'água 9:16", 'No alto, centralizada, longe dos botões do app.', 304],
+     [1496, 'Área segura 9:16', 'Fora das linhas, os botões do Reels, TikTok e Shorts podem cobrir.', 304]].map(([x, a, b, w]) =>
+     at(x, 860, `${leg(a, 17, O)}${tx(b, 21, P, `margin-top:12px;width:${w}px`)}`)).join('')}
   ${at(600, 860, tx('Os guias de área segura vão numa camada por cima, só para editar: desliguem antes de exportar.', 21, P, 'width:470px;opacity:.85'))}`);
 
-// 27 · vinhetas
-const tempos = { abertura: ['0,45 s', '0,95 s', '1,35 s', '2,60 s'], encerramento: ['0,70 s', '1,30 s', '2,10 s', '3,60 s'] };
-pagina('video', T, `${titulo('VINHETAS', P, R)}
-  ${['abertura', 'encerramento'].map((t, k) => `${at(120, 250 + k * 330, px(t === 'abertura' ? 'ABERTURA • 3,6 S' : 'ENCERRAMENTO • 5 S', 20, Y))}
-     ${tempos[t].map((s, i) => `${img(`${BB}vinheta/${t}-16x9-${i}.jpg`, 120 + i * 425, 295 + k * 330, 405, `box-shadow:0 0 0 2px ${P}`)}${at(130 + i * 425, 305 + k * 330, bx(s, T, P, P, 13))}`).join('')}`).join('')}
-  ${at(120, 920, tx('1920×1080 e 1080×1920 · 30 quadros por segundo · MP4. Sem áudio: coloquem a trilha ou um som de câmera no editor. Abertura no começo de vídeos longos; encerramento no fim de vídeos e Reels.', 23, P), 'width:1680px')}`);
+// vinhetas
+const tempos = { abertura: [['0,1 s', 'a TV liga'], ['0,5 s', 'barras de cor'], ['1,6 s', 'logo digitado'], ['3,0 s', 'assinatura']],
+                 encerramento: [['1,0 s', 'a frase'], ['2,5 s', 'assinatura'], ['3,5 s', 'fitas de set e @'], ['4,7 s', 'a TV desliga']] };
+pagina('video', K, `${titulo('Vinhetas', P)}
+  ${['abertura', 'encerramento'].map((t, k) => `${at(120, 250 + k * 330, leg(t === 'abertura' ? 'Abertura · 4 s' : 'Encerramento · 5 s', 20, O))}
+     ${tempos[t].map(([s, d], i) => `${img(`${BB}vinheta/${t}-16x9-${i}.jpg`, 120 + i * 425, 295 + k * 330, 405, 'border-radius:10px')}${at(132 + i * 425, 307 + k * 330, cx(`${s} · ${d.toUpperCase()}`, 12, P, K))}`).join('')}`).join('')}
+  ${at(120, 925, tx('1920×1080 e 1080×1920 · 30 quadros por segundo · MP4. Sem áudio: coloquem um som de fita, de TV ligando ou a trilha no editor. Abertura no começo de vídeos longos; encerramento no fim de vídeos e Reels.', 23, P), 'width:1680px')}`);
 
-// 28 · prévia do perfil
-pagina('social', P, `<img src="${BB}previa-do-perfil.jpg" class="abs" style="inset:0;width:1920px;height:1080px">`, { hudSoDireita: true });
+// prévia do perfil
+pagina('social', P, `<img src="${BB}previa-do-perfil.jpg" class="abs" style="left:0;top:0;width:1920px;height:1080px">`, { semHud: true });
 
-// 29 · posts e carrossel
+// posts e carrossel
 const slides = ['feed-03-carrossel-1-capa', 'feed-03-carrossel-2-video', 'feed-03-carrossel-3-foto', 'feed-03-carrossel-4-design', 'feed-03-carrossel-5-historias', 'feed-03-carrossel-6-chama-no-direct'];
-pagina('social', P, `${titulo('POSTS E CARROSSEL', T, R)}
-  ${at(120, 228, tx('Carrossel “O que a CO-OP faz?”: 6 telas, com a numeração em quadradinhos no alto.', 26, T))}
-  ${slides.map((s, i) => img(`${SO}feed/${s}.jpg`, 120 + i * 282, 300, 264, `box-shadow:6px 6px 0 ${T}`)).join('')}
-  ${[['ESTRUTURA', 'Barra no alto: etiqueta à esquerda, numeração à direita. Margens de 90 px. Um título por post, em pixel ou Space Grotesk Bold.'],
-     ['RITMO DA GRADE', 'Alternem os fundos (tinta, papel, rosa e amarelo) sem repetir a cor do vizinho. A prévia do perfil mostra o resultado.'],
-     ['FIGURINHAS', 'No máximo 3 por post, nos cantos. Usem as da pasta 03-video/figurinhas, que já vêm recortadas.']].map(([a, b], i) =>
-     at(120 + i * 580, 700, `${bx(a, T, T, P, 18)}${tx(b, 24, T, 'margin-top:20px;width:530px')}`)).join('')}`);
+pagina('social', P, `${titulo('Posts e carrossel', K)}
+  ${at(120, 236, tx('Carrossel “O que a CO-OP faz?”: capa com cartões, uma tela por serviço (vol. 01 a 04) e a chamada no fim.', 26, K))}
+  ${slides.map((s, i) => img(`${SO}feed/${s}.jpg`, 120 + i * 282, 310, 264, 'border-radius:8px')).join('')}
+  ${[['Estrutura', 'Legendas pequenas nos cantos, um título grande em Space Grotesk Bold e um objeto ou figurinha. Margens de 64 a 90 px.'],
+     ['Ritmo da grade', 'Alternem preto, cinza e laranja sem repetir a cor do vizinho. A prévia do perfil mostra o resultado.'],
+     ['Numeração', 'No carrossel, a numeração fica no canto (1 / 6). Nos posts soltos, Nº 01, Nº 02…, como pôsteres de uma coleção.']].map(([a, b], i) =>
+     at(120 + i * 580, 710, `${cx(a.toUpperCase(), 17, K, P)}${tx(b, 24, K, 'margin-top:20px;width:530px')}`)).join('')}`);
 
-// 30 · stories e destaques
+// stories e destaques
 const stories = ['story-01-novidade', 'story-02-perguntas', 'story-03-enquete', 'story-04-agenda-aberta', 'story-05-bastidores-sobreposicao', 'story-06-antes-depois-sobreposicao', 'story-07-indica'];
 const dests = [['sobre', 'Sobre'], ['videos', 'Vídeos'], ['fotos', 'Fotos'], ['design', 'Design'], ['bastidores', 'Bastidores'], ['clientes', 'Clientes'], ['contato', 'Contato']];
-pagina('social', T, `${titulo('STORIES E DESTAQUES', P, R)}
+pagina('social', K, `${titulo('Stories e destaques', P)}
   ${stories.map((s, i) => { const transp = s.includes('sobreposicao');
-     return `<div class="abs" style="left:${120 + i * 240}px;top:240px;width:220px;height:391px;${transp ? `background:url(${BB}cena-9x16.jpg) center/cover` : ''}"><img src="${SO}stories/${s}.${transp ? 'png' : 'jpg'}" style="width:220px;height:391px;display:block"></div>`; }).join('')}
-  ${dests.map(([a, n], i) => at(150 + i * 240, 690, `<div style="width:160px;text-align:center"><div style="width:150px;height:150px;border-radius:50%;margin:0 auto;background:url(${SO}destaques/destaque-${a}.jpg) center/160%;box-shadow:0 0 0 4px ${T}, 0 0 0 7px ${P}"></div>${tx(n, 22, P, 'margin-top:16px')}</div>`)).join('')}
-  ${at(120, 925, tx('Os stories 02 e 03 têm espaço para as figurinhas de pergunta e de enquete do Instagram. O 05 e o 06 são transparentes, para usar por cima de fotos e vídeos. Capas de destaque: fundo papel e ícone pixel no centro.', 23, P), 'width:1680px')}`);
+     return `<div class="abs" style="left:${120 + i * 240}px;top:250px;width:220px;height:391px;border-radius:10px;overflow:hidden;${transp ? `background:url(${BB}cena-9x16.jpg) center/cover` : ''}"><img src="${SO}stories/${s}.${transp ? 'png' : 'jpg'}" style="width:220px;height:391px;display:block"></div>`; }).join('')}
+  ${dests.map(([a, n], i) => at(150 + i * 240, 695, `<div style="width:160px;text-align:center"><div style="width:150px;height:150px;border-radius:50%;margin:0 auto;background:url(${SO}destaques/destaque-${a}.jpg) center/160%;box-shadow:0 0 0 4px ${K}, 0 0 0 7px ${P}"></div>${tx(n, 22, P, 'margin-top:16px')}</div>`)).join('')}
+  ${at(120, 930, tx('Os stories 02 e 03 têm espaço para as figurinhas de pergunta e de enquete do Instagram. O 05 e o 06 são transparentes, para usar por cima de fotos e vídeos. Capas de destaque: fundo cinza e ícone pixel no centro.', 23, P), 'width:1680px')}`);
 
-// 31 · papelaria
-pagina('apl', P, `${titulo('PAPELARIA', T, R)}
-  <div class="abs" style="left:150px;top:290px;width:520px;height:336px;background:${T};transform:rotate(-4deg);box-shadow:12px 12px 0 ${R};display:flex;align-items:center;justify-content:center">${cantos(18, P, 34, 5)}<img src="${LG}coop-logo-principal.svg" style="width:360px"></div>
-  <div class="abs" style="left:420px;top:560px;width:520px;height:336px;background:${W};transform:rotate(3deg);box-shadow:12px 12px 0 ${T};padding:40px 42px">
-     <div class="gt" style="font-size:38px;color:${T}">Nome Sobrenome</div>${px('STORYMAKER • VIDEOMAKER', 14, R, null, 'margin-top:12px')}
-     ${tx('(00) 00000-0000<br>nome@email.com<br>@co.op.estudio', 20, T, 'margin-top:34px')}
+// papelaria
+pagina('apl', P, `${titulo('Papelaria', K)}
+  ${sombraDe(150, 260, 520, 336, -4, 14)}
+  <div class="abs" style="left:150px;top:260px;width:520px;height:336px;border-radius:14px;background:${K};transform:rotate(-4deg);display:flex;align-items:center;justify-content:center;overflow:hidden">
+     <div style="position:absolute;left:30px;top:26px">${osd(`${ac('●', O)} REC`, 14, P)}</div><div style="position:absolute;right:30px;bottom:24px">${osd('CH 01', 14, P)}</div>
+     <img src="${LG}coop-assinatura-vertical-principal.svg" style="width:330px"></div>
+  ${sombraDe(420, 520, 520, 336, 3, 14)}
+  <div class="abs" style="left:420px;top:520px;width:520px;height:336px;border-radius:14px;background:${W};transform:rotate(3deg);padding:40px 42px;overflow:hidden">
+     ${gt('Nome Sobrenome', 40, K)}${osd('STORYMAKER • VIDEOMAKER', 14, O, null, 'display:block;margin-top:14px')}
+     ${tx('(00) 00000-0000<br>nome@email.com<br>@agencia.coop', 20, K, 'margin-top:30px')}
      <img src="${LG}coop-monograma-claro.svg" style="position:absolute;right:42px;bottom:40px;width:84px">
-     <div style="position:absolute;left:0;right:0;bottom:0;height:16px;background:${R}"></div></div>
-  <div class="abs" style="left:1070px;top:250px;width:420px;height:594px;background:${R};transform:rotate(2deg);box-shadow:12px 12px 0 ${T};padding:46px 40px"><div class="grao"></div>
-     <div style="position:relative">${bx('PROPOSTA', T, T, P, 16)}<div class="gt" style="font-size:58px;color:${T};margin-top:40px">Vídeo de lançamento</div>
-     ${tx('para [cliente] · 2026', 20, T, 'margin-top:20px')}</div>
-     <img src="${LG}coop-logo-sobre-rosa.svg" style="position:absolute;left:40px;bottom:46px;width:250px">
-     <img src="${BB}fig-p/icones/estrela.png" style="position:absolute;right:30px;bottom:110px;width:100px"></div>
-  <div class="abs" style="left:1540px;top:300px;width:270px;height:152px;background:${T};box-shadow:8px 8px 0 ${Y};display:flex;align-items:center;justify-content:center"><img src="${LG}coop-logo-principal.svg" style="width:190px"></div>
-  <div class="abs" style="left:1540px;top:480px;width:270px;height:152px;background:${P};box-shadow:8px 8px 0 ${T};padding:20px"><div class="gt" style="font-size:24px;color:${T}">Como a gente trabalha</div>${px('▶ 01 02 03 04', 12, R, null, 'margin-top:14px')}</div>
-  <div class="abs" style="left:150px;top:940px;width:880px;height:100px;background:${W};box-shadow:8px 8px 0 ${T};display:flex;align-items:center;gap:30px;padding:0 30px">
-     <img src="${LG}coop-assinatura-horizontal-claro.svg" style="width:230px">${tx('<b>Nome Sobrenome</b> · storymaker e videomaker<br>(00) 00000-0000 · @co.op.estudio', 19, T)}</div>
-  ${[[1070, 880, 'Cartão de visita (85×55 mm), proposta em A4, capa de apresentação 16:9 e assinatura de e-mail.']].map(([x, y, t]) => at(x, y, tx(t, 22, T, 'width:730px'))).join('')}`);
+     <div style="position:absolute;left:0;top:0;bottom:0;width:16px;background:${O}"></div></div>
+  ${sombraDe(1070, 250, 420, 594, 2, 16)}
+  <div class="abs" style="left:1070px;top:250px;width:420px;height:594px;border-radius:16px;background:${O};transform:rotate(2deg);padding:46px 40px;overflow:hidden"><div class="grao"></div>
+     <div style="position:relative">${cx('PROPOSTA', 16, K, P)}${gt('Vídeo de lançamento', 60, K, 'margin-top:40px')}
+     ${tx('para [cliente] · 2026', 20, K, 'margin-top:20px')}</div>
+     <img src="${LG}coop-logo-sobre-laranja.svg" style="position:absolute;left:40px;bottom:46px;width:250px">
+     ${AN.fitaSet({ comp: 300, alt: 50, cor: K, txt: '', x: 230, y: -14, rot: 18, sombra: false })}</div>
+  <div class="abs" style="left:1540px;top:300px;width:270px;height:152px;border-radius:10px;background:${K};display:flex;align-items:center;justify-content:center"><img src="${LG}coop-logo-principal.svg" style="width:190px"></div>
+  <div class="abs" style="left:1540px;top:480px;width:270px;height:152px;border-radius:10px;background:${W};padding:20px;box-shadow:inset 0 0 0 2px ${K}">${gt('Como a gente trabalha', 24, K)}${osd('▶ 01 02 03 04', 12, O, null, 'display:block;margin-top:14px')}</div>
+  <div class="abs" style="left:150px;top:910px;width:880px;height:96px;border-radius:10px;background:${W};display:flex;align-items:center;gap:30px;padding:0 30px">
+     <img src="${LG}coop-assinatura-horizontal-claro.svg" style="width:260px">${tx('<b>Nome Sobrenome</b> · storymaker e videomaker<br>(00) 00000-0000 · @agencia.coop', 19, K)}</div>
+  ${at(1070, 890, tx('Cartão de visita (85×55 mm), proposta em A4, capa de apresentação 16:9 e assinatura de e-mail.', 22, K, 'width:730px'))}`);
 
-// 32 · merch
+// merch e set
 const camisa = 'M120 22 L162 10 Q200 46 238 10 L280 22 L392 84 L350 166 L302 140 L302 412 L98 412 L98 140 L50 166 L8 84 Z';
-const camiseta = `<svg viewBox="0 0 420 440" width="420" height="440" style="display:block;overflow:visible"><path d="${camisa}" fill="${R}" transform="translate(14 14)"/><path d="${camisa}" fill="${T}"/></svg>`;
-pagina('apl', Y, `${titulo('MERCH E SET', T, R)}
+const camiseta = `<svg viewBox="0 0 420 440" width="420" height="440" style="display:block;overflow:visible"><path d="${camisa}" fill="#000" fill-opacity=".18" transform="translate(12 14)"/><path d="${camisa}" fill="${K}"/></svg>`;
+pagina('apl', O, `${titulo('Merch e set', K)}
   <div class="abs" style="left:110px;top:270px">${camiseta}</div>
-  ${img(LG + 'coop-logo-principal.svg', 230, 400, 160)}
-  <div class="abs" style="left:590px;top:300px;width:320px;height:360px;background:#EADFCB;box-shadow:12px 12px 0 ${T}"><div class="grao"></div>
-     <div style="position:absolute;left:60px;top:-90px;width:200px;height:180px;border:14px solid #D9CBB0;border-bottom:none;border-radius:100px 100px 0 0"></div>
+  ${img(LG + 'coop-assinatura-vertical-principal.svg', 225, 380, 190)}
+  ${sombraDe(590, 300, 320, 360, 0, 10)}
+  <div class="abs" style="left:590px;top:300px;width:320px;height:360px;border-radius:10px;background:${P}"><div class="grao"></div>
+     <div style="position:absolute;left:60px;top:-90px;width:200px;height:180px;border:14px solid #CFCFCF;border-bottom:none;border-radius:100px 100px 0 0"></div>
      <img src="${LG}coop-monograma-claro.svg" style="position:absolute;left:85px;top:95px;width:150px"></div>
-  <div class="abs" style="left:1040px;top:200px;width:16px;height:200px;background:${T};transform:rotate(-12deg);transform-origin:top"></div>
-  <div class="abs" style="left:1196px;top:200px;width:16px;height:200px;background:${T};transform:rotate(12deg);transform-origin:top"></div>
-  ${cartao(1000, 380, 250, 340, R, T, `<img src="${LG}coop-monograma-sobre-rosa.svg" style="width:110px;display:block;margin:6px auto 30px">${px('EQUIPE', 28, T, null, 'text-align:center')}${px('PRODUÇÃO', 16, P, null, 'text-align:center;margin-top:12px')}`)}
-  <div class="abs" style="left:1360px;top:250px;width:420px;height:500px;background:${W};transform:rotate(-3deg);box-shadow:12px 12px 0 ${T}">
+  <div class="abs" style="left:1040px;top:200px;width:16px;height:200px;background:${K};transform:rotate(-12deg);transform-origin:top"></div>
+  <div class="abs" style="left:1196px;top:200px;width:16px;height:200px;background:${K};transform:rotate(12deg);transform-origin:top"></div>
+  ${sombraDe(1000, 380, 250, 340, 0, 22)}
+  ${cartao(1000, 380, 250, 340, K, `<img src="${LG}coop-monograma-principal.svg" style="width:110px;display:block;margin:6px auto 30px">${osd('EQUIPE', 28, P, null, 'display:block;text-align:center')}${osd(`${ac('●', O)} PRODUÇÃO`, 15, P, null, 'display:block;text-align:center;margin-top:14px')}`)}
+  ${sombraDe(1360, 250, 420, 500, -3, 16)}
+  <div class="abs" style="left:1360px;top:250px;width:420px;height:500px;border-radius:16px;background:${W};transform:rotate(-3deg);overflow:hidden">
      <img src="${BB}fig-m/marca/logo-figurinha.png" style="position:absolute;left:30px;top:30px;width:360px">
-     <img src="${BB}fig-p/marca/selo.png" style="position:absolute;left:30px;top:150px;width:190px">
-     <img src="${BB}fig-p/marca/monograma-figurinha.png" style="position:absolute;left:240px;top:160px;width:150px">
-     <img src="${BB}fig-p/icones/coracao.png" style="position:absolute;left:50px;top:360px;width:120px">
-     <img src="${BB}fig-p/marca/cassete-coop.png" style="position:absolute;left:180px;top:340px;width:210px"></div>
-  ${[[110, 'Camiseta', 'logo principal no peito'], [590, 'Ecobag', 'monograma em uma cor'], [1000, 'Credencial de set', 'para gravações e eventos'], [1360, 'Cartela de adesivos', 'as figurinhas da marca, impressas']].map(([x, a, b]) =>
-     at(x, 800, `${px(a.toUpperCase(), 18, T)}${tx(b, 22, T, 'margin-top:10px')}`)).join('')}`);
+     <img src="${BB}fig-p/marca/selo.png" style="position:absolute;left:24px;top:150px;width:190px">
+     <img src="${BB}fig-p/etiquetas/rec.png" style="position:absolute;left:230px;top:170px;width:160px">
+     <img src="${BB}fig-p/etiquetas/play.png" style="position:absolute;left:236px;top:260px;width:150px">
+     <img src="${BB}fig-p/objetos/vhs-coop.png" style="position:absolute;left:30px;top:350px;width:230px">
+     <img src="${BB}fig-p/icones/botao-play.png" style="position:absolute;left:290px;top:370px;width:90px"></div>
+  ${[[110, 'Camiseta', 'preta, assinatura no peito'], [590, 'Ecobag', 'cinza, monograma em uma cor'], [1000, 'Credencial de set', 'para gravações e eventos'], [1360, 'Cartela de adesivos', 'as figurinhas da marca, impressas']].map(([x, a, b]) =>
+     at(x, 800, `${leg(a, 19, K)}${tx(b, 22, K, 'margin-top:10px')}`)).join('')}`);
 
-// 33 · arquivos
+// arquivos
 const pastas = [['00-BRANDBOOK', 'Este manual em PDF.'], ['01-LOGO', 'SVG (vetor, para gráfica e edição) e PNG transparente de 2400 px: logo, assinaturas e monograma em todas as cores.'],
-  ['02-CORES-E-FONTES', 'Fontes (CO-OP Pixel, Space Grotesk, Permanent Marker) com licenças, paleta e textura de grão.'],
-  ['03-VIDEO', 'Figurinhas (76), tarjas, visor de câmera, marca d’água, guias de área segura e vinhetas em MP4.'],
+  ['02-CORES-E-FONTES', 'Fontes (CO-OP Pixel, Space Grotesk, Permanent Marker) com licenças, paleta (ASE, TXT e PNG) e textura de grão.'],
+  ['03-VIDEO', 'Figurinhas (84), tarjas, visor de câmera, marca d’água, guias de área segura e vinhetas em MP4.'],
   ['04-SOCIAL', 'Perfil, destaques, 9 posts do feed (com carrossel), 7 stories, 2 modelos com foto, prévia e legendas.'],
-  ['_FONTE', 'Arquivos editáveis (HTML, CSS e Python) que geram tudo isso. Para mudar textos e gerar de novo.']];
-pagina('arq', P, `${titulo('ARQUIVOS', T, R)}
-  ${pastas.map(([a, b], i) => at(120, 260 + i * 118, `<div style="display:flex;gap:34px;align-items:flex-start;width:1060px;border-top:3px solid ${T};padding-top:20px">
-     <div style="width:330px;flex:none">${px(`<span style="color:${R}">▶</span> ${a}`, 20, T)}</div>${tx(b, 23, T)}</div>`)).join('')}
-  ${cartao(1300, 260, 500, 640, T, R, `${px('FONTES', 20, Y)}${tx('No computador: dois cliques no arquivo .ttf e "Instalar". Instalem antes de abrir os programas de edição.<br><br>Canva (Pro): Marca → Fontes → enviar os arquivos.', 23, P, 'margin:16px 0 34px')}
-     ${px('LICENÇAS', 20, Y)}${tx('As três fontes são livres para uso comercial (SIL OFL e Apache 2.0). As licenças ficam junto dos arquivos.', 23, P, 'margin-top:16px')}`)}`);
+  ['_FONTE', 'Arquivos editáveis (HTML, CSS, JS e Python) que geram tudo isso. Para mudar textos e gerar de novo.']];
+pagina('arq', P, `${titulo('Arquivos', K)}
+  ${pastas.map(([a, b], i) => at(120, 260 + i * 118, `<div style="display:flex;gap:34px;align-items:flex-start;width:1100px;border-top:3px solid ${K};padding-top:20px">
+     <div style="width:410px;flex:none">${osd(`${ac('▶', O)} ${a}`, 20, K)}</div>${tx(b, 23, K)}</div>`)).join('')}
+  ${cartao(1300, 260, 500, 640, K, `${leg('Fontes', 20, O)}${tx('No computador: dois cliques no arquivo .ttf e "Instalar". Instalem antes de abrir os programas de edição.<br><br>Canva (Pro): Marca → Fontes → enviar os arquivos.', 23, P, 'margin:16px 0 34px')}
+     ${leg('Licenças', 20, O)}${tx('As três fontes são livres para uso comercial (SIL OFL e Apache 2.0). As licenças ficam junto dos arquivos.', 23, P, 'margin-top:16px')}`)}`);
 
-// 34 · contracapa
-pagina(null, T, `${cantos(64, P, 120, 12)}
-  <div class="abs" style="left:0;right:0;top:230px;text-align:center">${px('NINGUÉM<br>ZERA<br>SOZINHO.', 104, P, R, 'line-height:1.45')}</div>
-  <div class="abs" style="left:0;right:0;top:720px;text-align:center">${bx(`<span style="color:${T}">▶</span> BORA CRIAR JUNTO?`, R, R, T, 30, Y)}</div>
-  ${logo('coop-logo-principal', 810, 870, 300)}
-  ${fig('icones/coracao', 300, 230, 170)}${fig('icones/estrela', 1470, 520, 150)}`, { semHud: true });
+// contracapa
+pagina(null, K, `
+  ${at(120, 64, leg('Agência CO-OP', 20, P))}<div class="abs" style="right:120px;top:64px">${leg('Fim do lado B', 20, P)}</div>
+  ${at(120, 200, gt('Ninguém cria', 190, P))}
+  ${at(120, 390, gt('sozinho.', 190, O))}
+  ${at(126, 640, bt('Bora criar junto?', '▶', 40, O, K, P, K))}
+  ${at(120, 820, AN.assinatura(P, O, 420))}
+  <div class="abs" style="right:120px;bottom:64px;text-align:right">${leg('@agencia.coop<br>Est. 2026', 20, P)}</div>
+  ${at(1220, 470, AN.vhs({ w: 600, titulo: 'ninguém cria sozinho', sub: 'fim · rebobine', rot: 8 }))}`, { semHud: true });
 
-/* ---------- sumário, HUD e montagem ---------- */
+/* ---------- sumário, cabeçalho e montagem ---------- */
 const inicio = {};
 PAGS.forEach((p, i) => { if (p.secao && !(p.secao in inicio)) inicio[p.secao] = i + 1; });
 const chaves = Object.keys(SEC);
-const linhaSum = k => `<div style="display:flex;align-items:center;gap:22px;height:92px;border-bottom:3px dashed ${T}">
-  ${bx(SEC[k][0], k === 'marca' || k === 'voz' ? R : W, T, T, 20)}<div class="gt" style="font-size:40px;color:${T};flex:1">${SEC[k][1].charAt(0) + SEC[k][1].slice(1).toLowerCase()}</div>${px(String(inicio[k]).padStart(2, '0'), 24, T)}</div>`;
-PAGS[1].corpo = `${titulo('SUMÁRIO', T, R)}
-  ${at(120, 250, `${bx('LADO A', T, T, P, 18)}<div style="margin-top:20px;width:760px">${chaves.slice(0, 5).map(linhaSum).join('')}</div>`)}
-  ${at(1040, 250, `${bx('LADO B', T, T, P, 18)}<div style="margin-top:20px;width:760px">${chaves.slice(5).map(linhaSum).join('')}</div>`)}
-  ${fig('marca/cassete-coop', 1490, 800, 300)}${fig('fitas/fita-rosa', 150, 860, 240)}`;
+const linhaSum = k => `<div style="display:flex;align-items:center;gap:22px;height:92px;border-bottom:3px solid rgba(32,32,32,.2)">
+  ${cx(SEC[k][0], 20, K, P)}${gt(SEC[k][1], 42, K, 'flex:1;letter-spacing:-.03em')}${osd(String(inicio[k]).padStart(2, '0'), 24, K)}</div>`;
+PAGS[1].corpo = `${titulo('Sumário', K)}
+  ${at(120, 260, `${cx(`${ac('▶', O)}LADO A`, 18, K, P)}<div style="margin-top:20px;width:760px">${chaves.slice(0, 5).map(linhaSum).join('')}</div>`)}
+  ${at(1040, 260, `${cx(`${ac('▶', O)}LADO B`, 18, K, P)}<div style="margin-top:20px;width:760px">${chaves.slice(5).map(linhaSum).join('')}</div>`)}
+  ${at(120, 880, AN.lombada({ titulo: 'manual da marca · lado A', w: 760, h: 96 }))}
+  ${at(1040, 880, AN.lombada({ titulo: 'manual da marca · lado B', w: 760, h: 96, cor: K }))}`;
 
 document.getElementById('livro').innerHTML = PAGS.map((p, i) => {
-  const claro = p.fundo === T;
-  const cor = claro ? P : T;
+  const escuro = p.fundo === K || p.fundo === G;
+  const cor = escuro ? P : K;
+  const ponto = p.fundo === O ? K : O;
   const num = String(i + 1).padStart(2, '0');
-  const sec = p.secao ? `${SEC[p.secao][0]} ${SEC[p.secao][1]}` : 'SUMÁRIO';
-  const hud = p.opt.semHud ? '' : `<div class="hud" style="color:${cor}">
-     <span style="${p.opt.hudSoDireita ? 'visibility:hidden' : ''}"><span style="color:${claro ? R : (p.fundo === R ? P : R)}">●</span> CO-OP • MANUAL DA MARCA</span>
-     <span>${sec} <span style="color:${claro ? Y : (p.fundo === R ? P : R)}">▶</span> ${num}</span></div>`;
+  const sec = p.secao ? `${SEC[p.secao][0]} ${SEC[p.secao][1]}` : 'Sumário';
+  const hud = p.opt.semHud ? '' : `<div class="hud">
+     ${leg(`<span style="color:${ponto}">●</span> Agência CO-OP · Manual da marca`, 17, cor)}
+     ${leg(`${sec} · ${num}`, 17, cor)}</div>`;
   return `<div class="pagina" data-out="pagina-${num}" style="background:${p.fundo}"><div class="grao"></div>${p.corpo}${hud}</div>`;
 }).join('');
 </script>

@@ -1,5 +1,7 @@
-// Ícones em pixel art da CO-OP (compartilhado pelas páginas de produção)
-window.C = { k: '#141118', r: '#FF3D6E', y: '#FFD23F', p: '#F6ECDC', w: '#FFFDF8' };
+// Ícones em pixel da Agência CO-OP (compartilhado pelas páginas de produção).
+// O pixel vem da tela do videocassete e da câmera (OSD), não de videogame.
+// letras: k preto, g grafite, p cinza, w branco, r laranja
+window.C = { k: '#202020', g: '#2D2D2D', p: '#E6E6E6', w: '#FFFFFF', r: '#FF6200' };
 
 /* pixel art: matriz de letras -> SVG (com sombra deslocada de meio pixel, como no logo) */
 window.pix = function pix(rows, size, sombra) {
@@ -23,9 +25,20 @@ window.ICONES = {
   claquete: { s: 15, sombra: C.r, m: [
     'kkkkkkkkkkkkk', 'kppkkppkkppkk', 'kkppkkppkkppk', 'kkkkkkkkkkkkk', '.............', 'kkkkkkkkkkkkk',
     'kppkkppkkppkk', 'kkkkkkkkkkkkk', 'kkkkkkkkkkkkk', 'kprrrrkpppppk', 'kkkkkkkkkkkkk', 'kpppppppppppk', 'kkkkkkkkkkkkk'] },
+  vhs: { s: 14, sombra: C.r, m: [
+    '.kkkkkkkkkkkkkkkk.', 'kkwwwwwwwwwwwwwwkk', 'kkrrrrrrrrrrrrrrkk', 'kkwwwwwwwwwwwwwwkk', 'kkwkkwkkkwwkkwwwkk',
+    'kkwwwwwwwwwwwwwwkk', 'kkkkkkkkkkkkkkkkkk', 'kkkkpppkkkkpppkkkk', 'kkkpkkkpkkpkkkpkkk', 'kkkkpppkkkkpppkkkk',
+    '.kkkkkkkkkkkkkkkk.'] },
+  tv: { s: 15, sombra: C.r, m: [
+    'kkkkkkkkkkkkkkkk', 'kpppppppppppkkkk', 'kpwrrrrrrrrpkkpk', 'kprrrrrrrrrpkkkk', 'kprrrrrrrrrpkkpk',
+    'kprrrrrrrrrpkkkk', 'kprrrrrrrrrpkkkk', 'kprrrrrrrrrpkrrk', 'kpppppppppppkkkk', 'kkkkkkkkkkkkkkkk',
+    '.kk..........kk.'] },
   cassete: { s: 14, sombra: C.k, m: [
     '.kkkkkkkkkkkkkk.', 'kppppppppppppppk', 'kprrrrrrrrrrrrpk', 'kprkkkkkkkkkkrpk', 'kprkpkkkkkkpkrpk',
     'kprkkkkkkkkkkrpk', 'kprrrrrrrrrrrrpk', 'kppppppppppppppk', 'kppkkppppppkkppk', '.kkkkkkkkkkkkkk.'] },
+  foco: { s: 15, sombra: C.r, m: [
+    'kkkk....kkkk', 'k..........k', 'k..........k', 'k..........k', '............', '.....kk.....',
+    '.....kk.....', '............', 'k..........k', 'k..........k', 'k..........k', 'kkkk....kkkk'] },
   balao: { s: 15, sombra: C.r, m: [
     '.kkkkkkkkkk.', 'kppppppppppk', 'kppppppppppk', 'kppkppkppkpk', 'kppppppppppk', 'kppppppppppk',
     '.kkkkkkkkkk.', '..kpk.......', '..kk........', '..k.........'] },
@@ -33,33 +46,29 @@ window.ICONES = {
     '...rrrr...', '.rrrrrrrr.', '.rwwrrrrr.', 'rrwrrrrrrr', 'rrrrrrrrrr', 'rrrrrrrrrr', 'rrrrrrrrrr',
     '.rrrrrrrr.', '.rrrrrrrr.', '...rrrr...'] },
   check: { s: 15, sombra: C.k, m: [
-    'yyyyyyyyyy', 'yyyyyyyyky', 'yyyyyyykky', 'yyyyyykkyy', 'ykyyykkyyy', 'ykkykkyyyy', 'yykkkyyyyy',
-    'yyykyyyyyy', 'yyyyyyyyyy'] },
+    'wwwwwwwwww', 'wwwwwwwwkw', 'wwwwwwwkkw', 'wwwwwwkkww', 'wkwwwkkwww', 'wkkwkkwwww', 'wwkkkwwwww',
+    'wwwkwwwwww', 'wwwwwwwwww'] },
   xis: { s: 15, sombra: C.k, m: [
     'rrrrrrrrrr', 'rprrrrrrpr', 'rrprrrrprr', 'rrrprrprrr', 'rrrrpprrrr', 'rrrrpprrrr',
     'rrrprrprrr', 'rrprrrrprr', 'rprrrrrrpr', 'rrrrrrrrrr'] },
   raio: { s: 15, sombra: C.k, m: [
-    '.....yyyy', '....yyyy.', '...yyyy..', '..yyyy...', '.yyyyyyyy', 'yyyyyyyy.', '...yyyy..', '..yyyy...',
-    '.yyyy....', '.yyy.....', 'yy.......'] },
-  brilho: { s: 14, sombra: C.r, m: [
-    '.....y.....', '.....y.....', '....yyy....', '....yyy....', '..yyyyyyy..', 'yyyyyyyyyyy', '..yyyyyyy..',
-    '....yyy....', '....yyy....', '.....y.....', '.....y.....'] },
+    '.....rrrr', '....rrrr.', '...rrrr..', '..rrrr...', '.rrrrrrrr', 'rrrrrrrr.', '...rrrr..', '..rrrr...',
+    '.rrrr....', '.rrr.....', 'rr.......'] },
   lampada: { s: 14, sombra: C.r, m: [
-    '...kkkkk...', '..kyyyyyk..', '.kyywyyyyk.', '.kywyyyyyk.', '.kyyyyyyyk.', '.kyyyyyyyk.', '..kyyyyyk..',
-    '...kyyyk...', '...kkkkk...', '...kpppk...', '...kkkkk...', '....kkk....'] },
+    '...kkkkk...', '..kwwwwwk..', '.kwwpwwwwk.', '.kwpwwwwwk.', '.kwwwwwwwk.', '.kwwwwwwwk.', '..kwwwwwk..',
+    '...kwwwk...', '...kkkkk...', '...kpppk...', '...kkkkk...', '....kkk....'] },
   microfone: { s: 14, sombra: C.r, m: [
     '....kkkk....', '...kppppk...', '...kpkkpk...', '...kppppk...', '...kpkkpk...', '...kppppk...',
     '.k..kkkk..k.', '.k........k.', '..kk....kk..', '....kkkk....', '.....kk.....', '...kkkkkk...'] },
-  estrela: { s: 15, sombra: C.k, m: [
-    '......y......', '.....yyy.....', '.....yyy.....', '....yyyyy....', 'yyyyyyyyyyyyy', '.yyyyyyyyyyy.',
-    '..yyyyyyyyy..', '...yyyyyyy...', '..yyyyyyyyy..', '..yyyy.yyyy..', '.yyy.....yyy.', '.yy.......yy.'] },
   'nota-musical': { s: 15, sombra: C.k, m: [
     '....rrrrrr', '....rrrrrr', '....r....r', '....r....r', '....r....r', '....r....r', '..rrr..rrr',
     '.rrrr.rrrr', '.rrrr.rrrr', '..rr...rr.'] },
   'camera-foto': { s: 15, sombra: C.r, m: [
     '..kkk........', '.kkkkkkkkkkk.', 'kkkkkkkkkkkkk', 'kkkkkpppkkkrk', 'kkkkpkkkpkkkk', 'kkkkpkrkpkkkk',
     'kkkkpkkkpkkkk', 'kkkkkpppkkkkk', 'kkkkkkkkkkkkk', '.kkkkkkkkkkk.'] },
+  'botao-play': { s: 15, sombra: C.k, m: [
+    'rr..........', 'rrrr........', 'rrrrrr......', 'rrrrrrrr....', 'rrrrrrrrrr..', 'rrrrrrrrrrrr',
+    'rrrrrrrrrrrr', 'rrrrrrrrrr..', 'rrrrrrrr....', 'rrrrrr......', 'rrrr........', 'rr..........'] },
   pause: { s: 15, sombra: C.r, m: [
     'kkk..kkk', 'kkk..kkk', 'kkk..kkk', 'kkk..kkk', 'kkk..kkk', 'kkk..kkk', 'kkk..kkk', 'kkk..kkk'] },
 };
-

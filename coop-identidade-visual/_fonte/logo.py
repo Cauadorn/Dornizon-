@@ -2,7 +2,8 @@
 
 O logo é o mesmo da apresentação de nomes: "CO-OP" na fonte pixelada Press Start 2P,
 com uma sombra sólida deslocada (1/15 da altura da fonte para a direita e para baixo).
-Aqui ele só ganha as cores da Mixtape.
+As letras lembram a tela do videocassete (OSD); a sombra laranja é a luz do REC.
+As assinaturas trazem a palavra AGÊNCIA: o nome é Agência CO-OP.
 
 Rodar:  python3 _fonte/logo.py
 """
@@ -21,8 +22,7 @@ PIXEL = os.path.join(FONTS, 'PressStart2P-Regular.ttf')
 GROTESK = os.path.join(FONTS, 'SpaceGrotesk[wght].ttf')
 OUT = os.path.join(ROOT, '01-logo', 'svg')
 
-ROSA, AMARELO, PAPEL, TINTA = '#FF3D6E', '#FFD23F', '#F6ECDC', '#141118'
-BRANCO, FIGURINHA = '#FFFFFF', '#FFFDF8'
+LARANJA, PRETO, GRAFITE, CINZA, BRANCO = '#FF6200', '#202020', '#2D2D2D', '#E6E6E6', '#FFFFFF'
 
 EM = 1000.0            # tamanho da fonte em unidades do SVG
 PX = EM / 8            # um "pixel" da fonte
@@ -86,86 +86,85 @@ def save(name, content):
         f.write(content)
 
 
-def descriptor_vertical(color):
-    """'ESTÚDIO CRIATIVO' em Space Grotesk, justificado na largura das letras do logo."""
-    size = EM * 0.215
-    text = 'ESTÚDIO CRIATIVO'
+KICK_SIZE = EM * 0.45          # "AGÊNCIA" em Space Grotesk SemiBold, caixa alta
+KICK_TRACK = 0.32 * KICK_SIZE  # espaçamento largo entre as letras
+KICK_GAP = PX * 2              # distância até o logo (2 pixels da letra)
+
+
+def kicker(color, x=0.0, baseline=0.0):
+    """'AGÊNCIA' alinhada à esquerda em x, com a linha de base em `baseline`."""
     var = {'wght': 600}
-    _, b0, _ = outline(GROTESK, text, size, var)
-    natural = b0[2] - b0[0]
-    tracking = (LOGO_W - natural) / (len(text) - 1)
-    cap_top = LOGO_H + SHADOW + EM * 0.24
-    baseline = cap_top - b0[1]
-    d, b, _ = outline(GROTESK, text, size, var, x=-b0[0], baseline=baseline, tracking=tracking)
+    _, b0, _ = outline(GROTESK, 'AGÊNCIA', KICK_SIZE, var, tracking=KICK_TRACK)
+    d, b, _ = outline(GROTESK, 'AGÊNCIA', KICK_SIZE, var, x=x - b0[0], baseline=baseline, tracking=KICK_TRACK)
     return f'<path d="{d}" fill="{color}"/>', b
 
 
-def descriptor_horizontal(color):
-    """barra + 'ESTÚDIO' / 'CRIATIVO' em duas linhas, na altura das letras do logo."""
-    var = {'wght': 600}
-    size = EM * 0.30
-    bar_x = LOGO_W + SHADOW + EM * 0.42
-    text_x = bar_x + EM * 0.40
-    _, b1, _ = outline(GROTESK, 'ESTÚDIO', size, var)
-    _, b2, _ = outline(GROTESK, 'CRIATIVO', size, var)
-    # 'ESTÚDIO' encosta no topo, 'CRIATIVO' na base das letras do logo
-    target = max(b1[2] - b1[0], b2[2] - b2[0])
-    tr1 = (target - (b1[2] - b1[0])) / (len('ESTÚDIO') - 1)
-    tr2 = (target - (b2[2] - b2[0])) / (len('CRIATIVO') - 1)
-    d1, bb1, _ = outline(GROTESK, 'ESTÚDIO', size, var, x=text_x - b1[0], baseline=0 - b1[1], tracking=tr1)
-    d2, bb2, _ = outline(GROTESK, 'CRIATIVO', size, var, x=text_x - b2[0], baseline=LOGO_H - b2[3], tracking=tr2)
-    bar = (f'<rect x="{bar_x:.2f}" y="0" width="{PX * 0.5:.2f}" height="{LOGO_H:.2f}" fill="{color}"/>')
-    right = max(bb1[2], bb2[2])
-    return bar + f'<path d="{d1}" fill="{color}"/><path d="{d2}" fill="{color}"/>', right
+def kicker_vertical(color):
+    """AGÊNCIA em cima do logo, alinhada à esquerda."""
+    return kicker(color, 0.0, -KICK_GAP)
+
+
+def kicker_horizontal(color):
+    """AGÊNCIA à esquerda, barra e depois o logo (o logo é deslocado para a direita)."""
+    cap_h = -outline(GROTESK, 'AGNCIA', KICK_SIZE, {'wght': 600})[1][1]   # maiúscula sem acento
+    baseline = LOGO_H / 2 + cap_h / 2
+    path, b = kicker(color, 0.0, baseline)
+    bar_x = b[2] + EM * 0.42
+    logo_x = bar_x + PX * 0.5 + EM * 0.42
+    bar = f'<rect x="{bar_x:.2f}" y="0" width="{PX * 0.5:.2f}" height="{LOGO_H:.2f}" fill="{color}"/>'
+    return path + bar, logo_x
 
 
 # versões de cor: (letras, sombra)
 SCHEMES = {
-    'principal': (ROSA, AMARELO),        # sobre tinta (fundo escuro)
-    'claro': (ROSA, TINTA),              # sobre papel, branco ou amarelo
-    'sobre-rosa': (PAPEL, TINTA),        # sobre rosa
-    'papel-e-rosa': (PAPEL, ROSA),       # alternativa sobre tinta
-    'amarelo-e-rosa': (AMARELO, ROSA),   # alternativa sobre tinta
-    'mono-tinta': (TINTA, None),
-    'mono-papel': (PAPEL, None),
+    'principal': (CINZA, LARANJA),          # sobre preto ou grafite
+    'claro': (PRETO, LARANJA),              # sobre cinza ou branco
+    'sobre-laranja': (PRETO, CINZA),        # sobre laranja
+    'laranja-e-preto': (LARANJA, PRETO),    # alternativa sobre cinza ou branco
+    'branco-e-laranja': (BRANCO, LARANJA),  # alternativa sobre foto e vídeo
+    'mono-preto': (PRETO, None),
+    'mono-cinza': (CINZA, None),
     'mono-branco': (BRANCO, None),
-    'mono-rosa': (ROSA, None),
+    'mono-laranja': (LARANJA, None),
 }
+# assinaturas e monograma: (nome, letras, sombra, cor da palavra AGÊNCIA)
+LOCKUPS = [('principal', CINZA, LARANJA, CINZA), ('claro', PRETO, LARANJA, PRETO),
+           ('sobre-laranja', PRETO, CINZA, PRETO), ('mono-preto', PRETO, None, PRETO),
+           ('mono-branco', BRANCO, None, BRANCO)]
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):          # apaga versões antigas
+        if f.endswith('.svg'):
+            os.remove(os.path.join(OUT, f))
     pad = PX * 1.5
     full_w, full_h = LOGO_W + SHADOW, LOGO_H + SHADOW
 
     for name, (fg, sh) in SCHEMES.items():
         save(f'coop-logo-{name}', svg_doc(logo_group(fg, sh), -pad, -pad, full_w + 2 * pad, full_h + 2 * pad))
 
-    lockups = [('principal', ROSA, AMARELO, PAPEL), ('claro', ROSA, TINTA, TINTA),
-               ('sobre-rosa', PAPEL, TINTA, TINTA), ('mono-tinta', TINTA, None, TINTA),
-               ('mono-branco', BRANCO, None, BRANCO)]
-    for name, fg, sh, txt in lockups:
-        desc, b = descriptor_vertical(txt)
+    for name, fg, sh, txt in LOCKUPS:
+        k, b = kicker_vertical(txt)
+        top = b[1]
         save(f'coop-assinatura-vertical-{name}',
-             svg_doc(logo_group(fg, sh) + desc, -pad, -pad, full_w + 2 * pad, b[3] + 2 * pad, 1200))
-        desc, right = descriptor_horizontal(txt)
+             svg_doc(k + logo_group(fg, sh), -pad, top - pad, full_w + 2 * pad, full_h - top + 2 * pad, 1200))
+        k, logo_x = kicker_horizontal(txt)
         save(f'coop-assinatura-horizontal-{name}',
-             svg_doc(logo_group(fg, sh) + desc, -pad, -pad, right + 2 * pad, full_h + 2 * pad, 1600))
+             svg_doc(k + logo_group(fg, sh, dx=logo_x), -pad, -pad, logo_x + full_w + 2 * pad, full_h + 2 * pad, 1600))
 
     # monograma empilhado (CO / OP) — para foto de perfil e ícones quadrados
     mono_d = MONO_D1 + ' ' + MONO_D2
     mw = max(MONO_B1[2], MONO_B2[2]) + SHADOW
     mh = MONO_B2[3] + SHADOW
-    for name, (fg, sh) in [('principal', (ROSA, AMARELO)), ('claro', (ROSA, TINTA)),
-                           ('sobre-rosa', (PAPEL, TINTA)), ('mono-tinta', (TINTA, None)),
-                           ('mono-branco', (BRANCO, None))]:
+    for name, fg, sh, _ in LOCKUPS:
         save(f'coop-monograma-{name}', svg_doc(logo_group(fg, sh, d=mono_d), -pad, -pad, mw + 2 * pad, mh + 2 * pad, 800))
 
     data = {
         'logo': {'d': LOGO_D, 'w': LOGO_W, 'h': LOGO_H},
         'mono': {'d': mono_d, 'w': mw - SHADOW, 'h': mh - SHADOW},
         'px': PX, 'shadow': SHADOW, 'em': EM,
-        'colors': {'rosa': ROSA, 'amarelo': AMARELO, 'papel': PAPEL, 'tinta': TINTA, 'figurinha': FIGURINHA},
+        'colors': {'laranja': LARANJA, 'preto': PRETO, 'grafite': GRAFITE, 'cinza': CINZA, 'branco': BRANCO},
     }
     with open(os.path.join(ROOT, '_fonte', 'logo-parts.js'), 'w') as f:
         f.write('// gerado por logo.py\nwindow.COOP = ' + json.dumps(data) + ';\n')

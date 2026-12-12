@@ -1,11 +1,11 @@
 CO-OP · paleta
 
 cor           HEX       RGB             CMYK (aproximado)
-Rosa REC      #FF3D6E   255 61 110      0 76 57 0
-Amarelo Fita  #FFD23F   255 210 63      0 18 75 0
-Papel         #F6ECDC   246 236 220     0 4 11 4
-Tinta         #141118   20 17 24        17 29 0 91
-Figurinha     #FFFDF8   255 253 248     0 1 3 0
+Laranja REC   #FF6200   255 98 0        0 62 100 0
+Preto         #202020   32 32 32        0 0 0 87
+Grafite       #2D2D2D   45 45 45        0 0 0 82
+Cinza         #E6E6E6   230 230 230     0 0 0 10
+Branco        #FFFFFF   255 255 255     0 0 0 0
 
-Proporção de uso: tinta 30%, papel 25%, rosa 25%, amarelo 15%, figurinha 5%.
+Proporção de uso: preto 40%, cinza 25%, grafite 15%, laranja 15%, branco 5%.
 CMYK aproximado: peçam prova de cor na gráfica antes de imprimir.

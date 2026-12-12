@@ -2,40 +2,39 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>CO-OP · tarjas de nome (arte)</title>
+<title>Agência CO-OP · tarjas de nome (arte)</title>
 <link rel="stylesheet" href="brand.css">
 <style>
   body { background: transparent; width: 2400px; }
   #mesa { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; align-items: flex-start; }
   .st { padding: 24px; display: inline-flex; }
-  .degrau { --n: 8px; clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n),
-            100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%,
-            var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n)); }
   .tarja { display: flex; flex-direction: column; align-items: flex-start; }
-  .nome-wrap { filter: drop-shadow(7px 7px 0 var(--sombra)); }
-  .nome { font-family: var(--grotesk); font-weight: 700; font-size: 58px; letter-spacing: -0.02em; line-height: 1;
-          padding: 20px 32px 22px; background: var(--fundo); color: var(--cor); min-height: 100px; display: flex; align-items: center; }
-  .cargo-wrap { margin: -10px 0 0 28px; filter: drop-shadow(5px 5px 0 var(--sombra2)); }
-  .cargo { font-family: var(--pixel); font-size: 20px; line-height: 1; padding: 15px 18px 14px; background: var(--fundo2); color: var(--cor2);
-           display: flex; align-items: center; gap: 12px; min-height: 50px; }
+  /* nome em Space Grotesk; a faixa da esquerda é a mesma da etiqueta de fita VHS */
+  .nome { position: relative; font-family: var(--grotesk); font-weight: 700; font-size: 58px; letter-spacing: -0.025em; line-height: 1;
+          padding: 21px 34px 23px 52px; background: var(--fundo); color: var(--cor); min-height: 104px; display: flex; align-items: center;
+          border-radius: 8px; white-space: nowrap; }
+  .nome::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: var(--faixa); border-radius: 8px 0 0 8px; }
+  /* cargo nas letras de tela (OSD) */
+  .cargo { margin: -8px 0 0 30px; font-family: var(--pixel); font-size: 20px; line-height: 1; padding: 15px 18px 14px; background: var(--fundo2);
+           color: var(--cor2); display: flex; align-items: center; gap: 12px; min-height: 50px; border-radius: 6px; white-space: nowrap; }
   .cargo .ac { color: var(--acento); }
 </style>
 </head>
 <body>
 <div id="mesa"></div>
 <script>
-const T = '#141118', R = '#FF3D6E', Y = '#FFD23F', P = '#F6ECDC';
+const K = '#202020', P = '#E6E6E6', O = '#FF6200';
 const ESTILOS = {
-  rosa:    { fundo: R, cor: T, sombra: T, fundo2: T, cor2: P, sombra2: Y, acento: Y },
-  amarelo: { fundo: Y, cor: T, sombra: T, fundo2: R, cor2: T, sombra2: T, acento: P },
-  tinta:   { fundo: T, cor: P, sombra: R, fundo2: Y, cor2: T, sombra2: T, acento: R },
+  laranja: { fundo: O, cor: K, faixa: K, fundo2: K, cor2: P, acento: O },
+  preto:   { fundo: K, cor: P, faixa: O, fundo2: O, cor2: K, acento: K },
+  cinza:   { fundo: P, cor: K, faixa: O, fundo2: K, cor2: P, acento: O },
 };
 const TAM = { curta: [470, 300], media: [680, 420], longa: [900, 540] };
 const vars = e => Object.entries(e).map(([k, v]) => `--${k}:${v}`).join(';');
 const tarja = (nome, cargo, e, w1, w2) => `
   <div class="tarja" style="${vars(e)}">
-    <div class="nome-wrap"><div class="nome degrau" style="${w1 ? `width:${w1}px` : ''}">${nome}</div></div>
-    <div class="cargo-wrap"><div class="cargo degrau" style="${w2 ? `width:${w2}px` : ''}">${cargo !== null ? `<span class="ac">▶</span><span>${cargo}</span>` : ''}</div></div>
+    <div class="nome" style="${w1 ? `width:${w1}px` : ''}">${nome}</div>
+    <div class="cargo" style="${w2 ? `width:${w2}px` : ''}">${cargo !== null ? `<span class="ac">●</span><span>${cargo}</span>` : ''}</div>
   </div>`;
 const F = [];
 for (const [cor, e] of Object.entries(ESTILOS)) {
@@ -43,7 +42,7 @@ for (const [cor, e] of Object.entries(ESTILOS)) {
   for (const [t, [w1, w2]] of Object.entries(TAM)) F.push([`tarja-em-branco-${cor}-${t}`, tarja('', null, e, w1, w2)]);
 }
 document.getElementById('mesa').innerHTML = F.map(([n, h], i) =>
-  `<div class="st" data-out="${n}" data-pasta="" data-borda="14" data-rot="${[-2, -1.5, 1.5, -1][i % 4]}">${h}</div>`).join('');
+  `<div class="st" data-out="${n}" data-pasta="" data-borda="14" data-rot="${[-1.5, -1, 1, -0.5][i % 4]}">${h}</div>`).join('');
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* CO-OP · estúdio criativo — base visual compartilhada pelas páginas de produção */
+/* Agência CO-OP — base visual compartilhada pelas páginas de produção */
 @font-face {
   /* Press Start 2P ajustada para o português (ver fonte_pixel.py) */
   font-family: 'CO-OP Pixel';
@@ -15,31 +15,34 @@
 }
 
 :root {
-  --rosa: #FF3D6E;
-  --amarelo: #FFD23F;
-  --papel: #F6ECDC;
-  --tinta: #141118;
-  --figurinha: #FFFDF8;
+  /* paleta: laranja do REC, preto e grafite dos equipamentos, cinza e branco do papel */
+  --laranja: #FF6200;
+  --preto: #202020;
+  --grafite: #2D2D2D;
+  --cinza: #E6E6E6;
+  --branco: #FFFFFF;
   --pixel: 'CO-OP Pixel', monospace;
   --grotesk: 'Space Grotesk', sans-serif;
   --mao: 'Permanent Marker', cursive;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--grotesk); color: var(--tinta); -webkit-font-smoothing: antialiased;
+body { font-family: var(--grotesk); color: var(--preto); -webkit-font-smoothing: antialiased;
        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-/* logo e títulos pixelados: sombra sólida deslocada de 1/15 do tamanho da fonte */
+/* logo e letras de tela (OSD): pixel com sombra sólida deslocada de 1/15 do tamanho da fonte */
 .px { font-family: var(--pixel); font-weight: 400; line-height: 1.1; text-transform: uppercase; }
-.px-sombra-amarela { text-shadow: .0667em .0667em 0 var(--amarelo); }
-.px-sombra-tinta { text-shadow: .0667em .0667em 0 var(--tinta); }
-.px-sombra-rosa { text-shadow: .0667em .0667em 0 var(--rosa); }
+.px-sombra-laranja { text-shadow: .0667em .0667em 0 var(--laranja); }
+.px-sombra-preta { text-shadow: .0667em .0667em 0 var(--preto); }
 
-.titulo { font-family: var(--grotesk); font-weight: 700; letter-spacing: -0.025em; line-height: 1.0; }
+.titulo { font-family: var(--grotesk); font-weight: 700; letter-spacing: -0.04em; line-height: .92; }
 .mao { font-family: var(--mao); font-weight: 400; }
 .grao { position: absolute; inset: 0; background: url('textura-grao.png'); background-size: 512px 512px; pointer-events: none; }
 
-.bg-rosa { background-color: var(--rosa); }
-.bg-amarelo { background-color: var(--amarelo); }
-.bg-papel { background-color: var(--papel); }
-.bg-tinta { background-color: var(--tinta); color: var(--papel); }
+/* tela de tubo: linhas de varredura, cantos escuros e reflexo do vidro */
+.scan { position: absolute; inset: 0; pointer-events: none;
+        background: repeating-linear-gradient(180deg, rgba(0,0,0,.22) 0 2px, rgba(0,0,0,0) 2px 5px); }
+.vinheta-crt { position: absolute; inset: 0; pointer-events: none;
+               background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+.reflexo { position: absolute; inset: 0; pointer-events: none;
+           background: linear-gradient(160deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 28%, rgba(255,255,255,0) 42%); }

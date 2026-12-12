@@ -55,7 +55,7 @@ def cena(w, h, seed, saida):
     d.polygon([(cx - r * 1.4, topo + r * 2.5), (cx + r * 1.4, topo + r * 2.5), (cx, topo + r * 2.2)], fill=255)
     sil = sil.filter(ImageFilter.GaussianBlur(s * 0.006))
     m = np.asarray(sil).astype(np.float32)[..., None] / 255
-    corpo = np.array([30, 26, 34], np.float32)
+    corpo = np.array([30, 30, 32], np.float32)
     img = img * (1 - m * 0.9) + corpo * (m * 0.9)
     # luz de recorte na borda esquerda da silhueta
     borda = np.asarray(sil.filter(ImageFilter.GaussianBlur(s * 0.004))).astype(np.float32) / 255
@@ -113,7 +113,7 @@ def quadros():
     vin = os.path.join(RAIZ, '03-video', 'vinhetas')
     d = os.path.join(BB, 'vinheta')
     os.makedirs(d, exist_ok=True)
-    tempos = {'abertura': [0.45, 0.95, 1.35, 2.6], 'encerramento': [0.7, 1.3, 2.1, 3.6]}
+    tempos = {'abertura': [0.1, 0.5, 1.65, 3.0], 'encerramento': [1.0, 2.5, 3.5, 4.7]}
     for tipo, ts in tempos.items():
         for fmt in ('16x9', '9x16'):
             for i, t in enumerate(ts):

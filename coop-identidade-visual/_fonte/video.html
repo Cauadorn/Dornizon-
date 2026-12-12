@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>CO-OP · sobreposições de vídeo</title>
+<title>Agência CO-OP · sobreposições de vídeo</title>
 <link rel="stylesheet" href="brand.css">
 <style>
   body { background: transparent; }
@@ -11,32 +11,32 @@
   .v { width: 1080px; height: 1920px; }
   .fig { position: absolute; }
   /* visor de câmera */
-  .osd { position: absolute; font-family: var(--pixel); color: var(--papel); text-shadow: 4px 4px 0 var(--tinta); line-height: 1; }
-  .canto { position: absolute; width: 90px; height: 90px; border: 0 solid var(--papel); filter: drop-shadow(4px 4px 0 var(--tinta)); }
+  .osd { position: absolute; font-family: var(--pixel); color: var(--cinza); text-shadow: 4px 4px 0 var(--preto); line-height: 1; }
+  .canto { position: absolute; width: 90px; height: 90px; border: 0 solid var(--cinza); filter: drop-shadow(4px 4px 0 var(--preto)); }
   .canto.tl { border-top-width: 10px; border-left-width: 10px; }
   .canto.tr { border-top-width: 10px; border-right-width: 10px; }
   .canto.bl { border-bottom-width: 10px; border-left-width: 10px; }
   .canto.br { border-bottom-width: 10px; border-right-width: 10px; }
   .mira { position: absolute; width: 60px; height: 60px; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: .75; }
-  .mira::before, .mira::after { content: ''; position: absolute; background: var(--papel); box-shadow: 3px 3px 0 var(--tinta); }
+  .mira::before, .mira::after { content: ''; position: absolute; background: var(--cinza); box-shadow: 3px 3px 0 var(--preto); }
   .mira::before { left: 26px; top: 0; width: 8px; height: 60px; }
   .mira::after { top: 26px; left: 0; height: 8px; width: 60px; }
   .bateria { display: inline-block; vertical-align: middle; }
   /* guias de área segura */
-  .guia { position: absolute; border: 4px dashed rgba(255,61,110,.9); }
-  .guia span, .zona span { position: absolute; font: 600 22px var(--grotesk); color: #fff; background: rgba(20,17,24,.75); padding: 6px 10px; }
-  .zona { position: absolute; background: rgba(255,61,110,.28); }
+  .guia { position: absolute; border: 4px dashed rgba(255,98,0,.95); }
+  .guia span, .zona span { position: absolute; font: 600 22px var(--grotesk); color: #fff; background: rgba(32,32,32,.8); padding: 6px 10px; }
+  .zona { position: absolute; background: rgba(255,98,0,.26); }
 </style>
 </head>
 <body>
 <div id="paginas"></div>
 <script>
-const T = '#141118', R = '#FF3D6E', Y = '#FFD23F', P = '#F6ECDC';
+const T = '#202020', R = '#FF6200', P = '#E6E6E6', W = '#FFFFFF';
 const fig = (src, css) => `<img class="fig" data-esc="3" src="${src}" style="${css}">`;
 const recDot = s => `<svg width="${6*s}" height="${6*s}" viewBox="0 0 6 6" shape-rendering="crispEdges" style="vertical-align:middle;filter:drop-shadow(4px 4px 0 ${T})"><path d="M1 0h4v1h1v4h-1v1h-4v-1h-1v-4h1z" fill="${R}"/></svg>`;
 const bateria = s => `<svg class="bateria" width="${14*s}" height="${7*s}" viewBox="0 0 14 7" shape-rendering="crispEdges" style="filter:drop-shadow(4px 4px 0 ${T})">
-  <path d="M0 0h12v2h2v3h-2v2h-12z M1 1v5h10v-5z" fill="${P}" fill-rule="evenodd"/><rect x="2" y="2" width="2" height="3" fill="${Y}"/><rect x="5" y="2" width="2" height="3" fill="${Y}"/><rect x="8" y="2" width="2" height="3" fill="${Y}"/></svg>`;
-const logoMini = w => `<img src="../01-logo/svg/coop-logo-principal.svg" style="width:${w}px;vertical-align:middle">`;
+  <path d="M0 0h12v2h2v3h-2v2h-12z M1 1v5h10v-5z" fill="${P}" fill-rule="evenodd"/><rect x="2" y="2" width="2" height="3" fill="${P}"/><rect x="5" y="2" width="2" height="3" fill="${P}"/><rect x="8" y="2" width="2" height="3" fill="${R}"/></svg>`;
+const logoMini = w => `<img src="../01-logo/svg/coop-logo-principal.svg" style="width:${w}px;vertical-align:middle;filter:drop-shadow(4px 4px 0 ${T})">`;
 
 function visor(w, h, m, esc) {
   const fs = 34 * esc;
@@ -46,13 +46,13 @@ function visor(w, h, m, esc) {
   <div class="osd" style="left:${m + 40}px;top:${m + 40}px;font-size:${fs}px;display:flex;align-items:center;gap:${16 * esc}px">${recDot(6 * esc)}<span>REC</span></div>
   <div class="osd" style="right:${m + 40}px;top:${m + 40}px;font-size:${fs}px;display:flex;align-items:center;gap:${24 * esc}px">${logoMini(190 * esc)}${bateria(5 * esc)}</div>
   <div class="osd" style="left:${m + 40}px;bottom:${m + 40}px;font-size:${fs * .85}px">00:00:00:00</div>
-  <div class="osd" style="right:${m + 40}px;bottom:${m + 40}px;font-size:${fs * .85}px"><span style="color:${Y}">▶</span> PLAY</div>
+  <div class="osd" style="right:${m + 40}px;bottom:${m + 40}px;font-size:${fs * .85}px"><span style="color:${R}">▶</span> PLAY</div>
   <div class="mira"></div>`;
 }
 
 const P_ = [];
 // tarjas posicionadas na área segura
-for (const cor of ['rosa', 'amarelo', 'tinta']) {
+for (const cor of ['laranja', 'preto', 'cinza']) {
   P_.push(['h', `tarja-16x9-${cor}`, fig(`../03-video/tarjas/soltas/tarja-exemplo-${cor}.png`, 'left:96px;bottom:96px')]);
   P_.push(['v', `tarja-9x16-${cor}`, fig(`../03-video/tarjas/soltas/tarja-exemplo-${cor}.png`, 'left:56px;bottom:520px')]);
 }
@@ -65,12 +65,12 @@ P_.push(['v', 'marca-dagua-9x16', `<img src="../01-logo/svg/coop-logo-mono-branc
 // guias de área segura (uso interno na edição)
 P_.push(['h', 'guia-area-segura-16x9', `
   <div class="guia" style="left:96px;top:54px;right:96px;bottom:54px"><span style="left:10px;top:10px">área de ação (95%)</span></div>
-  <div class="guia" style="left:192px;top:108px;right:192px;bottom:108px;border-color:rgba(255,210,63,.95)"><span style="left:10px;top:10px">área segura para texto (90%)</span></div>`]);
+  <div class="guia" style="left:192px;top:108px;right:192px;bottom:108px;border-color:rgba(255,255,255,.95)"><span style="left:10px;top:10px">área segura para texto (90%)</span></div>`]);
 P_.push(['v', 'guia-area-segura-9x16', `
   <div class="zona" style="left:0;right:0;top:0;height:220px"><span style="left:20px;bottom:16px">topo: interface do app (aprox.)</span></div>
   <div class="zona" style="left:0;right:0;bottom:0;height:440px"><span style="left:20px;top:16px">legenda, perfil e música (aprox.)</span></div>
   <div class="zona" style="right:0;top:220px;bottom:440px;width:150px"><span style="right:10px;top:16px;writing-mode:vertical-rl">botões</span></div>
-  <div class="guia" style="left:56px;top:240px;right:170px;bottom:460px;border-color:rgba(255,210,63,.95)"><span style="left:10px;top:10px">área livre para texto e figurinhas</span></div>`]);
+  <div class="guia" style="left:56px;top:240px;right:170px;bottom:460px;border-color:rgba(255,255,255,.95)"><span style="left:10px;top:10px">área livre para texto e figurinhas</span></div>`]);
 
 document.getElementById('paginas').innerHTML = P_.map(([f, n, h]) => `<div class="pagina ${f}" data-out="${n}" data-transparente="1">${h}</div>`).join('');
 // figurinhas foram exportadas em 3x: exibe no tamanho de desenho (1x) para o quadro 1080p

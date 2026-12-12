@@ -14,8 +14,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageFilter
 
-TINTA = (20, 17, 24)
-PAPEL_FIG = (255, 253, 248)
+TINTA = (32, 32, 32)      # preto da marca (sombra)
+PAPEL_FIG = (255, 255, 255)  # branco (papel da figurinha)
 ESCALA = 3  # as artes cruas são renderizadas em 3x
 
 

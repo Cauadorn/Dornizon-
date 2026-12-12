@@ -10,12 +10,14 @@ DEST = os.path.join(os.path.dirname(AQUI), '02-cores-e-fontes')
 FONTES = os.path.join(DEST, 'fontes')
 
 CORES = [  # nome, hex, cmyk aproximado
-    ('Rosa REC', '#FF3D6E', (0, 76, 57, 0)),
-    ('Amarelo Fita', '#FFD23F', (0, 18, 75, 0)),
-    ('Papel', '#F6ECDC', (0, 4, 11, 4)),
-    ('Tinta', '#141118', (17, 29, 0, 91)),
-    ('Figurinha', '#FFFDF8', (0, 1, 3, 0)),
+    ('Laranja REC', '#FF6200', (0, 62, 100, 0)),
+    ('Preto', '#202020', (0, 0, 0, 87)),
+    ('Grafite', '#2D2D2D', (0, 0, 0, 82)),
+    ('Cinza', '#E6E6E6', (0, 0, 0, 10)),
+    ('Branco', '#FFFFFF', (0, 0, 0, 0)),
 ]
+PRETO, CINZA = '#202020', '#E6E6E6'
+ESCURAS = ('#202020', '#2D2D2D')
 
 
 def rgb(h):
@@ -43,14 +45,14 @@ def txt(caminho):
     for nome, h, c in CORES:
         r, g, b = rgb(h)
         linhas.append(f"{nome:<14}{h:<10}{f'{r} {g} {b}':<16}{' '.join(map(str, c))}")
-    linhas += ['', 'Proporção de uso: tinta 30%, papel 25%, rosa 25%, amarelo 15%, figurinha 5%.',
+    linhas += ['', 'Proporção de uso: preto 40%, cinza 25%, grafite 15%, laranja 15%, branco 5%.',
                'CMYK aproximado: peçam prova de cor na gráfica antes de imprimir.']
     open(caminho, 'w', encoding='utf-8').write('\n'.join(linhas) + '\n')
 
 
 def png(caminho):
     W, H = 2000, 900
-    im = Image.new('RGB', (W, H), rgb('#F6ECDC'))
+    im = Image.new('RGB', (W, H), rgb(CINZA))
     d = ImageDraw.Draw(im)
     pixel = ImageFont.truetype(os.path.join(FONTES, 'COOPPixel-Regular.ttf'), 24)
     grot = ImageFont.truetype(os.path.join(FONTES, 'SpaceGrotesk[wght].ttf'), 46)
@@ -60,9 +62,9 @@ def png(caminho):
     larg = (W - 120 - 4 * 30) // 5
     for i, (nome, h, c) in enumerate(CORES):
         x = 60 + i * (larg + 30)
-        tinta = rgb('#141118')
-        d.rectangle([x, 60, x + larg, H - 60], fill=rgb(h), outline=tinta if h in ('#FFFDF8', '#F6ECDC') else None, width=4)
-        cor_txt = rgb('#F6ECDC') if h == '#141118' else tinta
+        preto = rgb(PRETO)
+        d.rectangle([x, 60, x + larg, H - 60], fill=rgb(h), outline=preto if h in ('#FFFFFF', CINZA) else None, width=4)
+        cor_txt = rgb(CINZA) if h in ESCURAS else preto
         d.text((x + 30, 100), nome.upper(), font=pixel, fill=cor_txt)
         d.text((x + 30, H - 300), h, font=grot, fill=cor_txt)
         r, g, b = rgb(h)
