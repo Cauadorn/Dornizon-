@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CO-OP · vinheta</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  html, body { margin: 0; overflow: hidden; background: var(--tinta); }
+  #quadro { position: relative; overflow: hidden; background: var(--tinta); }
+  .grao { opacity: .55; }
+  .canto { position: absolute; width: 90px; height: 90px; border: 0 solid var(--papel); animation: entraCanto .35s cubic-bezier(.2,.9,.3,1.3) both; }
+  .canto.tl { border-top-width: 10px; border-left-width: 10px; }
+  .canto.tr { border-top-width: 10px; border-right-width: 10px; }
+  .canto.bl { border-bottom-width: 10px; border-left-width: 10px; }
+  .canto.br { border-bottom-width: 10px; border-right-width: 10px; }
+  @keyframes entraCanto { from { opacity: 0; transform: scale(1.6); } to { opacity: 1; transform: scale(1); } }
+  .osd { position: absolute; font-family: var(--pixel); color: var(--papel); line-height: 1; display: flex; align-items: center; gap: 16px; animation: aparece .2s steps(2) both; }
+  @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+  .logo { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--pixel); color: var(--rosa);
+          text-shadow: .0667em .0667em 0 var(--amarelo); white-space: nowrap; line-height: 1; }
+  .logo span { display: inline-block; animation: letra .42s cubic-bezier(.2,.9,.3,1.5) both; }
+  @keyframes letra { 0% { opacity: 0; transform: translateY(40%) scale(.3); } 60% { opacity: 1; transform: translateY(-8%) scale(1.12); } 100% { opacity: 1; transform: none; } }
+  .desc { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--grotesk); font-weight: 600; color: var(--papel);
+          letter-spacing: .5em; white-space: nowrap; animation: sobe .5s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes sobe { from { opacity: 0; transform: translate(-50%, 60%); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .fig { position: absolute; animation: pula .5s cubic-bezier(.2,.9,.3,1.6) both; }
+  .fig img { display: block; width: 100%; animation: flutua 2.4s ease-in-out infinite alternate; }
+  @keyframes pula { from { opacity: 0; transform: scale(.2) rotate(-25deg); } to { opacity: 1; transform: none; } }
+  @keyframes flutua { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-6%) rotate(3deg); } }
+  .frase { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--pixel); color: var(--papel);
+           text-shadow: .0667em .0667em 0 var(--rosa); white-space: nowrap; line-height: 1.25; text-align: center; }
+  .frase span { opacity: 0; animation: aparece .01s linear both; }
+  .assin { position: absolute; left: 50%; transform: translateX(-50%); animation: pop .5s cubic-bezier(.2,.9,.3,1.4) both; }
+  @keyframes pop { from { opacity: 0; transform: translateX(-50%) scale(.4); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+</style>
+</head>
+<body>
+<div id="quadro"><div class="grao"></div></div>
+<script>
+const q = new URLSearchParams(location.search);
+const FORMATO = q.get('f') || 'h';          // h = 16:9, v = 9:16
+const TIPO = q.get('t') || 'abertura';      // abertura | encerramento
+const W = FORMATO === 'h' ? 1920 : 1080, H = FORMATO === 'h' ? 1080 : 1920;
+const quadro = document.getElementById('quadro');
+quadro.style.width = W + 'px'; quadro.style.height = H + 'px';
+const FIG = '../03-video/figurinhas/';
+const add = html => quadro.insertAdjacentHTML('beforeend', html);
+const m = FORMATO === 'h' ? 56 : 48;
+
+// visor de câmera (cantos + REC + timecode)
+add(`<div class="canto tl" style="left:${m}px;top:${m}px;transform-origin:0 0"></div>
+     <div class="canto tr" style="right:${m}px;top:${m}px;transform-origin:100% 0"></div>
+     <div class="canto bl" style="left:${m}px;bottom:${m}px;transform-origin:0 100%"></div>
+     <div class="canto br" style="right:${m}px;bottom:${m}px;transform-origin:100% 100%"></div>
+     <div class="osd" style="left:${m + 40}px;top:${m + 40}px;font-size:32px;animation-delay:.15s">
+        <svg id="rec" width="34" height="34" viewBox="0 0 6 6" shape-rendering="crispEdges"><path d="M1 0h4v1h1v4h-1v1h-4v-1h-1v-4h1z" fill="#FF3D6E"/></svg><span>REC</span></div>
+     <div class="osd" id="tc" style="left:${m + 40}px;bottom:${m + 40}px;font-size:28px;animation-delay:.2s">00:00:00:00</div>
+     <div class="osd" style="right:${m + 40}px;bottom:${m + 40}px;font-size:28px;animation-delay:.25s"><span style="color:#FFD23F">▶</span>PLAY</div>`);
+
+const fig = (nome, x, y, w, atraso) => add(`<div class="fig" style="left:${x}px;top:${y}px;width:${w}px;animation-delay:${atraso}s"><img src="${FIG}${nome}.png" style="animation-delay:-${atraso * 1.7}s"></div>`);
+
+if (TIPO === 'abertura') {
+  const fs = FORMATO === 'h' ? 190 : 150;
+  const topo = FORMATO === 'h' ? 400 : 820;
+  add(`<div class="logo" style="font-size:${fs}px;top:${topo}px">${[...'CO-OP'].map((c, i) => `<span style="animation-delay:${0.35 + i * 0.13}s">${c}</span>`).join('')}</div>`);
+  add(`<div class="desc" style="font-size:${FORMATO === 'h' ? 38 : 34}px;top:${topo + fs + 70}px;animation-delay:1.15s">ESTÚDIO CRIATIVO</div>`);
+  if (FORMATO === 'h') {
+    fig('icones/coracao', 280, 150, 220, 1.0); fig('icones/estrela', 1420, 140, 220, 1.1);
+    fig('icones/camera', 230, 690, 260, 1.2); fig('icones/cassete', 1390, 700, 280, 1.3); fig('icones/botao-play', 870, 110, 180, 1.4);
+  } else {
+    fig('icones/coracao', 120, 430, 190, 1.0); fig('icones/estrela', 760, 380, 190, 1.1);
+    fig('icones/camera', 110, 1300, 230, 1.2); fig('icones/cassete', 700, 1330, 250, 1.3); fig('icones/botao-play', 440, 560, 170, 1.4);
+  }
+} else {
+  const fs = FORMATO === 'h' ? 74 : 60;
+  const linhas = FORMATO === 'h' ? ['NINGUÉM ZERA', 'SOZINHO.'] : ['NINGUÉM', 'ZERA', 'SOZINHO.'];
+  const topo = FORMATO === 'h' ? 210 : 470;
+  let k = 0;
+  const html = linhas.map(l => [...l].map(c => `<span style="animation-delay:${0.25 + (k++) * 0.045}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('')).join('<br>');
+  add(`<div class="frase" style="font-size:${fs}px;top:${topo}px">${html}</div>`);
+  const assTop = FORMATO === 'h' ? 520 : 1000, assW = FORMATO === 'h' ? 760 : 820;
+  add(`<div class="assin" style="top:${assTop}px;width:${assW}px;animation-delay:1.45s"><img src="../01-logo/svg/coop-assinatura-vertical-principal.svg" style="width:100%;display:block"></div>`);
+  if (FORMATO === 'h') { fig('chamadas/bora-criar-junto', 230, 800, 470, 2.0); fig('chamadas/segue-a-gente', 1230, 790, 440, 2.15); fig('icones/coracao', 1560, 230, 150, 2.3); }
+  else { fig('chamadas/bora-criar-junto', 90, 1450, 560, 2.0); fig('chamadas/segue-a-gente', 470, 1600, 520, 2.15); fig('icones/coracao', 820, 300, 170, 2.3); }
+}
+
+// controle de tempo para a captura quadro a quadro
+window.irPara = (t) => {
+  document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+  const fr = Math.floor(t * 30), s = Math.floor(t);
+  document.getElementById('tc').textContent = `00:00:${String(s).padStart(2, '0')}:${String(fr % 30).padStart(2, '0')}`;
+  document.getElementById('rec').style.visibility = (Math.floor(t / 0.5) % 2 === 0) ? 'visible' : 'hidden';
+};
+</script>
+</body>
+</html>

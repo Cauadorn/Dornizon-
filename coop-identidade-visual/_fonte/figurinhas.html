@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CO-OP · arte das figurinhas</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { background: transparent; width: 2400px; }
+  #mesa { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 30px; padding: 30px; }
+  /* cada figurinha fica dentro de uma .st com folga para a sombra não ser cortada */
+  .st { padding: 24px; display: inline-flex; }
+
+  /* caixa pixel (vem das caixas "P1 / P2" da apresentação), cantos em degrau */
+  .caixa { --b: 7px; --n: 7px; display: inline-flex; align-items: center; gap: .55em;
+           font-family: var(--pixel); font-size: 30px; line-height: 1; padding: 22px 26px 20px;
+           border: var(--b) solid var(--borda); background: var(--fundo); color: var(--cor);
+           clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n),
+                              100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%,
+                              var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n)); }
+  .sombra-tinta { filter: drop-shadow(7px 7px 0 var(--tinta)); }
+  .sombra-rosa { filter: drop-shadow(7px 7px 0 var(--rosa)); }
+  .sombra-amarela { filter: drop-shadow(7px 7px 0 var(--amarelo)); }
+  .caixa .ac { color: var(--acento); }
+
+  /* etiqueta de chamada em Space Grotesk */
+  .tag { --n: 7px; display: inline-flex; align-items: center; gap: .5em; font-family: var(--grotesk); font-weight: 700;
+         font-size: 40px; letter-spacing: .01em; line-height: 1; padding: 20px 28px 20px; background: var(--fundo); color: var(--cor);
+         text-transform: uppercase;
+         clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n),
+                            100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%,
+                            var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n)); }
+  .tag .g { font-family: var(--pixel); font-size: .7em; color: var(--acento); }
+
+  /* letreiro pixel com a sombra do logo */
+  .letreiro { font-family: var(--pixel); font-size: 120px; line-height: 1; color: var(--cor); text-shadow: .0667em .0667em 0 var(--sombra); padding: 4px 10px 12px 4px; }
+
+  /* nota escrita à mão em pedaço de papel rasgado */
+  .nota { font-family: var(--mao); font-size: 44px; line-height: 1.05; padding: 26px 34px 30px; background: var(--fundo); color: var(--cor); }
+
+  /* fita crepe */
+  .fita { width: 300px; height: 74px; background: var(--fundo); opacity: .9; }
+  .fita.listras { background: repeating-linear-gradient(90deg, var(--fundo) 0 18px, var(--fundo2) 18px 36px); }
+</style>
+</head>
+<body>
+<div id="mesa"></div>
+<script src="pixel-icones.js"></script>
+<script>
+/* lista de figurinhas: [arquivo, pasta, borda(px), rotação(graus), html] */
+const F = [];
+const caixa = (nome, html, fundo, borda, cor, acento, sombra = 'sombra-tinta', rot = 0) =>
+  F.push([nome, 'etiquetas', 16, rot, `<div class="${sombra}"><div class="caixa" style="--fundo:${fundo};--borda:${borda};--cor:${cor};--acento:${acento}">${html}</div></div>`]);
+const tag = (nome, txt, g, fundo, cor, acento, sombra = 'sombra-tinta', rot = 0) =>
+  F.push([nome, 'chamadas', 16, rot, `<div class="${sombra}"><div class="tag" style="--fundo:${fundo};--cor:${cor};--acento:${acento}">${txt}${g ? `<span class="g">${g}</span>` : ''}</div></div>`]);
+const T = C.k, R = C.r, Y = C.y, P = C.p;
+
+// etiquetas pixel (caixas da apresentação)
+caixa('rec', `${recDot()}<span>REC</span>`, T, R, P, R, 'sombra-rosa', -3);
+caixa('play', `<span class="ac">▶</span><span>PLAY</span>`, T, Y, P, Y, 'sombra-amarela', 2);
+caixa('antes', `<span>ANTES</span>`, P, T, T, R, 'sombra-tinta', -2);
+caixa('depois', `<span>DEPOIS</span>`, R, T, T, T, 'sombra-tinta', 2);
+caixa('bastidores', `${recDot()}<span>BASTIDORES</span>`, Y, T, T, R, 'sombra-tinta', -3);
+caixa('parte-1', `<span>PARTE 1</span>`, Y, T, T, T, 'sombra-tinta', -2);
+caixa('parte-2', `<span>PARTE 2</span>`, Y, T, T, T, 'sombra-tinta', 2);
+caixa('parte-3', `<span>PARTE 3</span>`, Y, T, T, T, 'sombra-tinta', -1);
+caixa('take-01', `<span>TAKE 01</span>`, P, T, T, R, 'sombra-rosa', 3);
+caixa('acao', `<span>AÇÃO!</span>`, R, T, T, T, 'sombra-tinta', -4);
+caixa('corta', `<span>CORTA!</span>`, T, R, R, R, 'sombra-rosa', 3);
+caixa('novo', `<span class="ac">★</span><span>NOVO!</span>`, Y, T, T, R, 'sombra-tinta', -5);
+caixa('fim', `<span>FIM</span>`, T, P, P, P, 'sombra-rosa', 2);
+caixa('em-breve', `<span>EM BREVE</span>`, T, Y, Y, Y, 'sombra-rosa', -2);
+caixa('spoiler', `<span>SPOILER!</span>`, R, T, P, T, 'sombra-tinta', 4);
+caixa('plot-twist', `<span>PLOT TWIST</span>`, T, R, P, R, 'sombra-amarela', -3);
+caixa('continua', `<span>CONTINUA...</span>`, P, T, T, T, 'sombra-rosa', 2);
+caixa('dica', `<span class="ac">★</span><span>DICA</span>`, P, T, T, R, 'sombra-tinta', -3);
+caixa('sim', `<span>SIM</span>`, Y, T, T, T, 'sombra-tinta', -4);
+caixa('nao', `<span>NÃO</span>`, R, T, T, T, 'sombra-tinta', 4);
+caixa('lancamento', `<span class="ac">♥</span><span>LANÇAMENTO</span>`, R, T, T, P, 'sombra-tinta', -2);
+caixa('agenda-aberta', `<span class="ac">▶</span><span>AGENDA ABERTA</span>`, T, R, P, R, 'sombra-amarela', 2);
+caixa('da-o-play', `<span class="ac">▶</span><span>DÁ O PLAY</span>`, Y, T, T, R, 'sombra-tinta', -3);
+caixa('estudio-criativo', `<span>ESTÚDIO CRIATIVO</span>`, T, R, P, R, 'sombra-amarela', 0);
+
+// chamadas (Space Grotesk)
+tag('segue-a-gente', 'Segue a gente', '♥', R, T, P, 'sombra-tinta', -3);
+tag('salva-esse-post', 'Salva esse post', '★', Y, T, R, 'sombra-tinta', 2);
+tag('compartilha', 'Compartilha', '→', P, T, R, 'sombra-rosa', -2);
+tag('link-na-bio', 'Link na bio', '↓', T, P, Y, 'sombra-rosa', 3);
+tag('comenta-aqui', 'Comenta aqui', '↓', Y, T, R, 'sombra-tinta', -2);
+tag('assiste-ate-o-fim', 'Assiste até o fim', '▶', R, T, P, 'sombra-tinta', 2);
+tag('arrasta-pro-lado', 'Arrasta pro lado', '→', P, T, R, 'sombra-tinta', -2);
+tag('bora-criar-junto', 'Bora criar junto?', '', T, Y, R, 'sombra-rosa', 3);
+tag('chama-no-direct', 'Chama no direct', '→', R, T, P, 'sombra-amarela', -3);
+tag('ninguem-zera-sozinho', 'Ninguém zera sozinho', '♥', Y, T, R, 'sombra-rosa', 2);
+
+// ícones pixel
+for (const [nome, ic] of Object.entries(ICONES)) F.push([nome, 'icones', 22, [-6, 5, -3, 4, -5, 3][nome.length % 6], pix(ic.m, ic.s, ic.sombra)]);
+// ícones da própria fonte pixel
+const glifo = (nome, g, cor, sombra, rot) => F.push([nome, 'icones', 22, rot,
+  `<div class="letreiro" style="--cor:${cor};--sombra:${sombra};font-size:200px">${g}</div>`]);
+glifo('coracao', '♥', R, T, -6);
+glifo('botao-play', '▶', R, T, -3);
+glifo('seta-direita', '→', R, T, 0);
+glifo('seta-esquerda', '←', R, T, 0);
+glifo('seta-baixo', '↓', Y, T, 0);
+glifo('seta-cima', '↑', Y, T, 0);
+
+// letreiros
+const letreiro = (nome, txt, cor, sombra, rot) => F.push([nome, 'letreiros', 22, rot,
+  `<div class="letreiro" style="--cor:${cor};--sombra:${sombra}">${txt}</div>`]);
+letreiro('uau', 'UAU!', R, T, -5);
+letreiro('opa', 'OPA!', Y, T, 4);
+letreiro('boom', 'BOOM!', R, Y, -3);
+letreiro('haha', 'HAHA', Y, R, 3);
+letreiro('shhh', 'SHHH...', T, R, -2);
+letreiro('interrogacao', '?!', R, T, 6);
+
+// notas à mão em papel rasgado (sem borda branca)
+const rasgado = (w, h, seed) => {           // contorno de papel rasgado, irregular nas pontas
+  let s = seed; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const pts = []; const step = 14;
+  for (let x = 0; x <= w; x += step) pts.push(`${x}px ${(rnd() * 7).toFixed(1)}px`);
+  for (let y = 0; y <= h; y += step) pts.push(`${w - rnd() * 4}px ${y}px`);
+  for (let x = w; x >= 0; x -= step) pts.push(`${x}px ${(h - rnd() * 7).toFixed(1)}px`);
+  for (let y = h; y >= 0; y -= step) pts.push(`${rnd() * 4}px ${y}px`);
+  return `polygon(${pts.join(',')})`;
+};
+const nota = (nome, txt, fundo, cor, w, h, rot, seed) => F.push([nome, 'notas', 0, rot,
+  `<div class="nota" style="--fundo:${fundo};--cor:${cor};width:${w}px;height:${h}px;clip-path:${rasgado(w, h, seed)}">${txt}</div>`]);
+nota('olha-isso', 'olha isso!', P, R, 300, 110, -4, 11);
+nota('bastidores-mao', 'bastidores', Y, T, 320, 110, 3, 23);
+nota('a-gente-ama', 'a gente ama ♥', P, T, 380, 110, -2, 37);
+nota('salva-pra-depois', 'salva pra depois', R, T, 450, 110, 3, 41);
+nota('fala-com-a-gente', 'fala com a gente!', T, Y, 470, 110, -3, 53);
+nota('ninguem-zera-sozinho-mao', 'ninguém zera<br>sozinho', P, R, 380, 170, 2, 67);
+
+// fitas crepe
+const fita = (nome, fundo, fundo2, rot, listras) => F.push([nome, 'fitas', 0, rot,
+  `<div class="fita${listras ? ' listras' : ''}" style="--fundo:${fundo};--fundo2:${fundo2};clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 8%,16% 8%,100% 0,96% 12%,100% 24%,95% 38%,100% 52%,96% 66%,100% 80%,95% 92%,100% 100%,0 100%,4% 86%,0 72%,5% 58%,0 44%,4% 30%,0 16%)"></div>`]);
+fita('fita-amarela', 'rgba(255,210,63,.92)', '', -6, false);
+fita('fita-rosa', 'rgba(255,61,110,.9)', '', 4, false);
+fita('fita-papel', 'rgba(246,236,220,.95)', '', -3, false);
+fita('fita-listrada', 'rgba(255,210,63,.92)', 'rgba(20,17,24,.88)', 5, true);
+
+// marca
+F.push(['logo-figurinha', 'marca', 26, -4, `<img src="../01-logo/svg/coop-logo-claro.svg" style="width:640px;display:block">`]);
+F.push(['logo-etiqueta-tinta', 'marca', 18, 3, `<div style="background:${T};padding:34px 40px 40px;clip-path:polygon(10px 0,calc(100% - 10px) 0,calc(100% - 10px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 10px),0 calc(100% - 10px),0 10px,10px 10px)"><img src="../01-logo/svg/coop-assinatura-vertical-principal.svg" style="width:520px;display:block"></div>`]);
+F.push(['monograma-figurinha', 'marca', 26, 5, `<img src="../01-logo/svg/coop-monograma-claro.svg" style="width:300px;display:block">`]);
+F.push(['selo', 'marca', 18, -8, `
+  <svg width="420" height="420" viewBox="0 0 420 420">
+    <defs><path id="anel" d="M210,210 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs>
+    <circle cx="210" cy="210" r="205" fill="${R}"/>
+    <circle cx="210" cy="210" r="196" fill="none" stroke="${T}" stroke-width="5"/>
+    <circle cx="210" cy="210" r="116" fill="${T}"/>
+    <text font-family="Space Grotesk" font-weight="700" font-size="31" fill="${T}">
+      <textPath href="#anel" startOffset="0" textLength="930" lengthAdjust="spacing">ESTÚDIO CRIATIVO • VÍDEO • FOTO • DESIGN • HISTÓRIAS •</textPath></text>
+    <image href="../01-logo/svg/coop-monograma-principal.svg" x="122" y="112" width="176" height="196"/>
+  </svg>`]);
+F.push(['cassete-coop', 'marca', 22, -3, `
+  <div style="width:560px;height:350px;background:${P};border-radius:26px;position:relative;padding:30px;border:6px solid ${T}">
+    <div style="background:${R};height:110px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 26px">
+      <span class="px" style="font-size:40px;color:${T};text-shadow:.0667em .0667em 0 ${C.y}">CO-OP</span>
+      <span class="mao" style="font-size:30px;color:${T}">lado A</span></div>
+    <div style="position:absolute;left:110px;right:110px;top:170px;height:100px;background:${T};border-radius:50px;display:flex;justify-content:space-between;align-items:center;padding:0 26px">
+      <span style="width:62px;height:62px;border-radius:50%;border:12px dashed ${P}"></span>
+      <span style="width:62px;height:62px;border-radius:50%;border:12px dashed ${P}"></span></div>
+    <div style="position:absolute;left:150px;right:150px;bottom:0;height:40px;border:6px solid ${T};border-bottom:0;border-radius:12px 12px 0 0"></div>
+  </div>`]);
+
+document.getElementById('mesa').innerHTML = F.map(([n, pasta, b, rot, html]) =>
+  `<div class="st" data-out="${n}" data-pasta="${pasta}" data-borda="${b}" data-rot="${rot}">${html}</div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# rascunhos que os scripts refazem
+_fonte/build/
+__pycache__/
+node_modules/

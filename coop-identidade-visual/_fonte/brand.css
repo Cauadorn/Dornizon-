@@ -1,0 +1,45 @@
+/* CO-OP · estúdio criativo — base visual compartilhada pelas páginas de produção */
+@font-face {
+  /* Press Start 2P ajustada para o português (ver fonte_pixel.py) */
+  font-family: 'CO-OP Pixel';
+  src: url('../02-cores-e-fontes/fontes/COOPPixel-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../02-cores-e-fontes/fontes/SpaceGrotesk%5Bwght%5D.ttf') format('truetype');
+  font-weight: 300 700;
+}
+@font-face {
+  font-family: 'Permanent Marker';
+  src: url('../02-cores-e-fontes/fontes/PermanentMarker-Regular.ttf') format('truetype');
+}
+
+:root {
+  --rosa: #FF3D6E;
+  --amarelo: #FFD23F;
+  --papel: #F6ECDC;
+  --tinta: #141118;
+  --figurinha: #FFFDF8;
+  --pixel: 'CO-OP Pixel', monospace;
+  --grotesk: 'Space Grotesk', sans-serif;
+  --mao: 'Permanent Marker', cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--grotesk); color: var(--tinta); -webkit-font-smoothing: antialiased;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* logo e títulos pixelados: sombra sólida deslocada de 1/15 do tamanho da fonte */
+.px { font-family: var(--pixel); font-weight: 400; line-height: 1.1; text-transform: uppercase; }
+.px-sombra-amarela { text-shadow: .0667em .0667em 0 var(--amarelo); }
+.px-sombra-tinta { text-shadow: .0667em .0667em 0 var(--tinta); }
+.px-sombra-rosa { text-shadow: .0667em .0667em 0 var(--rosa); }
+
+.titulo { font-family: var(--grotesk); font-weight: 700; letter-spacing: -0.025em; line-height: 1.0; }
+.mao { font-family: var(--mao); font-weight: 400; }
+.grao { position: absolute; inset: 0; background: url('textura-grao.png'); background-size: 512px 512px; pointer-events: none; }
+
+.bg-rosa { background-color: var(--rosa); }
+.bg-amarelo { background-color: var(--amarelo); }
+.bg-papel { background-color: var(--papel); }
+.bg-tinta { background-color: var(--tinta); color: var(--papel); }
