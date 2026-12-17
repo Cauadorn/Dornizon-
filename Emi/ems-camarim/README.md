@@ -10,7 +10,7 @@ Carrossel de 5 lâminas (1080×1350) para o @itsemsdesign. Formato **bastidores 
   - guia: envelope lilás com a carta;
   - painel: celular com a tela do painel em perspectiva.
 - Detalhes de interface: caixa de seleção do Figma com a tag "emi", cursores ("cliente"), checklists com check pink, chips, emojis Apple e halftone cruzando o corte entre as lâminas.
-- Capa com a foto da Emi (óculos + moletom ameixa) e a câmera rosa na frente do rosto, como na v2.
+- Capa no mesmo esquema da primeira versão aprovada (LUXOS): fundo lavanda, título em Anton contornado, pílula, foto P&B com a câmera rosa no rosto e serif itálico contornado embaixo.
 - Lâmina 4: celular grande e cortado embaixo, com notificação do painel e retícula acima. Lâmina 5: caneta atravessando o balão.
 
 ## Lâminas
