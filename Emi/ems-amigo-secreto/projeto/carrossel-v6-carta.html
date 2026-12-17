@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EMS · a cartinha que a sua marca mandou pro papai noel</title>
+<style>
+  @font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.ttf)}
+  @font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+  @font-face{font-family:"Poppins";font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+  @font-face{font-family:"Poppins";font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+  @font-face{font-family:"Poppins";font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+  :root{--ivory:#fffbde;--tinta:#2a1433;--ameixa:#3d1c46;--violeta:#6225d8;--lavanda:#c0a5c4;--wine:#9e122c;--pink:#dd34a8;--manteiga:#f2cf7a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#120818}
+  .faixa{position:relative;height:1350px;overflow:hidden;font-family:Poppins,sans-serif}
+  .lam{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
+  .lam > img.foto{position:absolute;inset:0;width:1080px;height:1350px}
+  .abs{position:absolute}
+  .mod{font:600 44px/1 Poppins;letter-spacing:-.01em;color:var(--ivory)}
+  .tit{font:400 150px/.84 "Instrument Serif";letter-spacing:-.045em;white-space:nowrap;color:var(--ivory);text-shadow:0 6px 30px rgba(20,6,30,.35)}
+  .tit i{color:var(--manteiga)}
+  /* a carta: texto batido no papel */
+  .carta{position:absolute;font:400 84px/1.04 "Instrument Serif";letter-spacing:-.025em;color:var(--tinta);mix-blend-mode:multiply;opacity:.94}
+  .carta p + p{margin-top:40px}
+  .carta s{text-decoration:none;position:relative;color:rgba(42,20,51,.55)}
+  .carta s::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:5px;border-radius:3px;background:var(--pink);transform:rotate(-2deg)}
+  .carta .nr{color:var(--wine)}
+  /* a caneta rosa da emi, corrigindo a carta */
+  .nota{position:absolute;font:italic 400 70px/1 "Instrument Serif";color:var(--pink);letter-spacing:-.02em;white-space:nowrap;z-index:6}
+  .nota::before{content:"";position:absolute;left:-6px;right:-6px;bottom:-8px;height:4px;border-radius:3px;background:var(--pink);transform:rotate(-1.5deg)}
+  .pg{position:absolute;font:600 18px/1 Poppins;letter-spacing:.16em;color:rgba(42,20,51,.45)}
+  .pill{display:inline-block;font:600 28px/1 Poppins;padding:16px 28px 15px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 22px rgba(18,6,24,.3)}
+  .handle{position:absolute;font:500 24px/1 Poppins;color:var(--ivory);background:var(--pink);padding:.34em .75em .36em .55em;border-radius:4px;box-shadow:3px 3px 0 var(--tinta);z-index:9}
+  .handle svg{position:absolute;width:26px;left:-16px;bottom:-20px}
+  .cab{position:absolute;left:90px;right:90px;top:90px;display:flex;justify-content:space-between;font:500 19px/1 Poppins;letter-spacing:.05em;color:var(--ivory);z-index:8}
+  .guia{position:absolute;left:90px;top:90px;width:900px;height:1170px;outline:2px dashed #0f0;z-index:99}
+</style>
+</head>
+<body>
+<div class="faixa" id="faixa"><div class="abs" id="conteudos" style="inset:0"></div><div class="abs" id="graos" style="inset:0;pointer-events:none"></div></div>
+<script>
+const W = 1080, N = 7;
+const params = new URLSearchParams(location.search);
+document.getElementById('faixa').style.width = N * W + 'px';
+document.body.style.width = N * W + 'px';
+const svgUrl = (s) => `url("data:image/svg+xml;utf8,${s.replace(/#/g, '%23')}")`;
+document.documentElement.style.setProperty('--tx-grao', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`));
+const T = '#2a1433';
+const CURSOR = `<svg viewBox="0 0 24 24"><path d="M3 2 L20 11 L12 13 L8 21 Z" fill="${T}" stroke="#fffbde" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const handle = (x = 90, y = 1196) => `<div class="handle" style="left:${x}px;top:${y}px">@itsemsdesign${CURSOR}</div>`;
+const pill = (txt, bg, cor, r = 0) => `<span class="pill" style="background:${bg};color:${cor};transform:rotate(${r}deg)">${txt}</span>`;
+const nota = (txt, x, y, r = -4) => `<div class="nota" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)">${txt}</div>`;
+const pg = (n, x = 860, y = 1160) => `<div class="pg" style="left:${x}px;top:${y}px">${n}/5</div>`;
+function lamina(k, foto, html) {
+  document.getElementById('conteudos').insertAdjacentHTML('beforeend',
+    `<div class="lam" style="left:${k * W}px"><img class="foto" src="carta/${foto}.png">${html}${params.has('guia') ? '<div class="guia"></div>' : ''}</div>`);
+}
+
+/* 1 · capa: o envelope */
+lamina(0, '01-envelope', `
+  <div class="cab"><span>@itsemsdesign</span><span>correio do polo norte · 2026</span></div>
+  <div class="abs" style="left:90px;top:190px">
+    <div class="mod">a sua marca escreveu uma cartinha</div>
+    <div class="tit" style="margin-top:24px">pro papai noel</div>
+    <div class="tit">e eu <i>li.</i></div>
+  </div>
+  <div class="abs" style="left:300px;top:965px;transform:rotate(-4deg);font:400 46px/1.05 'Instrument Serif';color:${T};mix-blend-mode:multiply;opacity:.9">de: <span style="font-style:italic">sua marca</span><br><span style="font-size:22px;font-family:Poppins;font-weight:500;letter-spacing:.14em;opacity:.7">PARA O POLO NORTE</span></div>
+  <div class="nota" style="left:610px;top:1000px;transform:rotate(-6deg);font-size:50px">abri sem querer.</div>
+  ${handle(90, 1196)}`);
+
+/* 2 · querido papai noel */
+lamina(1, '02-caneca', `
+  <div class="carta" style="left:205px;top:300px;width:700px;font-size:80px">
+    <p>querido papai noel,</p>
+    <p>esse ano eu me comportei. postei <s>todo dia</s> quase todo dia, respondi direct e até fiz dancinha no reels.</p>
+  </div>
+  ${nota('(a gente viu.)', 470, 1040, -5)}
+  ${pg(1)}
+  ${handle()}`);
+
+/* 3 · 1. a logo */
+lamina(2, '03-biscoitos', `
+  <div class="carta" style="left:205px;top:220px;width:680px">
+    <p>o que eu queria de presente:</p>
+    <p><span class="nr">1.</span> uma logo que não fosse <s>igual</s> parecida com a do concorrente.</p>
+  </div>
+  ${nota('anotado.', 220, 980, -4)}
+  ${pg(2, 230, 1160)}
+  ${handle()}`);
+
+/* 4 · 2. o feed */
+lamina(3, '04-bolinhas', `
+  <div class="carta" style="left:205px;top:230px;width:680px;font-size:96px">
+    <p><span class="nr">2.</span> um feed que parecesse de uma marca só, e não de <s>três</s> quatro.</p>
+  </div>
+  ${nota('isso tem jeito.', 450, 960, -4)}
+  ${pg(3)}
+  ${handle(780, 1196)}`);
+
+/* 5 · 3. quem fez */
+lamina(4, '05-bengala', `
+  <div class="carta" style="left:205px;top:300px;width:620px;font-size:94px">
+    <p><span class="nr">3.</span> que, quando me vissem, perguntassem “quem fez?” e não “quanto é?”.</p>
+  </div>
+  ${nota('essa é a minha favorita.', 200, 990, -3)}
+  ${pg(4)}
+  ${handle()}`);
+
+/* 6 · ps */
+lamina(5, '06-caneta', `
+  <div class="carta" style="left:205px;top:220px;width:680px">
+    <p>ps: se o trenó estiver lotado, pode mandar a emi mesmo.</p>
+    <p style="margin-top:60px">com carinho,<br><i>sua marca</i></p>
+  </div>
+  ${nota('pode deixar.', 470, 800, -5)}
+  ${pg(5)}
+  ${handle()}`);
+
+/* 7 · chamada: a dm chegando no celular */
+lamina(6, '07-presente', `
+  <div class="cab"><span>@itsemsdesign</span><span>correio do polo norte · 2026</span></div>
+  <div class="abs" style="left:90px;top:190px">
+    <div class="mod">o papai noel tá com a agenda lotada.</div>
+    <div class="tit" style="font-size:132px;margin-top:24px">a minha ainda tem</div>
+    <div class="tit" style="font-size:132px">vaga pra <i>janeiro.</i></div>
+  </div>
+  <div class="abs" style="left:90px;top:560px;display:flex;gap:14px;flex-wrap:wrap;width:900px">
+    ${pill('me chama na dm →', 'var(--wine)', 'var(--ivory)', -1.5)}
+    ${pill('e conta: o que a sua marca pediria?', 'var(--ivory)', T, 1)}
+  </div>
+  <div class="abs" style="left:478px;top:772px;width:216px;transform:rotate(1deg);z-index:5">
+    <div style="font:600 13px/1 Poppins;color:rgba(255,251,222,.6);text-align:center;letter-spacing:.08em">AGORA</div>
+    <div style="margin-top:10px;background:rgba(255,251,222,.95);border-radius:16px;padding:12px 12px">
+      <div style="font:600 16px/1 Poppins;color:${T}">sua marca <span style="font-weight:400;color:#8a7392">· direct</span></div>
+      <div style="font:500 17px/1.22 Poppins;color:${T};margin-top:6px">oi, emi! o papai noel mandou eu te chamar.</div>
+    </div>
+  </div>
+  ${handle(90, 1196)}`);
+
+document.getElementById('graos').innerHTML = `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:overlay;opacity:.16"></div>`;
+</script>
+<script src="scripts/palavra-curta.js"></script>
+<script>
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))])
+  .then(() => requestAnimationFrame(() => { window.READY = true; }));
+</script>
+</body>
+</html>

@@ -1,26 +1,27 @@
-# EMS · "a sua marca escreveu uma cartinha pro papai noel e eu li"
+# EMS · "lista de desejos pra sua marca em 2027"
 
-Carrossel de natal da @itsemsdesign (7 lâminas, 1080 × 1350). **Versão atual: v6, feita do zero.**
+Carrossel de natal da @itsemsdesign (7 lâminas, 1080 × 1350). **Versão atual: v7.**
 
-## O conceito
+## De onde veio
 
-Quem narra é a **marca do cliente**, numa cartinha pro papai noel. Cada pedido da carta é uma dor real de quem tem marca, contada como piada. Nas margens, a Emi "corrige" a carta com caneta rosa, como se estivesse revisando um briefing. A piada abre a porta e o argumento vende.
+Montado em cima do que os posts aprovados e as referências têm em comum (figurinhas raras, 5 direções pet, contabilidade "antes de janeiro", psicóloga):
 
-| # | Foto (flat lay em veludo violeta) | Texto |
-|---|---|---|
-| 1 | envelope com lacre | a sua marca escreveu uma cartinha pro papai noel e eu *li.* · "de: sua marca" · nota: *abri sem querer.* |
-| 2 | carta + caneca com gorrinho | querido papai noel, esse ano eu me comportei. postei ~~todo dia~~ quase todo dia… · *(a gente viu.)* |
-| 3 | carta + biscoitos e lápis rosa | 1. uma logo que não fosse ~~igual~~ parecida com a do concorrente · *anotado.* |
-| 4 | carta + bolinhas e fita | 2. um feed que parecesse de uma marca só, e não de ~~três~~ quatro · *isso tem jeito.* |
-| 5 | carta + bengala de doce | 3. que perguntassem "quem fez?" e não "quanto é?" · *essa é a minha favorita.* |
-| 6 | carta + caneta-tinteiro e lacre | ps: se o trenó estiver lotado, pode mandar a emi mesmo. com carinho, *sua marca* · *pode deixar.* |
-| 7 | caneca, celular e presente | o papai noel tá com a agenda lotada. a minha ainda tem vaga pra *janeiro.* · dm chegando no celular · me chama na dm |
+- **conteúdo de verdade:** cada desejo vem com um "como chegar lá" prático;
+- **cada lâmina num suporte diferente** (etiqueta de presente, cartão, celular, direct, checklist em papel, e-mail, enquete), com a mesma paleta e a mesma tipografia;
+- **tipo grande com objeto real interagindo:** a bolinha pendurada no "reconhecida", a bengala no celular, o biscoito com check no checklist;
+- Anton + Instrument Serif itálico + Poppins.
 
-## Técnica
+| # | Fundo | Suporte | Desejo |
+|---|---|---|---|
+| 1 | violeta + estrelas em retícula | caneca com gorrinho + etiqueta "para: sua marca" | capa: lista de desejos pra sua marca em *2027* |
+| 2 | marfim pautado | bolinha no título + cartão "como chegar lá" | reconhecida *de longe* (2 fontes, 3 cores, 1 elemento) |
+| 3 | ameixa | celular com o feed + papel com fita | um feed com cara de *uma* marca só (o teste do print) |
+| 4 | lavanda | direct | "quem fez?" e não "quanto é?" |
+| 5 | violeta | checklist em papel + biscoito | antes de janeiro: (checklist de 5 itens) |
+| 6 | marfim | resposta automática de e-mail + pantufas | descanse *de verdade* |
+| 7 | ameixa | enquete + presente + selo | qual desses você *quer* pra 2027? comenta o número |
 
-- **Fotos:** em `projeto/carta/`, geradas no Figma com GPT Image, com o papel em branco. O texto da carta é aplicado em HTML: Instrument Serif em tinta, multiplicado sobre o papel.
-- **Caneta da Emi:** Instrument Serif itálico rosa, com risco e sublinhado à mão.
-- **Ligação entre as lâminas:** a própria carta, que vai virando de página (1/5 a 5/5), sempre sobre o mesmo veludo.
+Ligações entre as lâminas: o pinho atravessa o corte 1|2 e a bengala, o corte 3|4.
 
 ## Versões anteriores
 
@@ -31,11 +32,12 @@ Quem narra é a **marca do cliente**, numa cartinha pro papai noel. Cada pedido 
 | v3 | `projeto/carrossel-v3-cenas.html` | copiou a fórmula do "caça com gato", tudo igual |
 | v4 | `projeto/carrossel-v4-desejo.html` | só texto + imagem, sem um conceito que amarrasse |
 | v5 | `projeto/carrossel-v5-portas.html` | portas de calendário do advento: não funcionou |
+| v6 | `projeto/carrossel-v6-carta.html` | cartinha pro papai noel: piada sem conteúdo |
 
 ## Imagens
 
 - Fotos geradas no Figma com GPT Image (gpt-image-2.5-sunburst).
-- Recortes em `projeto/natal/recortes/` e cenas em `projeto/cenas/`.
+- Recortes em `projeto/natal/recortes/` (bolinha, bengala e pinho novos na v7) e cenas em `projeto/cenas/`.
 - Arquivo Figma: https://www.figma.com/design/33QmVB2GWPkwhvXOjEKbhE
 
 ## Como renderizar
