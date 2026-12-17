@@ -24,7 +24,7 @@ body { width: 6480px; height: 1350px; overflow: hidden; font-family: var(--sans)
 #faixa { display: flex; }
 .lamina { position: relative; width: 1080px; height: 1350px; overflow: hidden; flex: none; color: var(--cor); background: var(--fundo); isolation: isolate; }
 .lamina > * { position: absolute; }
-.z1 { z-index: 1; } .z2 { z-index: 2; } .z3 { z-index: 3; } .z4 { z-index: 4; }
+.z1 { z-index: 1; } .z2 { z-index: 2; } .z3 { z-index: 3; } .z4 { z-index: 4; } .z5 { z-index: 5; }
 .obj { display: block; filter: drop-shadow(10px 14px 18px rgba(42,20,51,.35)); }
 
 /* tipografia: apertada, gigante, com falha de impressão */
@@ -135,14 +135,14 @@ const L = [
   { fundo: 'ameixa', cor: 'ivory', destaque: 'manteiga', mat: materia('f-papel', 'overlay', .9) + materia('f-tela', 'soft-light', .5), html: `
     <div class="cartao z3" style="left:90px;top:190px;width:330px;background:var(--tinta);color:var(--ivory);font-size:28px"><div style="font-size:26px;letter-spacing:.1em;margin-bottom:12px;color:var(--lavanda)">•••</div>enquanto a promessa passa de ano, <b>a sua marca fica:</b></div>
     <h1 class="poster falha z3" style="right:90px;top:160px;font-size:360px;text-align:right">365<br>DIAS</h1>
-    <h1 class="serif falha z4" style="left:84px;top:700px;font-size:250px"><em>parada.</em></h1>
-    <p class="apoio z4" style="left:90px;top:960px;width:480px">um ano inteiro de gente vendo o seu perfil e <b>não lembrando de quem era.</b></p>` },
+    <h1 class="serif falha z4" style="left:78px;top:830px;font-size:325px"><em>parada.</em></h1>
+    <p class="apoio z4" style="left:90px;top:470px;width:330px;font-size:28px">um ano inteiro de gente vendo o seu perfil e <b>não lembrando de quem era.</b></p>` },
   { fundo: 'violeta-2', cor: 'ivory', destaque: 'manteiga', mat: materia('f-linho', 'overlay', .9) + materia('f-papel', 'soft-light', .5), html: `
     <span class="pilula z4" style="right:90px;top:150px;background:var(--manteiga);color:var(--tinta);transform:rotate(2deg)"><b>promessa</b> é pra academia.</span>
     <h1 class="poster falha z4" style="right:90px;top:270px;font-size:250px;text-align:right">MARCA É</h1>
     <h1 class="serif falha z4" style="right:90px;top:500px;font-size:270px;text-align:right"><em>agenda.</em></h1>
-    ${obj('04-agenda-aberta', 540, 710, 450, 'z3')}
-    <div class="cartao z5" style="left:250px;top:1030px;width:290px;background:var(--manteiga);color:var(--tinta);font-size:25px;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--tinta)">tem dia marcado, tem processo e <b>tem alguém cuidando dela.</b></div>` },
+    ${obj('04-agenda-aberta', 290, 690, 570, 'z3')}
+    <div class="cartao z5" style="left:690px;top:1040px;width:300px;background:var(--manteiga);color:var(--tinta);font-size:25px;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--tinta)">tem dia marcado, tem processo e <b>tem alguém cuidando dela.</b></div>` },
   { fundo: 'lavanda-2', cor: 'tinta', destaque: 'violeta', mat: materia('f-amassado', 'overlay', 1) + materia('f-tela', 'soft-light', .5), html: `
     <span class="pilula z3" style="left:90px;top:160px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
     <h1 class="serif falha z3" style="left:84px;top:300px;font-size:168px">qual meta<br>da sua lista<br>já vai pro<br>terceiro <em>ano?</em></h1>
@@ -164,7 +164,7 @@ document.getElementById('faixa').innerHTML = L.map((l, k) => `
   ${l.html}
   ${PONTES.filter((p) => p.k === k).map((p) => p.html(1080)).join('')}${PONTES.filter((p) => p.k === k - 1).map((p) => p.html(0)).join('')}
   ${l.mat}
-  <div class="faixa-txt base"><span class="arroba">@itsemsdesign<i class="ic cursor"></i></span><span>${k < 5 ? 'passa pro lado →' : 'emsdesign.com.br'}</span></div>
+  <div class="faixa-txt base"><span class="arroba">@itsemsdesign<i class="ic cursor"></i></span><span>${k === 0 ? 'passa pro lado →' : k === 5 ? 'emsdesign.com.br' : ''}</span></div>
 </section>`).join('');
 function estrela(cx, cy, R, passo, op) {
   let s = '';
