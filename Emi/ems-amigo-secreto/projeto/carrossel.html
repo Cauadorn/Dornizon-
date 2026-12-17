@@ -276,7 +276,7 @@ lamina(6, `
 document.documentElement.style.setProperty('--tx-mancha', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1350'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.004 .006' numOctaves='4' seed='9'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#m)'/></svg>`));
 /* uma textura de fundo diferente por lâmina (geradas em assets/tx-*.png) */
 const TEXTURAS = [
-  `background:url(assets/tx-grao-grosso.png) 0 0/512px;mix-blend-mode:overlay;opacity:.4`,                 // 1 capa: grão grosso de risografia
+  `background:url(assets/tx-grao-grosso.png) 0 0/512px;mix-blend-mode:overlay;opacity:.2`,                 // 1 capa: grão grosso de risografia
   `background:url(assets/tx-fibras.png) 0 0/900px;filter:brightness(1.95);mix-blend-mode:multiply;opacity:.4`,                      // 2 marfim: fibras de papel
   `background:url(assets/tx-sarja.png) 0 0/256px;mix-blend-mode:overlay;opacity:.45`,                      // 3 ameixa: sarja de tecido
   `background:radial-gradient(circle,rgba(98,37,216,.26) 2.8px,transparent 3.4px) 0 0/12px 12px;-webkit-mask-image:linear-gradient(155deg,transparent 25%,#000 95%);mask-image:linear-gradient(155deg,transparent 25%,#000 95%)`, // 4 lavanda: meio-tom em degradê
