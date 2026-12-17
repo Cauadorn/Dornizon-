@@ -110,7 +110,7 @@ lamina(0, `
   `);
 
 /* ───────── 2 · desejo nº 1: reconhecida de longe ───────── */
-fundo(1, 'var(--ivory)', `<div class="abs" style="inset:0;background:var(--trama)"></div>
+fundo(1, 'var(--ivory)', `
   <div class="abs" style="left:0;right:0;top:0;height:100%;background:repeating-linear-gradient(0deg,transparent 0 63px,rgba(98,37,216,.08) 63px 65px)"></div>`);
 lamina(1, `
   ${cab('lista de desejos 2027', 'desejo nº 1', '1/5', 'rgba(42,20,51,.55)')}
@@ -163,7 +163,7 @@ lamina(2, `
   `);
 
 /* ───────── 4 · desejo nº 3: quem fez? ───────── */
-fundo(3, 'var(--lavanda-2)', `<div class="abs" style="inset:0;background:var(--riso)"></div>` +
+fundo(3, 'var(--lavanda-2)', `` +
   retícula('#c9b2d0', [[930, 760, 250, 14]]));
 const bolha = (txt, eu, x, y, w) => `<div class="abs" style="left:${x}px;top:${y}px;max-width:${w}px;z-index:6;background:${eu ? 'var(--violeta)' : 'var(--ivory)'};color:${eu ? 'var(--ivory)' : T};font:500 25px/1.3 Poppins;padding:20px 26px;border-radius:${eu ? '30px 30px 8px 30px' : '30px 30px 30px 8px'};box-shadow:0 12px 24px rgba(42,20,51,.14)">${txt}</div>`;
 lamina(3, `
@@ -215,7 +215,7 @@ lamina(4, `
   `);
 
 /* ───────── 6 · desejo nº 5: descansar ───────── */
-fundo(5, 'var(--ivory)', `<div class="abs" style="inset:0;background:var(--trama)"></div>` +
+fundo(5, 'var(--ivory)', `` +
   retícula('#e4d6e6', [[930, 300, 260, 18]]));
 lamina(5, `
   ${cab('lista de desejos 2027', 'desejo nº 5', '5/5', 'rgba(42,20,51,.55)')}
@@ -274,6 +274,17 @@ lamina(6, `
   `);
 
 document.documentElement.style.setProperty('--tx-mancha', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1350'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.004 .006' numOctaves='4' seed='9'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#m)'/></svg>`));
+/* uma textura de fundo diferente por lâmina (geradas em assets/tx-*.png) */
+const TEXTURAS = [
+  `background:url(assets/tx-grao-grosso.png) 0 0/512px;mix-blend-mode:overlay;opacity:.4`,                 // 1 capa: grão grosso de risografia
+  `background:url(assets/tx-fibras.png) 0 0/900px;filter:brightness(1.95);mix-blend-mode:multiply;opacity:.4`,                      // 2 marfim: fibras de papel
+  `background:url(assets/tx-sarja.png) 0 0/256px;mix-blend-mode:overlay;opacity:.45`,                      // 3 ameixa: sarja de tecido
+  `background:radial-gradient(circle,rgba(98,37,216,.26) 2.8px,transparent 3.4px) 0 0/12px 12px;-webkit-mask-image:linear-gradient(155deg,transparent 25%,#000 95%);mask-image:linear-gradient(155deg,transparent 25%,#000 95%)`, // 4 lavanda: meio-tom em degradê
+  `background:url(assets/tx-xerox.png) 0 0/1080px 1350px;mix-blend-mode:overlay;opacity:.65`,              // 5 violeta: xerox
+  `background:url(assets/tx-lona.png) 0 0/300px;filter:brightness(1.6);mix-blend-mode:multiply;opacity:.35`,                       // 6 marfim: lona
+  `background:url(assets/tx-glitter.png) 0 0/600px;mix-blend-mode:screen;opacity:.8`,                      // 7 ameixa: glitter
+];
+document.querySelectorAll('#fundos .fundo').forEach((f, k) => f.insertAdjacentHTML('beforeend', `<div class="abs" style="inset:0;${TEXTURAS[k]}"></div>`));
 /* textura de página: tinta irregular (mancha grande), grão de filme por cima e grão escuro que aparece nos fundos claros */
 document.getElementById('graos').innerHTML = `<div class="abs" style="inset:0;background-image:var(--tx-mancha);background-size:1080px 1350px;mix-blend-mode:soft-light;opacity:.55"></div>
   <div class="abs" style="inset:0;background-image:var(--tx-fino);background-size:220px;mix-blend-mode:overlay;opacity:.5"></div>

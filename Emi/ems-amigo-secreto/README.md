@@ -27,7 +27,19 @@ Ajustes da v7.1 (feedback da Emi): caneca maior encaixada no título; cursor e c
 
 Ajustes da v7.2: a seleção do "de longe" é medida pela tinta da letra (sempre abraça o texto); celular mais perto e mais reto, sem a bengala; "quem fez?" sem seleção, com a conversa ancorada em avatares; o calendário "JAN 1" no lugar dos biscoitos.
 
-Texturas (v7.3), sem papel amassado, uma família que se completa:
+Texturas de fundo, **uma diferente por lâmina** (geradas por `projeto/scripts/gerar-texturas.py` em `assets/tx-*.png`):
+
+| # | Textura |
+|---|---|
+| 1 | grão grosso de risografia |
+| 2 | fibras de papel, sobre a pauta |
+| 3 | sarja (tecido em diagonal) |
+| 4 | meio-tom em degradê (pontos que crescem pro canto) |
+| 5 | xerox (riscos de toner e pontinhos) |
+| 6 | lona (trama de tecido grosso) |
+| 7 | glitter (pontos de brilho) |
+
+Por cima de tudo, em comum:
 - **tinta irregular** de página em tudo (`--tx-mancha`, manchas grandes em soft-light);
 - **grão de filme** fino em tudo (`--tx-fino`, overlay + multiply pra aparecer também nos fundos claros);
 - **trama de linho** nos fundos marfim e nos papéis (`--trama`);
