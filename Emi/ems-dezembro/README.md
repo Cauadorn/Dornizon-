@@ -1,6 +1,6 @@
 # EMS · "ano que vem eu arrumo" (carrossel 6 × 1080 × 1350)
 
-**Status:** v5, esperando a aprovação da Emi. A v1 (vetor) e a v2 (foto de cena) foram reprovadas; a v3 "tá melhorando, mas falta um tchan". Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
+**Status:** v6, esperando a aprovação da Emi. A v1 (vetor) e a v2 (foto de cena) foram reprovadas; a v3 "tá melhorando, mas falta um tchan". Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
 
 ## De onde veio
 
@@ -8,6 +8,14 @@ A referência é o post da @thaynarodriguespsi de 15/12/2026, salvo em `referenc
 
 - **Da referência veio** a ideia: o fim do ano, o tempo que voa e a reflexão de dezembro. Da linguagem veio a tipografia gigante passando perto do objeto, o contraste entre a serifa enorme e o texto pequeno, a textura de tela no fundo e o "passa pro lado".
 - **Da referência não veio:** o relógio (que é o objeto dela, e a pintura do Dalí não está em domínio público), a fonte manuscrita, o bloco de microtexto, o azul e as frases.
+
+## v6 (17/12/2026): sem viúva, escrita na linha, estrela rosa no claro
+
+- **Sem viúva em nenhum texto.** `projeto/viuva.js` cola as duas últimas palavras de cada bloco, e `projeto/conferir-viuva.js` acusa qualquer linha com uma palavra só. Os apoios da 2 e da 4 foram quebrados à mão em blocos de sentido.
+- **2:** as folhas foram geradas de novo, com a escrita e as caixinhas apoiadas nas linhas. O título ficou um pouco menor para as folhas crescerem.
+- **Estrelas e brilhos nos cortes com lâmina clara** passaram de manteiga para rosa (2|3 e 4|5).
+
+Para conferir antes de entregar: `node conferir-palavra-curta.js carrossel.html 6480 1350` e `node conferir-viuva.js carrossel.html`.
 
 ## v5 (17/12/2026): ajustes lâmina a lâmina
 

@@ -109,9 +109,9 @@ const g = (n, x, y, w, cor, rot = 0, z = 'z5', h = w) => `<i class="ic g ${z}" s
 // peças que atravessam o corte entre a lâmina k e a k+1 (dx é a posição em relação ao corte)
 const PONTES = [
   { k: 0, html: (dx) => g('brilho', dx - 95, 500, 190, 'pink', 8) },
-  { k: 1, html: (dx) => g('estrela', dx - 80, 120, 160, 'manteiga', -12) },
+  { k: 1, html: (dx) => g('estrela', dx - 80, 120, 160, 'pink', -12) },
   { k: 2, html: (dx) => `<img class="obj z2" src="fotos/duotone/03-ampulheta-limpa.png" style="left:${dx - 285}px;top:270px;width:375px;transform:rotate(6deg)">` },
-  { k: 3, html: (dx) => g('brilho', dx - 80, 30, 160, 'manteiga', -6) },
+  { k: 3, html: (dx) => g('brilho', dx - 80, 30, 160, 'pink', -6) },
   { k: 4, html: (dx) => g('estrela', dx - 75, 600, 150, 'pink', 14) },
 ];
 const micro = 'ano que vem eu arrumo. a frase mais dita em dezembro e a mais repetida em janeiro. ';
@@ -124,12 +124,12 @@ const L = [
     <h1 class="serif falha z3" style="left:78px;top:935px;font-size:206px">eu <em style="font-size:262px">arrumo.</em></h1>
     ${g('brilho', 905, 820, 96, 'manteiga', 0)}${g('brilho', 862, 905, 46, 'pink', 0)}` },
   { fundo: 'ivory-2', cor: 'tinta', destaque: 'pink', mat: materia('f-papel', 'overlay', .9) + materia('f-tela', 'soft-light', .6), html: `
-    <p class="lead z3" style="left:0;width:1080px;text-align:center;top:170px">antes de prometer de novo,<br>repara numa <b>coisa:</b></p>
-    <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:290px;font-size:250px">[a mesma]</h1>
-    <h2 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:505px;font-size:118px;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:14px">lista de todo <em>ano</em></h2>
-    ${obj('02-listas-anos', 80, 630, 470, 'z2')}
-    <p class="lead z3" style="left:650px;top:820px;width:340px;font-size:38px">copiada da lista do ano passado, <b>que copiou da retrasada.</b></p>
-    ${g('estrela', 640, 1040, 70, 'pink', -10)}${g('brilho', 730, 1055, 48, 'violeta', 0)}` },
+    <p class="lead z3" style="left:0;width:1080px;text-align:center;top:150px">antes de prometer de novo,<br>repara numa <b>coisa:</b></p>
+    <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:255px;font-size:225px">[a mesma]</h1>
+    <h2 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:450px;font-size:108px;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:14px">lista de todo <em>ano</em></h2>
+    ${obj('02-listas-anos', 75, 575, 480, 'z2')}
+    <p class="lead z3" style="left:615px;top:790px;width:375px;font-size:40px">copiada da lista<br>do ano passado,<br><b>que copiou<br>da retrasada.</b></p>
+    ${g('estrela', 620, 1035, 80, 'pink', -10)}${g('brilho', 720, 1050, 54, 'violeta', 0)}` },
   { fundo: 'ameixa', cor: 'ivory', destaque: 'manteiga', mat: materia('f-papel', 'overlay', .9) + materia('f-tela', 'soft-light', .5), html: `
     <p class="lead z3" style="left:90px;top:160px;width:900px">enquanto a promessa passa de ano,<br>a sua <b>marca fica:</b></p>
     <h1 class="poster falha z3" style="left:84px;top:290px;font-size:330px">365<br>DIAS</h1>
@@ -140,7 +140,7 @@ const L = [
     <h1 class="poster falha z4" style="left:0;width:1080px;text-align:center;top:240px;font-size:270px">MARCA É</h1>
     <h1 class="serif falha z4" style="left:0;width:1080px;text-align:center;top:470px;font-size:300px"><em>agenda.</em></h1>
     ${obj('04-agenda-aberta', 90, 645, 600, 'z3')}
-    <p class="apoio z4" style="left:735px;top:880px;width:255px;font-size:32px">tem dia marcado, tem processo e <b>tem alguém cuidando dela.</b></p>` },
+    <p class="apoio z4" style="left:710px;top:880px;width:290px;font-size:31px">tem dia marcado,<br>tem processo<br>e <b>tem alguém<br>cuidando dela.</b></p>` },
   { fundo: 'lavanda-2', cor: 'tinta', destaque: 'violeta', mat: materia('f-amassado', 'overlay', 1) + materia('f-tela', 'soft-light', .5), html: `
     <span class="pilula z3" style="left:90px;top:140px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
     <h1 class="serif falha z3" style="left:84px;top:250px;font-size:146px">qual meta<br>da sua lista<br>já vai pro<br>terceiro <em>ano?</em></h1>
@@ -175,6 +175,7 @@ function estrela(cx, cy, R, passo, op) {
 document.getElementById('estrelas').innerHTML = [[1080, 1150, 280, 22, .5], [2160, 260, 240, 20, .45], [3240, 1120, 300, 22, .5], [4320, 230, 240, 20, .45], [5400, 1130, 280, 22, .5], [40, 120, 200, 18, .35], [6440, 640, 220, 20, .4]].map((e) => estrela(...e)).join('');
 </script>
 <script src="palavra-curta.js"></script>
+<script src="viuva.js"></script>
 <script>
 Promise.all([document.fonts.ready, ...[...document.images].map((im) => im.complete ? 1 : new Promise((ok) => { im.onload = im.onerror = ok; }))])
   .then(() => Promise.all([document.fonts.load('italic 100px "Instrument Serif"'), document.fonts.load('100px Anton')])).then(() => { window.READY = true; });
