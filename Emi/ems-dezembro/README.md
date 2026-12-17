@@ -1,6 +1,6 @@
 # EMS · "ano que vem eu arrumo" (carrossel 6 × 1080 × 1350)
 
-**Status:** v2, esperando a aprovação da Emi. Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
+**Status:** v3, esperando a aprovação da Emi. A v1 (vetor) e a v2 (foto de cena) foram reprovadas. Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
 
 ## De onde veio
 
@@ -8,6 +8,16 @@ A referência é o post da @thaynarodriguespsi de 15/12/2026, salvo em `referenc
 
 - **Da referência veio** a ideia: o fim do ano, o tempo que voa e a reflexão de dezembro. Da linguagem veio a tipografia gigante passando perto do objeto, o contraste entre a serifa enorme e o texto pequeno, a textura de tela no fundo e o "passa pro lado".
 - **Da referência não veio:** o relógio (que é o objeto dela, e a pintura do Dalí não está em domínio público), a fonte manuscrita, o bloco de microtexto, o azul e as frases.
+
+## v3 (17/12/2026): a linguagem das refs, com textura
+
+Reprovação da v2: "não tem nada a ver com as refs que te mando, falta textura". Antes de redesenhar, li lado a lado as refs que a Emi já tinha mandado (Nicole Holz e LilyConts, na pasta do figurinhas raras, e esta de dezembro). Elas viraram as regras 41 a 48 do design system ("Conteúdo e ideias de post").
+
+- **Tipografia gigante e apertada como estrela:** Instrument Serif com falha de impressão, Anton em caixa alta onde a ref pede, uma palavra em itálico.
+- **Fundo de cor única com textura de verdade:** tela, papel, linho e papel amassado, geradas como imagens em cinza médio (`projeto/texturas/`) e aplicadas em overlay por cima de tudo, inclusive da letra.
+- **Objetos da v2 recortados e tratados em duotone** (`projeto/fotos/duotone/`), encaixados na letra.
+- **Cabeçalho e rodapé de revista:** "emilly silva · *ems* · design gráfico" em cima; o @ e "passa pro lado →" embaixo.
+- **Uma ref de diagramação por lâmina:** 1, a de dezembro (objeto em cima, pergunta e microtexto à direita, palavras gigantes embaixo); 2, Nicole 02 ("[a mesma]" com colchetes e lista com bolinhas); 3, LilyConts 04 (nota escura e "365 DIAS" condensado); 4, LilyConts 06 (pílula e "MARCA É" com o itálico atravessando); 5, Nicole 06 (título empilhado e cartão); 6, LilyConts 10 (título no alto, objeto e cartão rosa).
 
 ## v2 (17/12/2026): foto surreal no lugar dos vetores
 

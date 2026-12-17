@@ -4,110 +4,164 @@
 <meta charset="utf-8">
 <title>EMS · ano que vem eu arrumo</title>
 <style>
-/* EMS · "ano que vem eu arrumo" v2 · carrossel 6 × 1080 × 1350, margem de 90px.
-   Linguagem da ref (@thaynarodriguespsi): objeto surreal em foto de cena inteira, serifa gigante passando por trás do objeto
-   (recorte da mesma foto por cima), destaque em itálico na frente, pergunta em Poppins com peso misto, rodapé "passa pro lado". */
+/* EMS · "ano que vem eu arrumo" v3 · carrossel 6 × 1080 × 1350, margem de 90px.
+   Linguagem das refs da Emi (Nicole Holz, LilyConts, @thaynarodriguespsi): tipografia gigante e apertada como estrela,
+   fundo de uma cor com textura forte por cima de tudo (até da letra), objeto recortado em duotone encaixado na letra,
+   cabeçalho e rodapé finos de revista, apoio em cartões e pílulas. Uma ref de diagramação por lâmina. */
 @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Regular.ttf); }
 @font-face { font-family: "Instrument Serif"; font-style: italic; src: url(fonts/InstrumentSerif-Italic.ttf); }
 @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/Poppins-Regular.ttf); }
 @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/Poppins-Medium.ttf); }
 @font-face { font-family: Poppins; font-weight: 600; src: url(fonts/Poppins-SemiBold.ttf); }
+@font-face { font-family: Anton; src: url(fonts/Anton-Regular.ttf); }
 :root {
-  --ivory: #fffbde; --lavanda-2: #e4d6e6; --lavanda: #c0a5c4; --tinta: #2a1433; --ameixa: #3d1c46; --plum: #5b216c;
+  --ivory: #fffbde; --ivory-2: #f4edcb; --lavanda-2: #e4d6e6; --lavanda: #c0a5c4; --tinta: #2a1433; --ameixa: #3d1c46; --plum: #5b216c;
   --violeta: #6225d8; --violeta-2: #7b4df2; --pink: #dd34a8; --manteiga: #f2cf7a;
-  --serif: "Instrument Serif", Georgia, serif; --sans: Poppins, system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif; --sans: Poppins, system-ui, sans-serif; --poster: Anton, Impact, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 6480px; height: 1350px; overflow: hidden; font-family: var(--sans); position: relative; background: var(--tinta); }
 #faixa { display: flex; }
-.lamina { position: relative; width: 1080px; height: 1350px; overflow: hidden; flex: none; color: var(--cor); isolation: isolate; }
+.lamina { position: relative; width: 1080px; height: 1350px; overflow: hidden; flex: none; color: var(--cor); background: var(--fundo); isolation: isolate; }
 .lamina > * { position: absolute; }
-.foto, .recorte { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
-.foto { z-index: 0; } .atras { z-index: 1; } .recorte { z-index: 2; } .frente { z-index: 3; }
-.cab, .rod, .arroba { z-index: 3; }
+.z1 { z-index: 1; } .z2 { z-index: 2; } .z3 { z-index: 3; } .z4 { z-index: 4; }
+.obj { display: block; filter: drop-shadow(10px 14px 18px rgba(42,20,51,.35)); }
 
-.serif { font-family: var(--serif); font-weight: 400; line-height: .84; letter-spacing: -.03em; white-space: nowrap; }
+/* tipografia: apertada, gigante, com falha de impressão */
+.serif { font-family: var(--serif); font-weight: 400; line-height: .8; letter-spacing: -.035em; white-space: nowrap; }
+.poster { font-family: var(--poster); font-weight: 400; line-height: .86; letter-spacing: -.01em; white-space: nowrap; }
+.falha { filter: url(#falha); }
 em { font-style: italic; color: var(--destaque); padding-right: .03em; }
-.pergunta { font-size: 42px; line-height: 1.12; font-weight: 400; letter-spacing: -.01em; }
-.pergunta b, .apoio b { font-weight: 600; }
-.apoio { font-size: 30px; line-height: 1.25; font-weight: 400; }
-.pilula { display: inline-block; font-size: 30px; font-weight: 600; line-height: 1; padding: 20px 32px 21px; border-radius: 999px; white-space: nowrap; }
+.lead { font-size: 40px; line-height: 1.08; font-weight: 400; letter-spacing: -.015em; }
+.lead b, .apoio b, .cartao b { font-weight: 600; }
+.apoio { font-size: 30px; line-height: 1.22; font-weight: 400; letter-spacing: -.01em; }
+.pilula { display: inline-block; font-size: 32px; font-weight: 500; line-height: 1; padding: 20px 34px 22px; border-radius: 999px; white-space: nowrap; letter-spacing: -.01em; }
+.pilula b { font-weight: 600; }
+.cartao { border-radius: 26px; padding: 30px 34px; font-size: 27px; line-height: 1.22; letter-spacing: -.01em; }
+.micro { font-size: 12.5px; line-height: 1.32; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; text-align: justify; opacity: .55; }
 
-/* assinatura no topo e rodapé, como na ref */
-.cab { left: 90px; top: 90px; font-size: 24px; font-weight: 400; letter-spacing: .01em; }
-.cab b { font-weight: 600; }
-.rod { right: 90px; bottom: 98px; font-size: 22px; font-weight: 500; opacity: .9; }
+/* cabeçalho e rodapé de revista: três rótulos finos */
+.faixa-txt { left: 90px; right: 90px; display: flex; justify-content: space-between; align-items: center; font-size: 19px; font-weight: 500; letter-spacing: .04em; z-index: 5; }
+.faixa-txt .marca { font-family: var(--serif); font-style: italic; font-size: 34px; letter-spacing: 0; line-height: 1; }
+.topo { top: 82px; } .base { bottom: 82px; }
+.arroba { background: var(--pink); color: var(--ivory); font-size: 20px; font-weight: 500; padding: .3em .65em .34em .55em; border-radius: 4px; box-shadow: 3px 3px 0 var(--tinta); letter-spacing: 0; position: relative; }
+.arroba .ic { position: absolute; right: -22px; bottom: -22px; width: 28px; height: 28px; color: var(--tinta); }
 .ic { display: block; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
 .ic.cursor { --m: url(assets/i-cursor.png); } .ic.brilho { --m: url(assets/i-brilho.png); }
-.arroba { left: 90px; bottom: 90px; background: var(--pink); color: var(--ivory); font-size: 22px; font-weight: 500; padding: .32em .7em .36em .6em; border-radius: 4px; box-shadow: 3px 3px 0 var(--tinta); }
-.arroba .ic { position: absolute; right: -24px; bottom: -24px; width: 30px; height: 30px; color: var(--tinta); }
 
-/* por cima de tudo: tela de pintura + grão de impressão, contínuos na faixa */
-#tela, #grao { position: absolute; left: 0; top: 0; width: 6480px; height: 1350px; pointer-events: none; z-index: 10; }
-#tela { background:
-  repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4px),
-  repeating-linear-gradient(90deg, rgba(42,20,51,.06) 0 1px, transparent 1px 4px); mix-blend-mode: soft-light; }
-#grao { filter: url(#f-grao); opacity: .22; mix-blend-mode: overlay; }
+/* listas com bolinha, como na ref */
+ul { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+li { display: flex; align-items: center; gap: 20px; font-size: 34px; line-height: 1.1; letter-spacing: -.01em; }
+li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--bolinha); }
+
+/* matéria: cada lâmina a sua, por cima de tudo (até da letra) */
+.materia { inset: 0; width: 1080px; height: 1350px; pointer-events: none; z-index: 8; }
+#grao { position: absolute; left: 0; top: 0; width: 6480px; height: 1350px; pointer-events: none; z-index: 20; filter: url(#f-grao); opacity: .16; mix-blend-mode: soft-light; }
+#estrelas { position: absolute; left: 0; top: 0; width: 6480px; height: 1350px; pointer-events: none; z-index: 19; mix-blend-mode: soft-light; }
 </style>
 </head>
 <body>
 <div id="faixa"></div>
-<i id="tela"></i><i id="grao"></i>
+<svg id="estrelas" viewBox="0 0 6480 1350"></svg>
+<i id="grao"></i>
 <svg width="0" height="0" style="position:absolute">
-  <filter id="f-grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.1"/></filter>
+  <filter id="f-grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.12"/></filter>
+  <filter id="f-tela" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55 .018" numOctaves="2" seed="2" result="v"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".018 .55" numOctaves="2" seed="5" result="h"/>
+    <feComposite in="v" in2="h" operator="arithmetic" k2=".5" k3=".5" result="w"/>
+    <feDiffuseLighting in="w" surfaceScale="3.2" lighting-color="#fff" result="l"><feDistantLight azimuth="45" elevation="52"/></feDiffuseLighting>
+    <feColorMatrix in="l" type="saturate" values="0" result="g"/><feComponentTransfer in="g"><feFuncR type="linear" slope="1.5" intercept="-.32"/><feFuncG type="linear" slope="1.5" intercept="-.32"/><feFuncB type="linear" slope="1.5" intercept="-.32"/></feComponentTransfer>
+  </filter>
+  <filter id="f-linho" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".3 .012" numOctaves="3" seed="8" result="v"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .3" numOctaves="3" seed="12" result="h"/>
+    <feComposite in="v" in2="h" operator="arithmetic" k2=".55" k3=".45" result="w"/>
+    <feDiffuseLighting in="w" surfaceScale="4" lighting-color="#fff" result="l"><feDistantLight azimuth="60" elevation="48"/></feDiffuseLighting>
+    <feColorMatrix in="l" type="saturate" values="0" result="g"/><feComponentTransfer in="g"><feFuncR type="linear" slope="1.5" intercept="-.32"/><feFuncG type="linear" slope="1.5" intercept="-.32"/><feFuncB type="linear" slope="1.5" intercept="-.32"/></feComponentTransfer>
+  </filter>
+  <filter id="f-papel" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="5" seed="3" result="r"/>
+    <feDiffuseLighting in="r" surfaceScale="5" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+    <feColorMatrix in="l" type="saturate" values="0" result="g"/><feComponentTransfer in="g"><feFuncR type="linear" slope="1.5" intercept="-.32"/><feFuncG type="linear" slope="1.5" intercept="-.32"/><feFuncB type="linear" slope="1.5" intercept="-.32"/></feComponentTransfer>
+  </filter>
+  <filter id="f-amassado" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".007" numOctaves="5" seed="21" result="r"/>
+    <feDiffuseLighting in="r" surfaceScale="10" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="36"/></feDiffuseLighting>
+    <feColorMatrix in="l" type="saturate" values="0" result="g"/><feComponentTransfer in="g"><feFuncR type="linear" slope="1.5" intercept="-.32"/><feFuncG type="linear" slope="1.5" intercept="-.32"/><feFuncB type="linear" slope="1.5" intercept="-.32"/></feComponentTransfer>
+  </filter>
+  <filter id="falha" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.3" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="s"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9" result="d"/>
+    <feDisplacementMap in="s" in2="d" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
 </svg>
 <script>
+const materia = (f, modo, op) => `<img class="materia" src="texturas/${f.replace('f-', '')}.png" style="mix-blend-mode:${modo};opacity:${op}">`;
+const obj = (n, x, y, w, extra = '') => `<img class="obj ${extra}" src="fotos/duotone/${n}.png" style="left:${x}px;top:${y}px;width:${w}px">`;
+const micro = 'ano que vem eu arrumo. a frase mais dita em dezembro e a mais repetida em janeiro. ';
 const L = [
-  // 1 · capa: a folhinha vira passarinho
-  { foto: '01-capa', cor: 'ivory', destaque: 'manteiga', rod: 'passa pro lado →', html: `
-    <p class="pergunta frente" style="left:90px;top:160px">a frase mais dita em <b>dezembro:</b></p>
-    <h1 class="serif frente" style="left:76px;top:230px;font-size:210px;text-shadow:5px 6px 0 rgba(42,20,51,.5)">ano que vem</h1>
-    <h1 class="serif frente" style="left:80px;top:930px;font-size:250px;text-shadow:5px 6px 0 rgba(42,20,51,.55)">eu <em>arrumo.</em></h1>` },
-  // 2 · a lista sem fim
-  { foto: '02-lista', cor: 'tinta', destaque: 'violeta', rod: 'passa pro lado →', html: `
-    <p class="pergunta frente" style="left:90px;top:170px;width:520px">a lista de metas<br>é <b>sempre a mesma</b></p>
-    <h1 class="serif atras" style="left:66px;top:330px;font-size:300px">todo</h1>
-    <h1 class="serif frente" style="right:84px;top:560px;font-size:300px"><em>ano:</em></h1>
-    <p class="apoio frente" style="left:90px;top:860px;width:300px">academia, inglês, água… e lá no fim, <b>arrumar a marca.</b></p>` },
-  // 3 · o tempo parado
-  { foto: '03-ampulheta', cor: 'ivory', destaque: 'manteiga', rod: 'passa pro lado →', html: `
-    <p class="pergunta frente" style="left:90px;top:170px;width:700px">enquanto isso, <b>a sua marca ficou</b></p>
-    <h1 class="serif atras" style="left:60px;top:270px;font-size:520px;color:var(--lavanda)">365</h1>
-    <h1 class="serif frente" style="left:84px;top:700px;font-size:200px">dias<br><em>parada.</em></h1>
-    <p class="apoio frente" style="left:90px;top:1125px;width:560px;font-size:26px">um ano inteiro de gente vendo o seu perfil e <b>não lembrando de quem era.</b></p>` },
-  // 4 · promessa voa, agenda fica
-  { foto: '04-agenda', cab: 'left:auto;right:90px', cor: 'ivory', destaque: 'manteiga', rod: 'passa pro lado →', html: `
-    <h1 class="serif frente" style="right:84px;top:170px;font-size:200px">promessa</h1>
-    <p class="pergunta frente" style="right:90px;top:345px;text-align:right"><b>é pra academia.</b></p>
-    <h1 class="serif frente" style="right:84px;top:455px;font-size:200px">marca é</h1>
-    <h1 class="serif atras" style="right:70px;top:600px;font-size:270px"><em>agenda.</em></h1>
-    <p class="apoio frente" style="left:90px;top:960px;width:370px">tem dia marcado, tem processo e tem <b>alguém cuidando dela.</b></p>` },
-  // 5 · pergunta aberta
-  { foto: '05-bolas', cor: 'tinta', destaque: 'violeta', rod: 'passa pro lado →', html: `
-    <span class="pilula frente" style="left:90px;top:160px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
-    <h1 class="serif frente" style="left:88px;top:280px;font-size:140px;line-height:.9">qual meta da sua<br>lista já vai pro<br>terceiro <em>ano?</em></h1>
-    <p class="apoio frente" style="left:90px;top:1070px;width:360px">comenta aqui embaixo. <b>prometo não julgar.</b></p>` },
-  // 6 · chamada: o presente risca a lista
-  { foto: '06-presente', cor: 'ivory', destaque: 'manteiga', rod: 'emsdesign.com.br', html: `
-    <h1 class="serif frente" style="left:76px;top:170px;font-size:172px;text-shadow:5px 6px 0 rgba(42,20,51,.45)">pra riscar<br>da lista</h1>
-    <h1 class="serif frente" style="left:80px;top:480px;font-size:190px;text-shadow:5px 6px 0 rgba(42,20,51,.45)">de <em>verdade:</em></h1>
-    <p class="apoio frente" style="right:90px;top:740px;width:330px;text-align:right">identidade visual pra começar 2027 com <b>cara própria.</b></p>
-    <span class="pilula frente" style="right:90px;top:920px;background:var(--manteiga);color:var(--tinta);box-shadow:5px 5px 0 var(--tinta);transform:rotate(-3deg)">me chama na dm</span>` },
+  { fundo: 'violeta', cor: 'ivory', destaque: 'manteiga', mat: materia('f-tela', 'overlay', .85) + materia('f-papel', 'soft-light', .7), html: `
+    ${obj('01-capa', 40, 150, 560, 'z2')}
+    <p class="lead z3" style="left:640px;top:200px;width:350px">a frase mais dita em <b>dezembro</b> é sempre a mesma:</p>
+    <p class="micro z1" style="left:640px;top:400px;width:350px;color:var(--lavanda-2)">${micro.repeat(9)}</p>
+    <h1 class="serif falha z3" style="left:74px;top:760px;font-size:206px">ano que vem</h1>
+    <h1 class="serif falha z3" style="left:78px;top:935px;font-size:206px">eu <em style="font-size:262px">arrumo.</em></h1>` },
+  { fundo: 'ivory-2', cor: 'tinta', destaque: 'pink', mat: materia('f-papel', 'multiply', .0) + materia('f-papel', 'overlay', .9) + materia('f-tela', 'soft-light', .6), html: `
+    <p class="lead z3" style="left:0;width:1080px;text-align:center;top:180px">antes de prometer de novo,<br>repara numa <b>coisa:</b></p>
+    <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:300px;font-size:250px">[a mesma]</h1>
+    <h2 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:520px;font-size:118px;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:14px">lista de todo <em>ano</em></h2>
+    <ul class="z3" style="left:90px;top:745px;--bolinha:var(--violeta)">
+      <li>voltar pra academia</li><li>aprender inglês</li><li>beber mais água</li>
+      <li style="font-weight:600;color:var(--pink)">arrumar a marca</li></ul>
+    ${obj('02-lista', 690, 610, 300, 'z2')}
+    <div class="cartao z3" style="left:560px;top:1010px;width:400px;background:var(--violeta);color:var(--ivory);transform:rotate(3deg);box-shadow:6px 6px 0 var(--tinta)">copiado da lista do ano passado, <b>que copiou da retrasada.</b></div>` },
+  { fundo: 'ameixa', cor: 'ivory', destaque: 'manteiga', mat: materia('f-papel', 'overlay', .9) + materia('f-tela', 'soft-light', .5), html: `
+    <div class="cartao z3" style="left:90px;top:190px;width:330px;background:var(--tinta);color:var(--ivory);font-size:28px"><div style="font-size:26px;letter-spacing:.1em;margin-bottom:12px;color:var(--lavanda)">•••</div>enquanto a promessa passa de ano, <b>a sua marca fica:</b></div>
+    <h1 class="poster falha z3" style="right:90px;top:160px;font-size:360px;text-align:right">365<br>DIAS</h1>
+    <h1 class="serif falha z4" style="left:84px;top:700px;font-size:250px"><em>parada.</em></h1>
+    ${obj('03-ampulheta', 620, 790, 360, 'z2')}
+    <p class="apoio z3" style="left:90px;top:960px;width:480px">um ano inteiro de gente vendo o seu perfil e <b>não lembrando de quem era.</b></p>` },
+  { fundo: 'violeta-2', cor: 'ivory', destaque: 'manteiga', mat: materia('f-linho', 'overlay', .9) + materia('f-papel', 'soft-light', .5), html: `
+    <span class="pilula z3" style="left:50%;transform:translateX(-50%);top:180px;background:var(--manteiga);color:var(--tinta)"><b>promessa</b> é pra academia.</span>
+    <h1 class="poster falha z3" style="left:0;width:1080px;text-align:center;top:300px;font-size:300px">MARCA É</h1>
+    <h1 class="serif falha z4" style="left:74px;top:560px;font-size:300px"><em>agenda.</em></h1>
+    ${obj('04-agenda', 720, 690, 270, 'z4')}
+    <p class="apoio z3" style="left:90px;top:1000px;width:470px">tem dia marcado, tem processo e <b>tem alguém cuidando dela.</b></p>` },
+  { fundo: 'lavanda-2', cor: 'tinta', destaque: 'violeta', mat: materia('f-amassado', 'overlay', 1) + materia('f-tela', 'soft-light', .5), html: `
+    <span class="pilula z3" style="left:90px;top:180px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
+    <h1 class="serif falha z3" style="left:84px;top:310px;font-size:168px">qual meta<br>da sua lista<br>já vai pro<br>terceiro <em>ano?</em></h1>
+    <div class="cartao z3" style="left:690px;top:300px;width:300px;background:var(--violeta);color:var(--ivory);transform:rotate(3deg);box-shadow:6px 6px 0 var(--tinta)">comenta aqui embaixo. <b>prometo não julgar.</b></div>
+    ${obj('05-bolas', 280, 790, 700, 'z2')}` },
+  { fundo: 'violeta', cor: 'ivory', destaque: 'manteiga', mat: materia('f-tela', 'overlay', .85) + materia('f-papel', 'soft-light', .7), html: `
+    <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:180px;font-size:196px">pra riscar<br>da lista<br>de <em>verdade:</em></h1>
+    ${obj('06-presente', 390, 560, 480, 'z2')}
+    <div class="cartao z3" style="left:90px;top:850px;width:290px;background:var(--pink);color:var(--ivory);font-size:24px;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--tinta)">identidade visual pra começar 2027 com <b>cara própria.</b><div style="margin-top:14px;font-weight:600;font-size:26px">me chama na dm →</div></div>` },
 ];
-document.getElementById('faixa').innerHTML = L.map((l) => `
-<section class="lamina" style="--cor:var(--${l.cor});--destaque:var(--${l.destaque})">
-  <img class="foto" src="fotos/${l.foto}-1080.jpg">
-  <img class="recorte" src="fotos/recortes/${l.foto}.png">
-  <div class="cab" style="${l.cab || ''}"><b>emilly silva</b> · designer gráfico</div>
+document.getElementById('faixa').innerHTML = L.map((l, k) => `
+<section class="lamina" style="--fundo:var(--${l.fundo});--cor:var(--${l.cor});--destaque:var(--${l.destaque})">
+  <div class="faixa-txt topo"><span>emilly silva</span><span class="marca">ems</span><span>design gráfico</span></div>
   ${l.html}
-  <span class="arroba">@itsemsdesign<i class="ic cursor"></i></span>
-  <span class="rod">${l.rod}</span>
+  ${l.mat}
+  <div class="faixa-txt base"><span class="arroba">@itsemsdesign<i class="ic cursor"></i></span><span>${k < 5 ? 'passa pro lado →' : 'emsdesign.com.br'}</span></div>
 </section>`).join('');
+function estrela(cx, cy, R, passo, op) {
+  let s = '';
+  for (let y = -R; y <= R; y += passo) for (let x = -R; x <= R; x += passo) {
+    const d = Math.pow(Math.pow(Math.abs(x), .62) + Math.pow(Math.abs(y), .62), 1 / .62) / R;
+    if (d >= 1) continue;
+    s += `<circle cx="${cx + x}" cy="${cy + y}" r="${(passo * .5 * (1 - d * .72)).toFixed(1)}"/>`;
+  }
+  return `<g fill="#fff" opacity="${op}">${s}</g>`;
+}
+document.getElementById('estrelas').innerHTML = [[1080, 1150, 280, 22, .5], [2160, 260, 240, 20, .45], [3240, 1120, 300, 22, .5], [4320, 230, 240, 20, .45], [5400, 1130, 280, 22, .5], [40, 120, 200, 18, .35], [6440, 640, 220, 20, .4]].map((e) => estrela(...e)).join('');
 </script>
 <script src="palavra-curta.js"></script>
 <script>
 Promise.all([document.fonts.ready, ...[...document.images].map((im) => im.complete ? 1 : new Promise((ok) => { im.onload = im.onerror = ok; }))])
-  .then(() => document.fonts.load('italic 100px "Instrument Serif"')).then(() => { window.READY = true; });
+  .then(() => Promise.all([document.fonts.load('italic 100px "Instrument Serif"'), document.fonts.load('100px Anton')])).then(() => { window.READY = true; });
 </script>
 </body>
 </html>
