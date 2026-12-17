@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>EMS · coisas que eu desejo pra você</title>
+<title>EMS · calendário do advento de desejos</title>
 <style>
   @font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.ttf)}
   @font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
@@ -17,40 +17,54 @@
   .camada{position:absolute;inset:0;pointer-events:none}
   .lam{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
   .abs{position:absolute}
-  .cab{position:absolute;left:90px;right:90px;top:90px;display:flex;justify-content:space-between;font:500 19px/1 Poppins;letter-spacing:.05em;z-index:8}
-  .bloco{position:absolute;left:90px;right:90px;text-align:center;z-index:5}
-  .desejo{font:italic 400 220px/.78 "Instrument Serif";letter-spacing:-.03em}
-  .tit{font:400 100px/.84 "Instrument Serif";letter-spacing:-.045em;white-space:nowrap}
-  .mod{font:600 46px/1 Poppins;letter-spacing:-.01em}
-  .apoio{font:400 29px/1.32 Poppins}
+  .cab{position:absolute;left:90px;right:90px;top:90px;display:flex;justify-content:space-between;font:500 19px/1 Poppins;letter-spacing:.05em;color:var(--ivory);z-index:8}
+  .desejo{font:italic 400 200px/.78 "Instrument Serif";letter-spacing:-.03em;color:var(--manteiga)}
+  .tit{font:400 104px/.84 "Instrument Serif";letter-spacing:-.045em;white-space:nowrap;color:var(--ivory)}
+  .mod{font:600 44px/1 Poppins;letter-spacing:-.01em;color:var(--ivory)}
+  .apoio{font:400 28px/1.32 Poppins;color:var(--ivory)}
   .apoio b{font-weight:600}
-  .pill{display:inline-block;font:600 29px/1 Poppins;padding:16px 28px 15px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 22px rgba(42,20,51,.22)}
+  .num{display:inline-block;font:600 21px/1 Poppins;letter-spacing:.14em;padding:11px 18px 10px;border-radius:999px;background:var(--manteiga);color:var(--tinta)}
+  .pill{display:inline-block;font:600 28px/1 Poppins;padding:16px 28px 15px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 22px rgba(18,6,24,.3)}
   .handle{position:absolute;font:500 24px/1 Poppins;color:var(--ivory);background:var(--pink);padding:.34em .75em .36em .55em;border-radius:4px;box-shadow:3px 3px 0 var(--tinta);z-index:9}
   .handle svg{position:absolute;width:26px;left:-16px;bottom:-20px}
-  .obj{position:absolute;z-index:6;filter:drop-shadow(0 26px 24px rgba(42,20,51,.38)) drop-shadow(0 4px 4px rgba(42,20,51,.22))}
-  /* calendário */
-  .cal{position:absolute;width:500px;background:var(--ivory);border-radius:22px;overflow:hidden;z-index:6;box-shadow:0 30px 50px rgba(18,6,24,.45)}
-  .cal .topo{background:var(--wine);color:var(--ivory);font:600 24px/1 Poppins;letter-spacing:.3em;text-align:center;padding:22px 0 20px}
-  .cal .grade{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 6px;padding:22px 26px 28px;text-align:center}
-  .cal .sem{font:600 17px/1 Poppins;color:var(--lavanda);letter-spacing:.05em}
-  .cal .d{width:46px;height:46px;margin:0 auto;border-radius:50%;font:600 18px/46px Poppins;color:var(--tinta)}
-  .cal .d.on{background:var(--pink);color:var(--ivory)}
-  .cal .d.vz{color:transparent}
-  /* notificação de pix */
-  .noti{position:absolute;width:800px;display:flex;align-items:center;gap:24px;background:rgba(255,251,222,.97);border-radius:28px;padding:24px 32px;z-index:6;box-shadow:0 18px 36px rgba(42,20,51,.18)}
-  .noti .ic{flex:none;width:62px;height:62px;border-radius:16px;background:var(--violeta);display:grid;place-items:center}
-  .noti .ic i{width:24px;height:24px;border:5px solid var(--ivory);border-radius:5px;transform:rotate(45deg)}
-  .noti .tx{flex:1}
-  .noti .l1{display:flex;justify-content:space-between;font:500 20px/1 Poppins;color:#8a7392}
-  .noti .l2{font:600 31px/1.1 Poppins;color:var(--tinta);margin-top:9px}
+
+  /* ---------- portinhas de papel ---------- */
+  .buraco{position:absolute;overflow:hidden;background:#140818;
+    box-shadow:0 0 0 3px rgba(255,251,222,.10), 0 0 0 4px rgba(18,6,24,.35)}
+  .buraco .foto{position:absolute;inset:-2px;background-size:cover;background-repeat:no-repeat}
+  .buraco::after{content:"";position:absolute;inset:0;border-radius:inherit;
+    box-shadow:inset 16px 20px 26px rgba(10,3,16,.72), inset -4px -4px 10px rgba(10,3,16,.35)}
+  .abaw{position:absolute;perspective:1300px;filter:drop-shadow(-10px 18px 18px rgba(14,4,20,.45))}
+  .aba{position:absolute;inset:0;transform-style:preserve-3d}
+  .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+  .frente{background:var(--violeta);
+    box-shadow:inset 0 0 0 2px rgba(42,20,51,.38), inset 0 0 0 4px rgba(255,251,222,.09)}
+  .frente::before{content:"";position:absolute;inset:0;background-image:var(--tx-linho);background-size:400px;mix-blend-mode:multiply;opacity:.55}
+  .frente .n{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:italic 400 130px/1 "Instrument Serif";color:var(--manteiga);letter-spacing:-.03em}
+  .costas{transform:rotateY(180deg);background:var(--ivory-2)}
+  .costas::before{content:"";position:absolute;inset:0;background-image:var(--tx-fibra);background-size:520px;mix-blend-mode:multiply;opacity:.8}
+  .costas::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 40px rgba(91,33,108,.2);background:linear-gradient(90deg,rgba(91,33,108,.28),transparent 45%,rgba(255,255,255,.12) 80%,rgba(91,33,108,.12))}
+  .costas .n{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:italic 400 110px/1 "Instrument Serif";color:var(--pink);letter-spacing:-.03em}
+  /* fechada: a linha de picote em volta */
+  .fechada .frente{box-shadow:inset 0 0 0 3px rgba(42,20,51,.5), inset 0 0 0 6px rgba(255,251,222,.16), inset -10px -12px 24px rgba(18,6,24,.25), inset 8px 8px 18px rgba(255,251,222,.08)}
+  .fechada{filter:drop-shadow(0 8px 10px rgba(14,4,20,.35))}
+
+  /* notificação de pix colada no painel */
+  .noti{position:absolute;display:flex;align-items:center;gap:20px;background:var(--ivory);border-radius:26px;padding:20px 28px;z-index:12;box-shadow:0 18px 34px rgba(14,4,20,.4)}
+  .noti .ic{flex:none;width:56px;height:56px;border-radius:15px;background:var(--violeta);display:grid;place-items:center}
+  .noti .ic i{width:22px;height:22px;border:5px solid var(--ivory);border-radius:5px;transform:rotate(45deg)}
+  .noti .l1{display:flex;justify-content:space-between;gap:40px;font:500 19px/1 Poppins;color:#8a7392}
+  .noti .l2{font:600 27px/1.15 Poppins;color:var(--tinta);margin-top:8px}
   .guia{position:absolute;left:90px;top:90px;width:900px;height:1170px;outline:2px dashed #0f0;z-index:99}
 </style>
 </head>
 <body>
 <div class="faixa" id="faixa">
   <div class="camada" id="fundos"></div>
-  <div class="camada" id="pontes"></div>
+  <div class="camada" id="estampa"></div>
   <div class="camada" id="conteudos"></div>
+  <div class="camada" id="portas"></div>
+  <div class="camada" id="frente"></div>
   <div class="camada" id="graos"></div>
 </div>
 <script>
@@ -69,23 +83,28 @@ setTx('relevo', relevo(700, .035, 5, 3, 2.2));
 setTx('amassado', relevo(900, '0.009 0.012', 5, 21, 6));
 setTx('linho', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.9 .035' numOctaves='2' seed='7' result='h'/><feTurbulence type='fractalNoise' baseFrequency='.035 .9' numOctaves='2' seed='3' result='v'/><feBlend in='h' in2='v' mode='multiply'/><feColorMatrix type='matrix' values='0 0 0 0 .1  0 0 0 0 .04  0 0 0 0 .2  0 0 0 -1.3 1'/></filter><rect width='100%' height='100%' filter='url(#l)'/></svg>`));
 setTx('fibra', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .42  0 0 0 -.9 .62'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`));
-const camada = (id) => document.getElementById(id);
-function lamina(k, html, fundo) {
-  camada('fundos').insertAdjacentHTML('beforeend', `<div class="lam" style="left:${k * W}px">${fundo}</div>`);
-  camada('conteudos').insertAdjacentHTML('beforeend', `<div class="lam" id="l${k}" style="left:${k * W}px">${html}</div>`);
-  if (params.has('guia')) camada('graos').insertAdjacentHTML('beforeend', `<div class="lam" style="left:${k * W}px"><div class="guia"></div></div>`);
-}
-const fundo = (cor, tx, size, op) => `<div class="abs" style="inset:0;background:var(--${cor})"></div>` +
-  (tx ? `<div class="abs" style="inset:0;background-image:var(--tx-${tx});background-size:${size}px;mix-blend-mode:multiply;opacity:${op}"></div>` : '');
-const cab = (cor) => `<div class="cab" style="color:${cor}"><span>@itsemsdesign</span><span>desejos de natal · 2026</span></div>`;
-const CURSOR = `<svg viewBox="0 0 24 24"><path d="M3 2 L20 11 L12 13 L8 21 Z" fill="${T}" stroke="${C('ivory')}" stroke-width="2" stroke-linejoin="round"/></svg>`;
-const handle = (x = 90, y = 1196, bg = 'var(--pink)') => `<div class="handle" style="left:${x}px;top:${y}px;background:${bg}">@itsemsdesign${CURSOR}</div>`;
-const obj = (src, x, y, w, r = 0) => `<img class="obj" src="natal/recortes/${src}.png" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">`;
-const brilho = (x, y, tam, r = 0) => `<img class="abs" src="assets/i-brilho-manteiga.png" style="left:${x}px;top:${y}px;width:${tam}px;transform:rotate(${r}deg);z-index:7">`;
-const pill = (txt, bg, cor, r = 0) => `<span class="pill" style="background:${bg};color:${cor};transform:rotate(${r}deg)">${txt}</span>`;
 
-/* estrela em retícula (HalftoneStar): faz o papel da flor apagada da referência, sempre atravessando um corte */
-function estrelaReticula(tam, cor, passo = 22) {
+const camada = (id) => document.getElementById(id);
+const add = (id, html) => camada(id).insertAdjacentHTML('beforeend', html);
+function lamina(k, html) {
+  add('conteudos', `<div class="lam" id="l${k}" style="left:${k * W}px">${html}</div>`);
+  if (params.has('guia')) add('graos', `<div class="lam" style="left:${k * W}px"><div class="guia"></div></div>`);
+}
+const cab = () => `<div class="cab"><span>@itsemsdesign</span><span>calendário do advento · 2026</span></div>`;
+const CURSOR = `<svg viewBox="0 0 24 24"><path d="M3 2 L20 11 L12 13 L8 21 Z" fill="${T}" stroke="${C('ivory')}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const handle = (x = 90, y = 1196) => `<div class="handle" style="left:${x}px;top:${y}px">@itsemsdesign${CURSOR}</div>`;
+const pill = (txt, bg, cor, r = 0) => `<span class="pill" style="background:${bg};color:${cor};transform:rotate(${r}deg)">${txt}</span>`;
+const brilho = (x, y, tam, r = 0, cam = 'estampa', op = 1) => add(cam, `<img class="abs" src="assets/i-brilho-manteiga.png" style="left:${x}px;top:${y}px;width:${tam}px;transform:rotate(${r}deg);opacity:${op}">`);
+
+/* ---------- o painel: uma peça só, de ponta a ponta ---------- */
+add('fundos', `<div class="abs" style="inset:0;background:
+    radial-gradient(1200px 900px at 8% 30%, rgba(123,77,242,.55), transparent 70%),
+    radial-gradient(1100px 900px at 50% 80%, rgba(91,33,108,.55), transparent 70%),
+    radial-gradient(1200px 900px at 92% 30%, rgba(123,77,242,.45), transparent 70%), var(--violeta)"></div>
+  <div class="abs" style="inset:0;background-image:var(--tx-linho);background-size:400px;mix-blend-mode:multiply;opacity:.55"></div>`);
+
+/* estampa do painel: estrelas em retícula impressas */
+function estrelaReticula(tam, cor, passo = 20) {
   const cv = document.createElement('canvas'); cv.width = cv.height = tam; const ctx = cv.getContext('2d');
   const c = tam / 2, R = tam / 2, m = document.createElement('canvas').getContext('2d'); m.canvas.width = m.canvas.height = tam;
   m.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * .45 : R * .95; m.lineTo(c + rr * Math.cos(a), c + rr * Math.sin(a)); } m.closePath();
@@ -96,115 +115,143 @@ function estrelaReticula(tam, cor, passo = 22) {
   }
   return cv.toDataURL();
 }
-const ponte = (x, y, tam, cor, op, r = 0) => camada('pontes').insertAdjacentHTML('beforeend',
-  `<img class="abs" src="${estrelaReticula(tam, cor)}" style="left:${x}px;top:${y}px;width:${tam}px;opacity:${op};transform:rotate(${r}deg)">`);
+const estampa = (x, y, tam, op, r = 0, cor = C('lavanda')) => add('estampa', `<img class="abs" src="${estrelaReticula(tam, cor)}" style="left:${x}px;top:${y}px;width:${tam}px;opacity:${op};transform:rotate(${r}deg)">`);
 
-/* ================= 1 · capa (marfim): xícara com gorrinho, como na referência ================= */
-lamina(0, `${cab(T)}
-  <div class="abs" style="left:90px;top:200px;color:var(--tinta);z-index:5">
-    <div class="mod">coisas que eu</div>
-    <div class="tit" style="font-size:310px;line-height:.78;margin-top:20px;margin-left:-14px">desejo</div>
-    <div class="desejo" style="font-size:215px;color:var(--pink);margin-top:-6px;margin-left:-6px">pra você,</div>
-  </div>
-  ${obj('caneca', 610, 590, 420, 6)}
-  ${brilho(560, 1010, 64, -10)}
-  <div class="abs mod" style="left:90px;top:1000px;color:var(--tinta);font-size:52px;line-height:1.08;z-index:5">que tem marca,<br>neste natal.</div>
-  <div class="abs" style="right:90px;bottom:104px;font:600 18px/1 Poppins;letter-spacing:.18em;color:var(--tinta);z-index:5">ARRASTA <span style="color:var(--pink)">PRO LADO</span></div>
-  ${handle()}`, fundo('ivory', 'fibra', 520, .55));
+/* ---------- portinha: buraco + aba ----------
+   eixo 'l' = dobradiça na esquerda (abre pra esquerda), 'r' = na direita.  ang = quanto abriu. */
+function buraco(x, y, w, h, rad, foto, pos, extra = '') {
+  add('portas', `<div class="buraco" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${rad}">
+    ${foto ? `<div class="foto" style="background-image:url(cenas/${foto}.png);background-position:${pos}"></div>` : ''}${extra}</div>`);
+}
+function aba(x, y, w, h, rad, num, eixo, ang, costas = '') {
+  const deg = eixo === 'l' ? -ang : ang;
+  const org = eixo === 'l' ? 'left center' : 'right center';
+  add('portas', `<div class="abaw ${ang === 0 ? 'fechada' : ''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;perspective-origin:${eixo === 'l' ? '0%' : '100%'} 50%">
+    <div class="aba" style="transform-origin:${org};transform:rotateY(${deg}deg)">
+      <div class="face frente" style="border-radius:${rad}"><div class="n">${num}</div></div>
+      <div class="face costas" style="border-radius:${rad}">${costas || `<div class="n">${num}</div>`}</div>
+    </div></div>`);
+}
+const porta = (x, y, w, h, rad, num, foto, pos, eixo, ang) => { buraco(x, y, w, h, rad, foto, pos); aba(x, y, w, h, rad, num, eixo, ang); };
+const fechada = (x, y, w, h, rad, num) => aba(x, y, w, h, rad, num, 'l', 0);
 
-/* ================= 2 · aprovação (violeta): só tipografia e pílulas ================= */
-lamina(1, `${cab(C('ivory'))}
-  <div class="bloco" style="top:200px;color:var(--ivory)">
-    <div class="desejo" style="color:var(--manteiga);font-size:250px">desejo</div>
-    <div class="tit" style="margin-top:18px;font-size:118px">que o seu cliente</div>
-    <div class="tit" style="font-size:118px">aprove tudo</div>
-    <div class="tit" style="font-size:118px">de primeira</div>
+/* =============== 1 · capa =============== */
+lamina(0, `${cab()}
+  <div class="abs" style="left:90px;top:190px;z-index:5">
+    <div class="mod">montei um calendário do advento</div>
+    <div class="tit" style="font-size:172px;margin-top:26px;margin-left:-8px">com desejos</div>
+    <div class="tit" style="font-size:172px;margin-left:-8px">pra sua <span class="desejo" style="font-size:200px">marca.</span></div>
   </div>
-  <div class="bloco" style="top:790px;display:flex;flex-direction:column;align-items:center;gap:16px">
+  <div class="abs apoio" style="left:90px;top:700px;width:380px;z-index:5">um desejo atrás de cada porta. <b>arrasta pra ir abrindo.</b></div>
+  <div class="abs" style="left:90px;top:860px;z-index:5">${pill('abre a primeira →', 'var(--wine)', 'var(--ivory)', -2)}</div>
+  ${handle()}`);
+/* a porta 01, entreaberta, com luz saindo */
+buraco(560, 640, 380, 480, '26px', '01-cartinha', 'center 86%',
+  `<div class="abs" style="inset:0;background:radial-gradient(circle at 30% 50%, rgba(242,207,122,.55), transparent 60%);mix-blend-mode:screen"></div>`);
+aba(560, 640, 380, 480, '26px', '01', 'l', 62);
+brilho(500, 600, 76, -12, 'frente');
+brilho(930, 1060, 56, 18, 'frente');
+
+/* =============== 2 · desejo 01: aprovação =============== */
+lamina(1, `${cab()}
+  <div class="abs" style="left:90px;right:90px;top:180px;text-align:center;z-index:5">
+    <span class="num">DESEJO Nº 01</span>
+    <div class="desejo" style="margin-top:22px">desejo</div>
+    <div class="tit" style="margin-top:10px">que o seu cliente</div>
+    <div class="tit">aprove de primeira</div>
+  </div>
+  <div class="abs" style="left:90px;top:720px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;z-index:5">
     ${pill('sem refação,', 'var(--ivory)', T, -3)}
     ${pill('sem “só um ajustezinho”', 'var(--lavanda)', T, 2)}
-    ${pill('e sem surtar no meio do caminho.', 'var(--ameixa)', 'var(--ivory)', -1.5)}
+    ${pill('e sem surtar no meio.', 'var(--wine)', 'var(--ivory)', -1.5)}
   </div>
-  ${handle()}`, fundo('violeta', 'linho', 400, .55));
+  ${handle()}`);
+porta(W + 580, 650, 380, 490, '26px', '01', '03-aprovado', '62% 84%', 'r', 122);   // a aba atravessa pra lâmina 3
 
-/* ================= 3 · agenda (ameixa): calendário ================= */
-const dias = (() => {
-  const cheios = new Set([2,3,5,6,7,8,9,12,13,14,15,16,19,20,21,22,23,26,27,28,29,30]);
-  let h = ['d','s','t','q','q','s','s'].map((s) => `<div class="sem">${s.toUpperCase()}</div>`).join('');
-  for (let i = 0; i < 4; i++) h += `<div class="d vz">.</div>`;   // 1º de janeiro de 2027 cai numa sexta
-  for (let d = 1; d <= 31; d++) h += `<div class="d ${cheios.has(d) ? 'on' : ''}">${d}</div>`;
-  return h;
-})();
-lamina(2, `${cab(C('ivory'))}
-  <div class="bloco" style="top:190px;color:var(--ivory)">
-    <div class="desejo" style="color:var(--manteiga)">desejo</div>
-    <div class="tit" style="margin-top:14px">que a sua agenda de</div>
-    <div class="tit">janeiro fique cheia</div>
+/* porta fechada no corte 1|2 */
+fechada(W - 100, 1000, 200, 150, '20px', '7');
+
+/* =============== 3 · desejo 02: agenda =============== */
+lamina(2, `${cab()}
+  <div class="abs" style="left:90px;top:180px;z-index:5">
+    <span class="num">DESEJO Nº 02</span>
+    <div class="desejo" style="margin-top:22px;margin-left:-6px">desejo</div>
+    <div class="tit" style="margin-top:10px;font-size:98px">que a sua agenda de</div>
+    <div class="tit" style="font-size:98px">janeiro fique cheia</div>
   </div>
-  <div class="abs apoio" style="left:90px;top:760px;width:330px;color:var(--ivory);z-index:5">e que o ano já comece com <b>cliente bom, prazo justo e tranquilidade.</b></div>
-  <div class="cal" style="left:470px;top:640px;transform:rotate(4deg)"><div class="topo">JANEIRO 2027</div><div class="grade">${dias}</div></div>
-  ${brilho(900, 590, 80, 12)}
-  ${handle()}`, fundo('ameixa', 'grao', 300, .5));
+  ${handle()}`);
+porta(2 * W + 480, 680, 440, 500, '220px 220px 24px 24px', '02', '02-agenda', '78% 82%', 'l', 104);
+brilho(2 * W + 900, 640, 80, 12, 'frente');
 
-/* ================= 4 · pix (lavanda): notificações ================= */
-const noti = (txt, x, y, r, tempo = 'agora') => `<div class="noti" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><div class="ic"><i></i></div><div class="tx"><div class="l1"><span>pix recebido</span><span>${tempo}</span></div><div class="l2">${txt}</div></div></div>`;
-lamina(3, `${cab(T)}
-  <div class="bloco" style="top:190px;color:var(--tinta)">
-    <div class="desejo" style="color:var(--pink)">desejo</div>
-    <div class="tit" style="margin-top:14px">muito pix caindo</div>
+/* porta fechada no corte 3|4 */
+fechada(3 * W - 110, 1180, 220, 120, '18px', '12');
+
+/* =============== 4 · desejo 03: pix =============== */
+lamina(3, `${cab()}
+  <div class="abs" style="left:90px;right:90px;top:180px;text-align:center;z-index:5">
+    <span class="num">DESEJO Nº 03</span>
+    <div class="desejo" style="margin-top:22px">desejo</div>
+    <div class="tit" style="margin-top:10px">muito pix caindo</div>
     <div class="tit">na sua conta,</div>
   </div>
-  ${noti('projeto fechado,', 140, 680, -1.5)}
-  ${noti('sinal pago na hora,', 110, 845, 1, '2 min')}
-  ${noti('e cliente que volta e ainda indica.', 140, 1010, -1, '5 min')}
-  ${handle(780, 1196, 'var(--violeta)')}`, fundo('lavanda-2', 'amassado', 900, .35));
+  ${handle(780, 1196)}`);
+porta(3 * W + 300, 610, 460, 460, '50%', '03', '04-pix', 'center 84%', 'l', 118);
+add('frente', `<div class="noti" style="left:${3 * W + 250}px;top:1010px;transform:rotate(-2deg)"><div class="ic"><i></i></div><div><div class="l1"><span>pix recebido</span><span>agora</span></div><div class="l2">projeto fechado e cliente que volta.</div></div></div>`);
 
-/* ================= 5 · brilho (violeta): um objeto só ================= */
-lamina(4, `${cab(C('ivory'))}
-  <div class="abs" style="left:330px;top:560px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(242,207,122,.5),rgba(242,207,122,.12) 45%,transparent 70%);z-index:4"></div>
-  <div class="bloco" style="top:190px;color:var(--ivory)">
-    <div class="desejo" style="color:var(--manteiga)">desejo</div>
-    <div class="tit" style="margin-top:14px">que a sua marca</div>
+/* =============== 5 · desejo 04: brilho =============== */
+lamina(4, `${cab()}
+  <div class="abs" style="left:90px;right:90px;top:180px;text-align:center;z-index:5">
+    <span class="num">DESEJO Nº 04</span>
+    <div class="desejo" style="margin-top:22px">desejo</div>
+    <div class="tit" style="margin-top:10px">que a sua marca</div>
     <div class="tit">brilhe muito</div>
   </div>
-  <div class="abs apoio" style="left:90px;top:760px;width:380px;color:var(--ivory);z-index:5">e seja a primeira que vem na cabeça <b>quando alguém precisar do que você faz.</b></div>
-  ${obj('estrela', 480, 660, 520, -8)}
-  ${brilho(470, 700, 80, -8)}${brilho(930, 640, 60, 14)}${brilho(900, 1130, 70, 6)}
-  ${handle()}`, fundo('violeta', 'linho', 400, .55));
+  <div class="abs apoio" style="left:580px;top:760px;width:320px;z-index:5">e seja a primeira que vem na cabeça <b>quando alguém precisar do que você faz.</b></div>
+  ${handle()}`);
+porta(4 * W + 130, 600, 380, 520, '190px', '04', '05-brilho', '64% 86%', 'l', 125);   // a aba atravessa pra lâmina 4
+brilho(4 * W + 590, 1010, 70, -8, 'frente');
 
-/* ================= 6 · férias: a foto ocupa a lâmina, como a praia da referência ================= */
-lamina(5, `${cab(C('ivory'))}
-  <div class="bloco" style="top:190px;color:var(--ivory)">
-    <div class="desejo" style="color:var(--manteiga);text-shadow:0 6px 28px rgba(42,20,51,.3)">desejo</div>
-    <div class="tit" style="margin-top:14px;text-shadow:0 4px 22px rgba(42,20,51,.3)">férias de verdade,</div>
-    <div style="margin-top:34px">${pill('sem abrir o notebook <s style="text-decoration-color:var(--pink);text-decoration-thickness:3px">“só pra responder um e-mail”</s>', 'var(--ameixa)', 'var(--ivory)', -1.5)}</div>
+/* =============== 6 · desejo 05: férias (a porta dupla) =============== */
+lamina(5, `${cab()}
+  <div class="abs" style="left:90px;right:90px;top:180px;text-align:center;z-index:5">
+    <span class="num">DESEJO Nº 05</span>
+    <div class="desejo" style="margin-top:22px">desejo</div>
+    <div class="tit" style="margin-top:10px">férias de verdade,</div>
+    <div style="margin-top:26px">${pill('sem abrir o notebook <s style="text-decoration-color:var(--pink);text-decoration-thickness:3px">“só pra responder um e-mail”</s>', 'var(--ameixa)', 'var(--ivory)', -1.5)}</div>
   </div>
-  ${handle()}`, `<img src="cenas/06-ferias.png" style="width:1080px;height:1350px;display:block">`);
+  ${handle()}`);
+buraco(5 * W + 150, 640, 780, 500, '26px', '06-ferias', 'center 80%');
+aba(5 * W + 150, 640, 390, 500, '26px 0 0 26px', '05', 'l', 118);
+aba(5 * W + 540, 640, 390, 500, '0 26px 26px 0', '05', 'r', 118);
 
-/* ================= 7 · chamada (marfim): o presente ================= */
-lamina(6, `${cab(T)}
-  <div class="bloco" style="top:200px;color:var(--tinta)">
-    <div class="mod">e o último da lista:</div>
-    <div class="tit" style="font-size:118px;margin-top:24px">que o seu presente</div>
-    <div class="tit" style="font-size:118px">seja uma marca <span class="desejo" style="font-size:150px;color:var(--pink)">nova.</span></div>
+/* =============== 7 · a porta 24, fechada =============== */
+lamina(6, `${cab()}
+  <div class="abs" style="left:90px;right:90px;top:180px;text-align:center;z-index:5">
+    <div class="mod">e a porta nº 24?</div>
+    <div class="tit" style="margin-top:26px">essa só abre na dm:</div>
+    <div class="tit">uma marca <span class="desejo" style="font-size:140px">nova.</span></div>
   </div>
-  ${obj('presente', 90, 620, 420, -4)}
-  <div class="abs" style="left:560px;top:720px;width:430px;z-index:5">
-    <div class="apoio" style="color:var(--tinta)">qual desses desejos <b>você quer pra 2027?</b> me conta nos comentários.</div>
-    <div style="margin-top:28px">${pill('me chama na dm →', 'var(--wine)', 'var(--ivory)')}</div>
+  <div class="abs" style="left:0;right:0;top:530px;text-align:center;z-index:5">
+    ${pill('me chama na dm →', 'var(--wine)', 'var(--ivory)', -1.5)} ${pill('e comenta o seu nº', 'var(--ivory)', T, 1.5)}
   </div>
-  <img class="abs" src="assets/i-xoxo.png" style="left:800px;top:1180px;width:170px;transform:rotate(-6deg);z-index:7">
-  ${handle()}`, fundo('ivory', 'fibra', 520, .55));
+  ${handle(780, 1196)}`);
+fechada(6 * W + 400, 650, 400, 500, '200px 200px 26px 26px', '24');
+add('portas', `<div class="abs" style="left:${6 * W + 400}px;top:650px;width:400px;height:500px;border-radius:200px 200px 26px 26px;overflow:hidden;z-index:3">
+  <div class="abs" style="left:300px;top:0;width:44px;height:500px;background:linear-gradient(90deg,#d9b25c,#f6dc94 45%,#d9b25c);box-shadow:0 0 10px rgba(14,4,20,.35)"></div>
+  <div class="abs" style="left:0;top:150px;width:400px;height:44px;background:linear-gradient(180deg,#d9b25c,#f6dc94 45%,#d9b25c);box-shadow:0 0 10px rgba(14,4,20,.35)"></div></div>`);
+add('frente', `<div class="abs" style="left:${6 * W + 470}px;top:1020px;transform:rotate(-8deg);z-index:20;background:var(--ivory-2);padding:16px 24px 14px;border-radius:10px;font:400 42px/1 'Instrument Serif';color:var(--wine);box-shadow:0 12px 24px rgba(14,4,20,.4)">pra você</div>`);
+add('frente', `<img class="abs" src="natal/recortes/caneca.png" style="left:${6 * W + 110}px;top:880px;width:340px;filter:drop-shadow(0 24px 22px rgba(14,4,20,.5))">`);
+brilho(6 * W + 680, 780, 76, 14, 'frente');
 
-/* flores da referência → estrelas em retícula atravessando cortes, cada uma num lugar */
-ponte(1 * W - 300, 880, 600, C('lavanda'), .45, 10);     // 1|2
-ponte(2 * W - 240, -160, 480, C('violeta-2'), .4, -8);   // 2|3
-ponte(3 * W - 260, 1010, 520, C('plum'), .4, 16);        // 3|4
-ponte(4 * W - 220, -140, 440, C('lavanda'), .55, 4);     // 4|5
-ponte(6 * W - 280, 960, 560, C('lavanda'), .45, -12);    // 6|7
+/* estampa espalhada */
+estampa(-120, 980, 460, .22, 10);
+estampa(2 * W - 240, -170, 480, .25, -8);
+estampa(4 * W - 260, -150, 520, .22, 16);
+estampa(5 * W + 700, 1080, 420, .2, 4);
+estampa(7 * W - 330, -160, 460, .22, -12);
 
 camada('graos').insertAdjacentHTML('afterbegin', `
-  <div class="abs" style="inset:0;background-image:var(--tx-relevo);background-size:700px;mix-blend-mode:soft-light;opacity:.4"></div>
+  <div class="abs" style="inset:0;background-image:var(--tx-relevo);background-size:700px;mix-blend-mode:soft-light;opacity:.42"></div>
   <div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:overlay;opacity:.24"></div>`);
 </script>
 <script src="scripts/palavra-curta.js"></script>
