@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Poppins;font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+@font-face{font-family:Poppins;font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+:root{--ivory:#fffbde;--tinta:#2a1433;--wine:#9e122c;--azul:#9fb7d6;--azul-2:#dfe8f2;--azul-tinta:#22385c;--violeta:#6225d8;--pink:#dd34a8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;display:flex;gap:40px;padding:40px}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Poppins}
+.post>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.serif{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.015em}
+.it{font-style:italic}
+.handle{position:absolute;display:flex;align-items:center;z-index:20}
+.handle span{font:500 22px Poppins;padding:8px 18px;border-radius:999px}
+.handle svg{margin:-26px 0 0 -6px}
+.exemplo{position:absolute;top:24px;right:24px;z-index:60;font:500 16px Poppins;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:6px}
+.caixa{background:var(--ivory);color:var(--wine);display:inline-block;padding:6px 16px 8px;box-shadow:4px 4px 0 rgba(42,20,51,.85)}
+</style>
+</head>
+<body>
+
+<!-- 1. apresentação: você na foto -->
+<div class="post grain" id="v1">
+  <img class="bg" src="fotos-exemplo/c.jpg" style="object-position:50% 30%">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(122,34,29,0) 45%,rgba(122,34,29,.55) 68%,rgba(90,14,30,.92) 100%)"></div>
+  <div style="position:absolute;left:90px;right:90px;bottom:200px;color:var(--ivory)">
+    <div style="display:flex;align-items:baseline;gap:20px;line-height:.9">
+      <span style="font:500 44px Poppins">oi, eu sou a</span><span class="serif it" style="font-size:210px">emi</span></div>
+    <div style="font:400 32px/1.35 Poppins;margin-top:14px;max-width:760px">e aqui é o meu diário de volta à leitura.<br>12 livros até dez/2027, em público.</div>
+  </div>
+  <div style="position:absolute;left:90px;bottom:90px;display:flex;gap:14px;align-items:center;z-index:20">
+    <span style="background:var(--azul-2);color:var(--azul-tinta);font:500 22px Poppins;padding:8px 18px;border-radius:999px">lendo: título do livro</span>
+  </div>
+  <div class="handle" style="right:90px;bottom:90px"><span style="background:var(--ivory);color:var(--violeta)">@itsemsreading</span>
+    <svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="var(--pink)" stroke="var(--tinta)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div class="exemplo">foto de exemplo · entra a sua</div>
+</div>
+
+<!-- 2. lista: livros na manta xadrez -->
+<div class="post grain" id="v2">
+  <img class="bg" src="fotos-exemplo/b.jpg" style="object-position:50% 45%">
+  <div style="position:absolute;inset:0;background:rgba(60,8,20,.18)"></div>
+  <div style="position:absolute;left:0;right:0;top:120px;text-align:center;z-index:5">
+    <div class="caixa serif" style="font-size:92px;line-height:1;transform:rotate(-2deg);padding:10px 30px 16px">5 livros pra ler</div><br>
+    <div class="caixa" style="transform:rotate(1.5deg);margin-top:-6px;padding:6px 26px 12px;display:inline-flex;align-items:baseline;gap:18px">
+      <span style="font:600 46px Poppins;color:var(--tinta)">antes de</span><span class="serif it" style="font-size:150px;line-height:.9;color:var(--wine)">2027</span></div>
+  </div>
+  <div style="position:absolute;right:90px;bottom:180px;z-index:5;transform:rotate(-3deg)">
+    <span style="background:var(--azul-2);color:var(--azul-tinta);font:500 26px Poppins;padding:12px 22px;border-radius:999px;box-shadow:4px 4px 0 rgba(34,56,92,.8)">salva pra não esquecer ↗</span></div>
+  <div class="handle" style="left:50%;transform:translateX(-50%);bottom:90px"><span style="background:var(--ivory);color:var(--violeta)">@itsemsreading</span>
+    <svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="var(--pink)" stroke="var(--tinta)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div class="exemplo">foto de exemplo · entra a sua</div>
+</div>
+
+<!-- 3. última / atual / próxima: caixinhas de citação -->
+<div class="post grain" id="v3">
+  <img class="bg" src="fotos-exemplo/a.jpg" style="object-position:30% 50%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,56,92,0) 35%,rgba(34,56,92,.25) 100%)"></div>
+  <div style="position:absolute;left:90px;top:100px;color:var(--tinta);z-index:5">
+    <div style="font:600 44px Poppins;color:var(--azul-tinta)">minha última, atual</div>
+    <div style="display:flex;align-items:baseline;gap:16px;line-height:.9"><span style="font:600 44px Poppins;color:var(--azul-tinta)">e</span><span class="serif it" style="font-size:140px;color:var(--wine)">próxima</span></div>
+    <div style="font:600 44px Poppins;color:var(--azul-tinta);margin-top:-6px">leitura</div>
+  </div>
+  <div style="position:absolute;right:90px;top:560px;width:470px;display:flex;flex-direction:column;align-items:flex-end;gap:22px;z-index:5">
+    <div class="caixa" style="transform:rotate(1deg)"><span style="font:500 20px Poppins;color:var(--azul-tinta)">última</span><br><span class="serif" style="font-size:46px">título do livro</span></div>
+    <div class="caixa" style="transform:rotate(-1.5deg);background:var(--wine);color:var(--ivory)"><span style="font:500 20px Poppins;color:var(--azul-2)">atual</span><br><span class="serif it" style="font-size:46px">título do livro</span></div>
+    <div class="caixa" style="transform:rotate(.8deg)"><span style="font:500 20px Poppins;color:var(--azul-tinta)">próxima</span><br><span class="serif" style="font-size:46px">título do livro</span></div>
+  </div>
+  <div class="handle" style="right:90px;bottom:90px"><span style="background:var(--violeta);color:var(--ivory)">@itsemsreading</span>
+    <svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="var(--pink)" stroke="var(--tinta)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div class="exemplo">foto de exemplo · entra a sua</div>
+</div>
+
+<script>window.READY=true</script>
+</body>
+</html>
