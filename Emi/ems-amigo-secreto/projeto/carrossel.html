@@ -111,9 +111,7 @@ lamina(1, `
   ${cab('lista de desejos 2027', 'desejo nº 1', '1/5', 'rgba(42,20,51,.55)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--pink)">desejo que a sua marca seja</div>
   <div class="abs anton" style="left:92px;top:254px;font-size:180px;color:var(--violeta)">reconhecida</div>
-  <div class="abs serif" style="left:90px;top:418px;font-size:190px;color:${T}"><i>de longe</i></div>
-  ${sel(80, 448, 600, 196)}
-  ${cur(664, 628, 'emi')}
+  <div class="abs serif" id="longe" style="left:90px;top:418px;font-size:190px;color:${T}"><i>de longe</i><span id="bl" style="display:inline-block;width:0;height:0"></span></div>
   <div class="abs" data-sangra style="left:799px;top:0;width:3px;height:180px;background:linear-gradient(90deg,#b8872c,#f2d68a,#b8872c);z-index:7"></div>
   <img class="obj" data-sangra src="natal/recortes/bolinha.png" style="left:700px;top:170px;width:200px;z-index:7">
   <div class="card" style="left:90px;top:730px;width:900px;background:var(--violeta);padding:44px 48px 46px;color:var(--ivory)">
@@ -136,7 +134,7 @@ lamina(2, `
   ${cab('lista de desejos 2027', 'desejo nº 2', '2/5', 'rgba(255,251,222,.6)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--manteiga)">desejo um feed</div>
   <div class="abs serif" style="left:90px;top:250px;font-size:128px;color:var(--ivory)">com cara<br>de <i style="color:var(--pink)">uma</i><br>marca só</div>
-  <div class="abs" style="left:540px;top:400px;width:450px;height:900px;border-radius:64px;background:#120818;padding:16px;transform:rotate(6deg);z-index:5;box-shadow:0 40px 60px rgba(0,0,0,.5)">
+  <div class="abs" style="left:520px;top:370px;width:450px;height:900px;border-radius:64px;background:#120818;padding:16px;transform:rotate(3deg);z-index:5;box-shadow:0 40px 60px rgba(0,0,0,.5)">
     <div style="width:100%;height:100%;border-radius:50px;background:var(--ivory);overflow:hidden;padding:26px 20px 0;display:flex;flex-direction:column;justify-content:center">
       <div style="display:flex;justify-content:space-between;font:600 17px/1 Poppins;color:${T};padding:0 14px"><span>9:41</span><span>●●● ▮</span></div>
       <div style="display:flex;align-items:center;gap:16px;padding:22px 8px 0">
@@ -150,14 +148,13 @@ lamina(2, `
       </div>
     </div>
   </div>
-  ${cur(730, 690, 'emi')}
+  ${cur(700, 650, 'emi')}
   <div class="papel" style="left:90px;top:700px;width:470px;padding:40px 40px 42px;border-radius:8px;transform:rotate(-2deg);z-index:6">
     <div class="fita" style="left:140px;top:-24px;transform:rotate(-4deg)"></div>
     <div style="font:600 20px/1 Poppins;letter-spacing:.12em;color:var(--violeta)">O TESTE DO PRINT</div>
     <div class="apoio" style="color:${T};margin-top:20px;font-size:26px">antes de postar, coloca a arte <b>do lado das últimas 6.</b> destoou? ajusta a cor e a fonte, não a ideia.</div>
   </div>
   <div class="abs" style="left:90px;top:1010px;z-index:8">${pill('feed não é mural. é vitrine.', 'var(--manteiga)', T, -2)}</div>
-  ${img('bengala', 260, 940, 110, -78, 7)}
   `);
 
 /* ───────── 4 · desejo nº 3: quem fez? ───────── */
@@ -169,12 +166,23 @@ lamina(3, `
   <div class="abs kicker" style="left:90px;top:170px;color:var(--violeta)">desejo clientes que perguntam</div>
   <div class="abs anton" style="left:92px;top:244px;font-size:218px;color:${T};white-space:nowrap">quem fez?</div>
   <div class="abs serif" style="left:90px;top:452px;font-size:92px;color:var(--plum)">e não <i style="color:var(--pink);text-decoration:line-through;text-decoration-thickness:6px">“quanto é?”</i></div>
-  ${sel(74, 262, 925, 184, 'var(--violeta)')}
-  ${cur(640, 438, 'seu cliente', 'var(--violeta)')}
-  <div class="abs" style="left:90px;top:640px;font:500 18px/1 Poppins;letter-spacing:.08em;color:#8a7392">DIRECT · AGORA</div>
-  ${bolha('oi!! vi o post novo de vocês. quem fez essa identidade? 😍', false, 90, 680, 560)}
-  ${bolha('foi a @itsemsdesign 💜', true, 540, 820, 450)}
-  <div class="card" style="left:90px;top:960px;width:900px;background:${T};padding:36px 44px 38px;color:var(--ivory)">
+  <div class="abs" style="left:90px;top:600px;width:900px;z-index:6;display:grid;gap:30px">
+    <div style="display:flex;gap:18px;align-items:flex-end">
+      <div style="flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#f2cf7a,#dd34a8);display:grid;place-items:center;font:600 28px/1 Poppins;color:var(--ivory);box-shadow:0 8px 16px rgba(42,20,51,.18)">ca</div>
+      <div>
+        <div style="font:500 18px/1 Poppins;color:#8a7392;margin:0 0 10px 6px">@cafedaesquina · agora</div>
+        <div style="background:var(--ivory);color:${T};font:500 30px/1.3 Poppins;padding:24px 32px;border-radius:32px 32px 32px 8px;box-shadow:0 12px 24px rgba(42,20,51,.14);max-width:640px">oi!! vi o post novo de vocês. <b style="font-weight:600">quem fez essa identidade?</b> 😍</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:18px;align-items:flex-end;justify-content:flex-end">
+      <div style="position:relative">
+        <div style="background:var(--violeta);color:var(--ivory);font:500 30px/1.3 Poppins;padding:24px 32px;border-radius:32px 32px 8px 32px;box-shadow:0 12px 24px rgba(42,20,51,.18)">foi a @itsemsdesign 💜</div>
+        <div style="position:absolute;left:-14px;bottom:-22px;background:#fff;border-radius:999px;padding:6px 12px;font:600 18px/1 Poppins;color:${T};box-shadow:0 6px 12px rgba(42,20,51,.18)">❤️ 1</div>
+      </div>
+      <div style="flex:none;width:84px;height:84px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;box-shadow:0 8px 16px rgba(42,20,51,.18)"><img src="assets/selo-ems.png" style="width:52px"></div>
+    </div>
+  </div>
+  <div class="card" style="left:90px;top:970px;width:900px;background:${T};padding:36px 44px 38px;color:var(--ivory)">
     <div style="font:600 20px/1 Poppins;letter-spacing:.12em;color:var(--manteiga)">COMO CHEGAR LÁ</div>
     <div class="apoio" style="margin-top:18px">mostra o <b>processo</b>, não só a arte pronta. quem entende o caminho não pechincha o destino.</div>
   </div>
@@ -189,7 +197,7 @@ lamina(4, `
   <div class="abs kicker" style="left:90px;top:170px;color:var(--manteiga)">desejo um ano que já comece organizado</div>
   <div class="abs anton" style="left:92px;top:250px;font-size:176px;color:var(--ivory)">antes de</div>
   <div class="abs anton" style="left:92px;top:404px;font-size:176px;color:var(--ivory)">janeiro<span style="color:var(--pink)">:</span></div>
-  ${img('biscoitos', 690, 250, 270, 10, 7)}
+  ${img('calendario', 722, 262, 250, 6, 7)}
   <div class="papel" style="left:130px;top:660px;width:820px;padding:30px 52px 26px;border-radius:10px;transform:rotate(1.5deg)">
     <div class="fita" style="left:310px;top:-26px;transform:rotate(3deg)"></div>
     ${tarefa('atualizar a <b>bio e o link</b> (ainda tem promoção de julho aí?)', true)}
@@ -263,8 +271,21 @@ document.getElementById('graos').innerHTML = `<div class="abs" style="inset:0;ba
 </script>
 <script src="scripts/palavra-curta.js"></script>
 <script>
+
+function selecionaTinta() {
+  const el = document.getElementById('longe'), lam = el.closest('.lam').getBoundingClientRect();
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = 'italic 190px "Instrument Serif"';
+  const m = ctx.measureText('de longe');
+  const bl = document.getElementById('bl').getBoundingClientRect().top - lam.top;
+  const r = document.createRange(); r.selectNodeContents(el.querySelector('i'));
+  const x0 = r.getBoundingClientRect().left - lam.left;
+  const p = 22, L = x0 - m.actualBoundingBoxLeft - p, R = x0 + m.actualBoundingBoxRight + p;
+  const Tp = bl - m.actualBoundingBoxAscent - p, B = bl + m.actualBoundingBoxDescent + p;
+  el.closest('.lam').insertAdjacentHTML('beforeend', sel(Math.round(L), Math.round(Tp), Math.round(R - L), Math.round(B - Tp)) + cur(Math.round(R) - 14, Math.round(B) - 14, 'emi'));
+}
 Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))])
-  .then(() => requestAnimationFrame(() => { window.READY = true; }));
+  .then(() => { selecionaTinta(); requestAnimationFrame(() => { window.READY = true; }); });
 </script>
 </body>
 </html>
