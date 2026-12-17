@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EMS · toda cliente tem camarim</title>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.ttf);font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Italic.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:"Poppins";src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:"Poppins";src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:"Poppins";src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+:root{
+  --ivory:#fffbde;--ivory-2:#f4edcb;--tinta:#2a1433;--ameixa:#3d1c46;--plum:#5b216c;
+  --violeta:#6225d8;--violeta-2:#7b4df2;--lavanda:#c0a5c4;--lavanda-2:#e4d6e6;
+  --pink:#dd34a8;--manteiga:#f2cf7a;--wine:#9e122c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111}
+#faixa{position:relative;width:6480px;height:1350px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--tinta)}
+.lamina{position:absolute;top:0;width:1080px;height:1350px;overflow:visible}
+.bg{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.02em;line-height:.86}
+.it{font-style:italic}
+.sans6{font-family:Poppins;font-weight:600}
+.body{font-size:31px;line-height:1.32;font-weight:400}
+.body b{font-weight:600}
+.cab{position:absolute;left:90px;right:90px;top:90px;display:flex;justify-content:space-between;font-size:20px;font-weight:500;letter-spacing:.04em}
+.cab span:nth-child(2){opacity:.75}
+.rod{position:absolute;left:90px;right:90px;bottom:90px;display:flex;justify-content:space-between;align-items:flex-end;font-size:20px;font-weight:500;letter-spacing:.04em}
+.handle{position:relative;display:inline-block;background:var(--pink);color:var(--ivory);font-size:20px;font-weight:600;padding:7px 14px 8px 11px;border-radius:4px}
+.handle.v{background:var(--violeta)}
+.handle svg{position:absolute;left:-20px;bottom:-22px;width:24px}
+.pill{display:inline-block;border-radius:999px;padding:8px 22px 9px;font-size:22px;font-weight:600;letter-spacing:.02em}
+/* papel rasgado */
+.papel{position:absolute}
+.papel .borda,.papel .face{position:absolute;inset:0}
+.papel .face{display:flex;flex-direction:column}
+.sombra{filter:drop-shadow(0 14px 22px rgba(42,20,51,.38))}
+.sombra-dura{filter:drop-shadow(6px 8px 0 rgba(42,20,51,.35))}
+canvas.tex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.global{position:absolute;inset:0;pointer-events:none;z-index:10}
+#faixa>.papel,#faixa>canvas.star{z-index:5}
+</style>
+</head>
+<body>
+<div id="faixa">
+
+  <!-- ============ 1 · CAPA (violeta) ============ -->
+  <section class="lamina" id="l1" style="left:0">
+    <div class="bg" style="background:var(--violeta)"><canvas class="tex" data-tex="grao" data-cor="#ffffff" data-a=".10"></canvas></div>
+    <div class="cab" style="color:var(--ivory)"><span>@itsemsdesign</span><span>design gráfico</span><span>01/06</span></div>
+
+    <div class="abs" style="left:90px;top:205px;color:var(--ivory)">
+      <div style="display:flex;align-items:baseline;gap:26px">
+        <span class="sans6" style="font-size:50px;letter-spacing:-.01em">toda cliente</span>
+        <span class="serif" style="font-size:300px">tem</span>
+      </div>
+      <div class="serif it" style="font-size:262px;color:var(--manteiga);margin-top:-24px;margin-left:-6px">camarim</div>
+    </div>
+
+    <div class="papel sombra" id="p1" style="left:90px;top:800px;width:560px;height:150px;transform:rotate(-3deg)"
+         data-cor="#fffbde" data-seed="11" data-bordas="tb">
+      <div class="face" style="justify-content:center;padding:0 38px;color:var(--tinta)">
+        <div style="font-size:30px;line-height:1.25;font-weight:500">o rider que vem junto<br>quando você me contrata</div>
+      </div>
+    </div>
+
+    <div class="rod" style="color:var(--ivory)"><span class="handle"><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 2L9 20z" fill="#dd34a8" stroke="#fffbde" stroke-width="1.6" stroke-linejoin="round"/></svg>@itsemsdesign</span></div>
+  </section>
+
+  <!-- ============ 2 · CONTRATO (marfim) ============ -->
+  <section class="lamina" id="l2" style="left:1080px">
+    <div class="bg" style="background:var(--ivory)"><canvas class="tex" data-tex="fibra" data-cor="#5b216c" data-a=".09"></canvas></div>
+    <div class="cab" style="color:var(--tinta)"><span>@itsemsdesign</span><span>item 01 · contrato</span><span>02/06</span></div>
+
+    <div class="abs" style="left:410px;top:190px;width:580px;color:var(--tinta)">
+      <div class="sans6" style="font-size:46px;letter-spacing:-.01em">tudo combinado</div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:-6px">
+        <span class="sans6" style="font-size:46px">no</span>
+        <span class="serif it" style="font-size:250px;color:var(--pink)">papel</span>
+      </div>
+    </div>
+
+    <!-- folha do rider -->
+    <div class="papel sombra" id="p2" style="left:430px;top:560px;width:520px;height:560px;transform:rotate(3deg)"
+         data-cor="#ffffff" data-seed="23" data-bordas="b" data-tex="papel">
+      <div class="face" style="padding:56px 52px 40px;color:var(--tinta)">
+        <div style="font-size:20px;font-weight:600;letter-spacing:.12em;color:var(--violeta)">rider · cliente ems</div>
+        <div style="height:2px;background:var(--tinta);opacity:.8;margin:16px 0 26px"></div>
+        <div class="lista" style="font-size:29px;line-height:1;display:flex;flex-direction:column;gap:30px">
+          <div><b style="color:var(--violeta)">✓</b>&nbsp; prazo de cada etapa</div>
+          <div><b style="color:var(--violeta)">✓</b>&nbsp; o que entra na entrega</div>
+          <div><b style="color:var(--violeta)">✓</b>&nbsp; rodadas de ajuste</div>
+          <div><b style="color:var(--violeta)">✓</b>&nbsp; pagamento combinado</div>
+        </div>
+      </div>
+    </div>
+    <!-- carimbo -->
+    <div class="abs" style="left:700px;top:985px;transform:rotate(-9deg);border:5px solid var(--pink);color:var(--pink);border-radius:10px;padding:8px 22px 10px;font-size:34px;font-weight:600;letter-spacing:.06em;opacity:.92;mix-blend-mode:multiply">assinado ✓</div>
+
+    <div class="abs body" style="left:410px;top:1150px;width:600px;color:var(--tinta);font-size:27px">antes de começar, <b>tudo fica no contrato</b>.<br>ninguém é pego de surpresa no meio.</div>
+  </section>
+
+  <!-- ============ 3 · PASSAGEM DE SOM (ameixa) ============ -->
+  <section class="lamina" id="l3" style="left:2160px">
+    <div class="bg" style="background:var(--ameixa)"><canvas class="tex" data-tex="linho" data-cor="#e4d6e6" data-a=".07"></canvas></div>
+    <div class="cab" style="color:var(--ivory)"><span>@itsemsdesign</span><span>item 02 · briefing</span><span>03/06</span></div>
+
+    <div class="abs" style="left:90px;top:190px;color:var(--ivory)">
+      <div class="serif" style="font-size:210px">passagem</div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:-10px">
+        <span class="sans6" style="font-size:46px">de</span>
+        <span class="serif it" style="font-size:230px;color:var(--manteiga)">som</span>
+      </div>
+    </div>
+
+    <!-- setlist -->
+    <div class="papel sombra" id="p3" style="left:470px;top:520px;width:500px;height:590px;transform:rotate(-4deg)"
+         data-cor="#c0a5c4" data-seed="37" data-bordas="tb" data-tex="papel">
+      <div class="face" style="padding:58px 50px;color:var(--tinta)">
+        <div class="serif it" style="font-size:66px;line-height:.9">setlist</div>
+        <div style="font-size:20px;font-weight:600;letter-spacing:.12em;margin:8px 0 28px">da sua marca</div>
+        <div style="font-size:28px;line-height:1.18;display:flex;flex-direction:column;gap:22px">
+          <div><b>01</b>&nbsp; quem é você</div>
+          <div><b>02</b>&nbsp; pra quem<br>&nbsp; &nbsp; &nbsp; &nbsp;você fala</div>
+          <div><b>03</b>&nbsp; o que não<br>&nbsp; &nbsp; &nbsp; &nbsp;é a sua cara</div>
+          <div><b>04</b>&nbsp; onde a marca<br>&nbsp; &nbsp; &nbsp; &nbsp;vai aparecer</div>
+        </div>
+      </div>
+    </div>
+    <!-- fita -->
+    <div class="abs" style="left:640px;top:492px;width:170px;height:54px;background:rgba(242,207,122,.82);transform:rotate(-8deg)"></div>
+
+    <div class="abs body" style="left:90px;top:640px;width:330px;color:var(--ivory);font-size:28px">antes de abrir o figma, <b>a gente conversa</b>. eu entendo a sua marca e só depois desenho.</div>
+  </section>
+
+  <!-- ============ 4 · CREDENCIAL (lavanda) ============ -->
+  <section class="lamina" id="l4" style="left:3240px">
+    <div class="bg" style="background:var(--lavanda)"><canvas class="tex" data-tex="reticula" data-cor="#2a1433" data-a=".10"></canvas></div>
+    <div class="cab" style="color:var(--tinta)"><span>@itsemsdesign</span><span>item 03 · acompanhamento</span><span>04/06</span></div>
+
+    <!-- cordão + crachá -->
+    <svg class="abs" style="left:0;top:0" width="1080" height="700" viewBox="0 0 1080 700">
+      <path d="M290 -10 L560 455" stroke="#dd34a8" stroke-width="30" fill="none"/>
+      <path d="M830 -10 L560 455" stroke="#c92a97" stroke-width="30" fill="none"/>
+      <rect x="540" y="430" width="40" height="52" rx="6" fill="#8a8299"/>
+    </svg>
+    <div class="papel sombra" id="p4" style="left:360px;top:470px;width:400px;height:540px"
+         data-cor="#fffbde" data-seed="41" data-bordas="none">
+      <div class="face" style="border-radius:22px;overflow:hidden;color:var(--tinta)">
+        <div style="background:var(--violeta);color:var(--ivory);height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+          <div style="width:70px;height:12px;border-radius:99px;background:var(--lavanda-2);margin-bottom:22px"></div>
+          <div class="sans6" style="font-size:44px;letter-spacing:.06em">all access</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:30px 30px 26px">
+          <img src="assets/selo-ems.png" style="height:170px">
+          <div class="serif it" style="font-size:60px;margin-top:10px">cliente ems</div>
+          <div style="font-size:19px;font-weight:600;letter-spacing:.1em;margin-top:6px;opacity:.75">acesso: todas as etapas</div>
+          <div id="barras" style="margin-top:auto;height:40px;width:250px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="abs" style="left:90px;top:1035px;color:var(--tinta);width:900px">
+      <div style="display:flex;align-items:baseline;gap:20px">
+        <span class="sans6" style="font-size:44px">acesso aos</span>
+        <span class="serif it" style="font-size:150px;color:var(--plum);line-height:.8">bastidores</span>
+      </div>
+    </div>
+    <div class="abs body" style="left:90px;top:1180px;width:900px;color:var(--tinta);font-size:26px">você vê cada etapa e aprova antes de seguir. <b>nada some e nada aparece pronto do nada.</b></div>
+  </section>
+
+  <!-- ============ 5 · O SHOW (marfim 2) ============ -->
+  <section class="lamina" id="l5" style="left:4320px">
+    <div class="bg" style="background:var(--ivory-2)"><canvas class="tex" data-tex="amassado" data-cor="#3d1c46" data-a=".10"></canvas></div>
+    <div class="cab" style="color:var(--tinta)"><span>@itsemsdesign</span><span>item 04 · entrega</span><span>05/06</span></div>
+
+    <div class="abs" style="left:90px;top:180px;color:var(--tinta)">
+      <div style="display:flex;align-items:baseline;gap:22px">
+        <span class="sans6" style="font-size:46px">e no fim,</span>
+        <span class="serif" style="font-size:230px">o</span>
+      </div>
+      <div class="serif it" style="font-size:270px;color:var(--violeta);margin-top:-36px">show</div>
+    </div>
+
+    <div class="abs body" style="left:640px;top:430px;width:350px;color:var(--tinta);font-size:28px">a marca chega <b>pronta pra usar</b>, com as regras explicadas e cada arquivo no lugar.</div>
+  </section>
+
+  <!-- ingresso que atravessa 5|6 -->
+  <div class="papel sombra" id="ingresso" style="left:4618px;top:720px;width:1180px;height:400px;transform:rotate(-5deg);transform-origin:50% 50%"
+       data-cor="#3d1c46" data-seed="53" data-bordas="none">
+    <div class="face" style="flex-direction:row;color:var(--ivory)">
+      <div style="width:780px;padding:46px 54px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:600;letter-spacing:.12em"><span>ingresso · entrega final</span><span style="color:var(--manteiga)">fila a</span></div>
+        <div class="serif it" style="font-size:96px;line-height:.9;color:var(--manteiga)">a sua marca</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <span class="pill" style="background:var(--ivory);color:var(--tinta)">manual da marca</span>
+          <span class="pill" style="background:var(--ivory);color:var(--tinta)">versões do logo</span>
+          <span class="pill" style="background:var(--ivory);color:var(--tinta)">arquivos por uso</span>
+        </div>
+      </div>
+      <div style="width:0;border-left:5px dashed rgba(255,251,222,.7);margin:22px 0"></div>
+      <div style="flex:1;padding:46px 40px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start">
+        <div style="font-size:20px;font-weight:600;letter-spacing:.12em">canhoto</div>
+        <div class="serif" style="font-size:74px;line-height:.9">assento:<br><span class="it" style="color:var(--manteiga)">seu</span></div>
+        <div id="barras2" style="height:46px;width:300px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 6 · CHAMADA (violeta) ============ -->
+  <section class="lamina" id="l6" style="left:5400px">
+    <div class="bg" style="background:var(--violeta)"><canvas class="tex" data-tex="grao" data-cor="#ffffff" data-a=".12"></canvas></div>
+    <div class="cab" style="color:var(--ivory)"><span>@itsemsdesign</span><span>design gráfico</span><span>06/06</span></div>
+
+    <img class="abs" src="assets/selo-ems.png" style="left:470px;top:180px;height:190px">
+    <div class="abs" style="left:0;width:1080px;top:400px;text-align:center;color:var(--ivory)">
+      <div class="sans6" style="font-size:48px">e a sua marca,</div>
+      <div style="display:flex;justify-content:center;align-items:baseline;gap:20px;margin-top:4px">
+        <span class="sans6" style="font-size:48px">já tem</span>
+        <span class="serif it" style="font-size:190px;color:var(--manteiga)">camarim?</span>
+      </div>
+    </div>
+
+    <div class="abs body" style="left:390px;top:1060px;width:620px;color:var(--ivory);font-size:28px;text-align:right">identidade visual, social media e site.<br><b>me chama na dm</b> que eu te conto<br>como funciona.</div>
+    <div class="rod" style="color:var(--ivory)"><span class="handle" style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 2L9 20z" fill="#dd34a8" stroke="#fffbde" stroke-width="1.6" stroke-linejoin="round"/></svg>@itsemsdesign</span><span>emsdesign.com.br</span></div>
+  </section>
+
+  <!-- estrela de papel (porta do camarim) atravessando 1|2 -->
+  <div class="papel sombra" id="estrela" style="left:470px;top:800px;width:600px;height:580px;transform:rotate(-8deg)"
+       data-cor="#f2cf7a" data-seed="7" data-forma="estrela" data-tex="papel">
+    <div class="face" style="align-items:center;justify-content:center;padding-top:50px;color:var(--tinta)">
+      <div style="font-size:22px;font-weight:600;letter-spacing:.14em;margin-bottom:4px">camarim</div>
+      <div class="serif it" style="font-size:88px;line-height:.85;text-align:center">sua<br>marca</div>
+    </div>
+  </div>
+
+  <!-- estrelas em retícula nos cortes -->
+  <canvas class="abs star" data-x="2160" data-y="60" data-r="230" data-cor="#fffbde" data-a=".28"></canvas>
+  <canvas class="abs star" data-x="3240" data-y="1230" data-r="260" data-cor="#3d1c46" data-a=".22"></canvas>
+  <canvas class="abs star" data-x="4320" data-y="330" data-r="210" data-cor="#5b216c" data-a=".18"></canvas>
+  <canvas class="abs star" data-x="6400" data-y="120" data-r="240" data-cor="#fffbde" data-a=".25"></canvas>
+  <canvas class="abs star" data-x="40" data-y="560" data-r="200" data-cor="#fffbde" data-a=".18"></canvas>
+  <canvas class="abs star" data-x="1080" data-y="640" data-r="190" data-cor="#c0a5c4" data-a=".45"></canvas>
+
+  <canvas class="global" id="relevo" width="6480" height="1350" style="mix-blend-mode:soft-light;opacity:.45"></canvas>
+  <canvas class="global" id="grao" width="6480" height="1350" style="mix-blend-mode:overlay;opacity:.28"></canvas>
+</div>
+
+<script>
+// ---------- aleatório com semente ----------
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%100000)/100000}}
+
+// ---------- contorno rasgado ----------
+function rasgado(w,h,seed,bordas,amp=9){
+  const r=rng(seed),pts=[];const st=7;
+  const j=(on)=>on?(r()-.5)*amp*2+(r()<.08?(r()-.5)*amp*3:0):0;
+  const T=/t/.test(bordas)||bordas==='all',B=/b/.test(bordas)||bordas==='all',L=/l/.test(bordas)||bordas==='all',R=/r/.test(bordas)||bordas==='all';
+  for(let x=0;x<=w;x+=st)pts.push([x,Math.max(0,amp+j(T))*(T?1:0)]);
+  for(let y=0;y<=h;y+=st)pts.push([w-(R?Math.max(0,amp+j(R)):0),y]);
+  for(let x=w;x>=0;x-=st)pts.push([x,h-(B?Math.max(0,amp+j(B)):0)]);
+  for(let y=h;y>=0;y-=st)pts.push([L?Math.max(0,amp+j(L)):0,y]);
+  return pts;
+}
+function estrelaPts(w,h,seed){
+  const r=rng(seed),pts=[],cx=w/2,cy=h/2+20,R=Math.min(w,h)/2-10,ri=R*.5;
+  const vert=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5;const rr=i%2?ri:R;vert.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}
+  for(let i=0;i<10;i++){const a=vert[i],b=vert[(i+1)%10];const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/7);
+    for(let k=0;k<n;k++){const t=k/n;const nx=-(b[1]-a[1]),ny=b[0]-a[0],l=Math.hypot(nx,ny);const d=(r()-.5)*12+(r()<.07?(r()-.5)*18:0);
+      pts.push([a[0]+(b[0]-a[0])*t+nx/l*d,a[1]+(b[1]-a[1])*t+ny/l*d])}}
+  return pts;
+}
+const poly=p=>'polygon('+p.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')+')';
+
+// ---------- texturas ----------
+function textura(cv,tipo,cor,alfa){
+  const W=cv.width=cv.clientWidth||cv.parentElement.clientWidth,H=cv.height=cv.clientHeight||cv.parentElement.clientHeight;
+  const g=cv.getContext('2d');g.fillStyle=cor;const r=rng(W*7+H+tipo.length*99);
+  if(tipo==='grao'){for(let i=0;i<W*H*.06;i++){g.globalAlpha=alfa*r();g.fillRect(r()*W,r()*H,1.6,1.6)}}
+  if(tipo==='fibra'){g.strokeStyle=cor;for(let i=0;i<2600;i++){g.globalAlpha=alfa*r();g.lineWidth=.6+r();const x=r()*W,y=r()*H,a=r()*Math.PI,l=8+r()*30;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(a)*l/2+r()*6,y+Math.sin(a)*l/2,x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+    for(let i=0;i<W*H*.03;i++){g.globalAlpha=alfa*.6*r();g.fillRect(r()*W,r()*H,1.4,1.4)}}
+  if(tipo==='linho'){for(let y=0;y<H;y+=3){g.globalAlpha=alfa*(.4+r()*.8);g.fillRect(0,y,W,1)}for(let x=0;x<W;x+=3){g.globalAlpha=alfa*(.3+r()*.7);g.fillRect(x,0,1,H)}
+    for(let i=0;i<500;i++){g.globalAlpha=alfa*1.4*r();g.fillRect(r()*W,r()*H,30+r()*120,1.4)}}
+  if(tipo==='reticula'){const p=11;for(let y=0;y<H;y+=p)for(let x=(y/p%2)*p/2;x<W;x+=p){const s=.5+.5*Math.sin(x/180+y/260)*Math.cos(y/140);g.globalAlpha=alfa;g.beginPath();g.arc(x,y,1+1.6*Math.abs(s),0,7);g.fill()}
+    for(let i=0;i<W*H*.04;i++){g.globalAlpha=alfa*.7*r();g.fillRect(r()*W,r()*H,1.5,1.5)}}
+  if(tipo==='amassado'){for(let i=0;i<90;i++){const x=r()*W,y=r()*H,a=r()*Math.PI,l=120+r()*420;g.globalAlpha=alfa*.9;g.strokeStyle=cor;g.lineWidth=1+r()*1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();
+      g.globalAlpha=alfa*.35;g.fillStyle=cor;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.lineTo(x+Math.cos(a+.25)*l*.7,y+Math.sin(a+.25)*l*.7);g.fill()}
+    g.fillStyle=cor;for(let i=0;i<W*H*.04;i++){g.globalAlpha=alfa*.7*r();g.fillRect(r()*W,r()*H,1.5,1.5)}}
+  if(tipo==='papel'){for(let i=0;i<W*H*.05;i++){g.globalAlpha=alfa*r();g.fillRect(r()*W,r()*H,1.5,1.5)}
+    g.strokeStyle=cor;for(let i=0;i<400;i++){g.globalAlpha=alfa*.8*r();g.lineWidth=.6;const x=r()*W,y=r()*H,a=r()*6.3,l=6+r()*16;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}}
+  g.globalAlpha=1;
+}
+
+// ---------- papéis ----------
+document.querySelectorAll('.papel').forEach(el=>{
+  const w=el.offsetWidth,h=el.offsetHeight,seed=+el.dataset.seed||1,cor=el.dataset.cor;
+  const face=el.querySelector('.face');
+  let pf,pb;
+  if(el.dataset.forma==='estrela'){pf=estrelaPts(w,h,seed);pb=estrelaPts(w,h,seed+5).map(([x,y])=>[w/2+(x-w/2)*1.018,h/2+20+(y-h/2-20)*1.018])}
+  else if(el.dataset.bordas==='none'){pf=null}
+  else{pf=rasgado(w,h,seed,el.dataset.bordas||'all');pb=rasgado(w,h,seed+3,el.dataset.bordas||'all',5)}
+  if(pf){
+    const borda=document.createElement('div');borda.className='borda';borda.style.background='#fffef6';borda.style.clipPath=poly(pb);el.insertBefore(borda,face);
+  }
+  const fundo=document.createElement('div');fundo.className='borda';fundo.style.background=cor;if(pf)fundo.style.clipPath=poly(pf);
+  if(el.id==='ingresso'||el.id==='p4')fundo.style.borderRadius='22px';
+  el.insertBefore(fundo,face);
+  const cv=document.createElement('canvas');cv.className='tex';fundo.appendChild(cv);cv.style.width=w+'px';cv.style.height=h+'px';
+  const escuro=['#6225d8','#3d1c46'].includes(cor);
+  textura(cv,el.dataset.tex||'papel',escuro?'#ffffff':'#3d1c46',escuro?.10:.10);
+  if(pf)face.style.clipPath=poly(pf);
+});
+// recorte do ingresso (meia-lua na serrilha)
+(()=>{const f=document.querySelector('#ingresso .borda');f.style.webkitMaskImage='radial-gradient(circle 30px at 782px 0,transparent 29px,#000 30px),radial-gradient(circle 30px at 782px 400px,transparent 29px,#000 30px)';f.style.webkitMaskComposite='source-in';f.style.maskComposite='intersect'})();
+
+document.querySelectorAll('.bg canvas.tex').forEach(cv=>textura(cv,cv.dataset.tex,cv.dataset.cor,+cv.dataset.a));
+
+// ---------- código de barras ----------
+function barras(id,cor){const el=document.getElementById(id);const w=el.clientWidth,h=el.clientHeight,r=rng(id.length*31);
+  let s=`<svg width="${w}" height="${h}">`;let x=0;while(x<w-4){const bw=1+Math.floor(r()*4);s+=`<rect x="${x}" y="0" width="${bw}" height="${h}" fill="${cor}"/>`;x+=bw+1+Math.floor(r()*4)}el.innerHTML=s+'</svg>'}
+barras('barras','#2a1433');barras('barras2','#fffbde');
+
+// ---------- estrela em retícula ----------
+document.querySelectorAll('canvas.star').forEach(cv=>{
+  const R=+cv.dataset.r,cx=+cv.dataset.x,cy=+cv.dataset.y,S=R*2+20;cv.width=S;cv.height=S;cv.style.left=(cx-S/2)+'px';cv.style.top=(cy-S/2)+'px';cv.style.opacity=cv.dataset.a;
+  const g=cv.getContext('2d');g.fillStyle=cv.dataset.cor;const c=S/2;
+  const P=new Path2D();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?R*.45:R;const x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;i?P.lineTo(x,y):P.moveTo(x,y)}P.closePath();
+  const p=12;for(let y=0;y<S;y+=p)for(let x=0;x<S;x+=p){if(!g.isPointInPath(P,x,y))continue;const d=Math.hypot(x-c,y-c)/R;g.beginPath();g.arc(x,y,Math.max(.6,4.6*(1-d*.85)),0,7);g.fill()}
+});
+
+// ---------- camadas globais: relevo de papel + grão ----------
+(()=>{const cv=document.getElementById('relevo'),g=cv.getContext('2d'),W=cv.width,H=cv.height;const r=rng(99);
+  const sm=document.createElement('canvas');sm.width=W/6;sm.height=H/6;const s=sm.getContext('2d');const im=s.createImageData(sm.width,sm.height);
+  for(let i=0;i<im.data.length;i+=4){const v=128+(r()-.5)*90;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}s.putImageData(im,0,0);
+  g.imageSmoothingEnabled=true;g.filter='blur(3px)';g.drawImage(sm,0,0,W,H);g.filter='none';
+  const cv2=document.getElementById('grao'),g2=cv2.getContext('2d');const im2=g2.createImageData(W,H);const r2=rng(7);
+  for(let i=0;i<im2.data.length;i+=4){const v=128+(r2()-.5)*150;im2.data[i]=im2.data[i+1]=im2.data[i+2]=v;im2.data[i+3]=255}g2.putImageData(im2,0,0);
+})();
+
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{window.READY=true});
+</script>
+</body>
+</html>
