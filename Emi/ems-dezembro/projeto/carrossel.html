@@ -111,11 +111,7 @@ const obj = (n, x, y, w, extra = '') => `<img class="obj ${extra}" src="fotos/du
 const g = (n, x, y, w, cor, rot = 0, z = 'z5', h = w) => `<i class="ic g ${z}" style="--m:url(assets/i-${n}.png);left:${x}px;top:${y}px;width:${w}px;height:${h}px;color:var(--${cor});transform:rotate(${rot}deg)"></i>`;
 // peças que atravessam o corte entre a lâmina k e a k+1 (dx é a posição em relação ao corte)
 const PONTES = [
-  { k: 0, html: (dx) => g('brilho', dx - 95, 500, 190, 'pink', 8) },
-  { k: 1, html: (dx) => g('estrela', dx - 80, 120, 160, 'pink', -12) },
   { k: 2, html: (dx) => `<img class="obj z2" src="fotos/duotone/03-ampulheta-limpa.png" style="left:${dx - 326}px;top:266px;height:657px;transform:rotate(3deg)">` },
-  { k: 3, html: (dx) => g('estrela', dx - 80, 40, 160, 'pink', -12) },
-  { k: 4, html: (dx) => g('estrela', dx - 75, 600, 150, 'pink', 14) },
   // espiral grande e clarinha atravessando o corte 5|6, para ocupar o alto das duas lâminas
   { k: 4, html: (dx) => `<i class="ic z2" style="--m:url(assets/i-espiral.png);left:${dx - 250}px;top:-210px;width:500px;height:534px;color:var(--ivory);opacity:.38"></i>` },
 ];
