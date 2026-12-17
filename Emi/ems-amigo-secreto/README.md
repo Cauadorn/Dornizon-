@@ -19,7 +19,7 @@ Montado em cima do que os posts aprovados e as referências têm em comum (figur
 | 4 | lavanda | conversa com avatares e reação (sem mockup) | "quem fez?" e não "quanto é?" |
 | 5 | violeta | checklist em papel + calendário de mesa "JAN 1" | antes de janeiro: (checklist de 5 itens) |
 | 6 | marfim | notebook com a resposta automática + post-it | descanse *de verdade* |
-| 7 | ameixa | enquete + presente + selo | qual desses você *quer* pra 2027? comenta o número |
+| 7 | ameixa | enquete com a estrela de ponta encaixada no canto + presente + selo | qual desses você *quer* pra 2027? comenta o número |
 
 Ligações entre as lâminas: a caneca da capa pega no título e passa pra lâmina 2; nos cortes 1|2, 3|4 e 5|6 (quando a próxima lâmina é clara) a estrela em retícula vira **rosa** e atravessa o corte.
 
@@ -28,7 +28,8 @@ Ajustes da v7.1 (feedback da Emi): caneca maior encaixada no título; cursor e c
 Ajustes da v7.2: a seleção do "de longe" é medida pela tinta da letra (sempre abraça o texto); celular mais perto e mais reto, sem a bengala; "quem fez?" sem seleção, com a conversa ancorada em avatares; o calendário "JAN 1" no lugar dos biscoitos.
 
 Texturas (v7.3), sem papel amassado, uma família que se completa:
-- **grão de filme** fino em tudo (`--tx-fino`, overlay);
+- **tinta irregular** de página em tudo (`--tx-mancha`, manchas grandes em soft-light);
+- **grão de filme** fino em tudo (`--tx-fino`, overlay + multiply pra aparecer também nos fundos claros);
 - **trama de linho** nos fundos marfim e nos papéis (`--trama`);
 - **retícula de risografia** no fundo lavanda e no ameixa (`--riso`);
 - **títulos com textura, só alguns:** "lista de desejos" e "antes de janeiro" com impressão gasta (`.gasto`, máscara `assets/tx-gasto.png`); "reconhecida" com retícula dentro da letra (`.tit-reticula`); "descanse" com grão de riso dentro (`.tit-riso`). "Quem fez?" e os títulos em serifa ficam lisos.
