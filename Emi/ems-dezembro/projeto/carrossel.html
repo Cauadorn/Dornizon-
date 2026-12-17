@@ -116,6 +116,8 @@ const PONTES = [
   { k: 2, html: (dx) => `<img class="obj z2" src="fotos/duotone/03-ampulheta-limpa.png" style="left:${dx - 326}px;top:266px;height:657px;transform:rotate(3deg)">` },
   { k: 3, html: (dx) => g('estrela', dx - 80, 40, 160, 'pink', -12) },
   { k: 4, html: (dx) => g('estrela', dx - 75, 600, 150, 'pink', 14) },
+  // espiral grande e clarinha atravessando o corte 5|6, para ocupar o alto das duas lâminas
+  { k: 4, html: (dx) => `<i class="ic z2" style="--m:url(assets/i-espiral.png);left:${dx - 250}px;top:70px;width:500px;height:534px;color:var(--ivory);opacity:.38"></i>` },
 ];
 const micro = 'ano que vem eu arrumo. a frase mais dita em dezembro e a mais repetida em janeiro. ';
 const L = [
@@ -150,7 +152,7 @@ const L = [
     ${obj('05-bolinho', 600, 540, 385, 'z3')}
     <p class="lead z3" style="left:90px;top:860px;width:460px;font-size:40px">comenta aqui embaixo. <b>prometo não julgar.</b></p>
     ${g('xoxo', 90, 1030, 230, 'pink', -4, 'z5', 63)}
-    ${g('espiral', 745, 150, 245, 'violeta', 0, 'z2', 262)}${g('brilho', 690, 400, 70, 'pink', 0)}` },
+    ${g('brilho', 690, 400, 70, 'pink', 0)}` },
   { fundo: 'violeta', cor: 'ivory', destaque: 'manteiga', mat: materia('f-tela', 'overlay', .85) + materia('f-papel', 'soft-light', .7), html: `
     <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:130px;font-size:176px">pra riscar<br>da lista<br>de <em>verdade:</em></h1>
     <div class="cartao z3" style="left:90px;top:600px;width:600px;padding:40px 44px;background:var(--ivory);color:var(--tinta);transform:rotate(-2.5deg);box-shadow:8px 8px 0 var(--tinta)">
