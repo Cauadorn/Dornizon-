@@ -13,7 +13,7 @@ A referência é o post da @thaynarodriguespsi de 15/12/2026, salvo em `referenc
 
 O que a Emi apontou na v3, e o que mudou:
 
-- **"a ampulheta poderia estar claramente maior, passando pro lado":** agora ela tem 1150 px e atravessa o corte entre a 3 e a 4, com metade do corpo de cada lado.
+- **"a ampulheta poderia estar claramente maior, passando pro lado":** ela atravessa o corte entre a 3 e a 4, com metade do corpo de cada lado. Com 1150 px ficou gigantesca; ficou em 860 px.
 - **"a agenda tá flutuando, nem dá pra entender o que é":** virou uma agenda aberta em "janeiro 2027", com reunião, briefing e entrega anotados e o dia 12 circulado em rosa (`fotos/04-agenda-aberta.png`).
 - **"o que a caixa de presente tem a ver com riscar a lista?":** saiu. A última lâmina mostra a mesma lista da 2, com só "arrumar a marca" marcado e riscado por um marcador rosa (`fotos/06-marcador.png`).
 - **"a lista não tem cheque pra marcar":** as bolinhas viraram caixinhas. Na 2 ficam vazias e na 6 fecha a história.
