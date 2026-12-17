@@ -252,10 +252,12 @@ fundo(6, 'radial-gradient(120% 90% at 30% 20%, #5b216c 0%, #3d1c46 60%, #2a1433 
   retícula('#5b216c', [[120, 150, 300, -10], [960, 1250, 280, 14]]));
 const opc = (n, txt, s) => `<div style="display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:18px;background:${s ? 'var(--violeta)' : 'rgba(98,37,216,.08)'};color:${s ? 'var(--ivory)' : T}"><span class="num" style="background:${s ? 'var(--ivory)' : 'var(--violeta)'};color:${s ? 'var(--violeta)' : 'var(--ivory)'}">${n}</span><span style="font:500 25px/1.2 Poppins">${txt}</span></div>`;
 lamina(6, `
-  ${cab('@itsemsdesign', 'lista de desejos 2027', 'enquete', 'rgba(255,251,222,.6)')}
-  <div class="abs serif" style="left:90px;top:170px;font-size:120px;color:var(--ivory)">qual desses<br>você <i style="color:var(--manteiga)">quer</i><br>pra 2027?</div>
-  ${img('estrela-natal', 588, 124, 376, 8, 6)}
-  <div class="card" style="left:90px;top:560px;width:620px;background:var(--ivory);padding:26px 24px 26px;transform:rotate(-1.5deg)">
+  ${cab('@itsemsdesign', 'lista de desejos 2027', '', 'rgba(255,251,222,.6)')}
+  <img class="abs" src="assets/selo-ems.png" style="left:916px;top:90px;width:74px;z-index:8">
+  <div class="abs kicker" style="left:90px;top:170px;color:var(--manteiga)">a lista tá feita. agora me conta:</div>
+  <div class="abs anton" style="left:92px;top:248px;font-size:182px;color:var(--ivory)">qual desses</div>
+  <div class="abs serif" style="left:90px;top:420px;font-size:108px;color:var(--ivory)">você <i style="color:var(--pink)">quer</i> pra 2027?</div>
+  <div class="card" style="left:90px;top:580px;width:650px;background:var(--ivory);padding:26px 24px 26px;transform:rotate(-1.5deg)">
     <div style="font:600 18px/1 Poppins;letter-spacing:.1em;color:#8a7392;padding:0 6px">ENQUETE · VOTA NOS COMENTÁRIOS</div>
     <div style="display:grid;gap:10px;margin-top:18px">
       ${opc(1, 'ser reconhecida de longe', false)}
@@ -265,11 +267,10 @@ lamina(6, `
       ${opc(5, 'descansar de verdade', false)}
     </div>
   </div>
-  ${cur(660, 790, 'você')}
-  ${img('presente', 625, 800, 340, 8, 7)}
-  <div class="abs" style="left:90px;top:1100px;display:flex;gap:14px;z-index:8">${pill('comenta o número', 'var(--pink)', 'var(--ivory)', -1.5)}${pill('ou me chama na dm', 'var(--ivory)', T, 1)}</div>
-  <img class="abs" src="assets/selo-ems.png" style="left:900px;top:1130px;width:90px;z-index:8">
-  ${handle(90, 1206)}
+  ${cur(690, 812, 'você')}
+  ${img('estrela-natal', 572, 838, 410, 10, 9, 'data-sangra')}
+  <div class="abs" style="left:90px;top:1112px;z-index:8">${pill('comenta o número', 'var(--pink)', 'var(--ivory)', -1.5)}</div>
+  <div class="abs" style="left:96px;top:1194px;z-index:8">${pill('ou me chama na dm', 'var(--ivory)', T, 1)}</div>
   `);
 
 document.documentElement.style.setProperty('--tx-mancha', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1350'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.004 .006' numOctaves='4' seed='9'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#m)'/></svg>`));
