@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EMS · a cartinha pro papai noel é por você</title>
+<style>
+  @font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.ttf)}
+  @font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+  @font-face{font-family:"Poppins";font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+  @font-face{font-family:"Poppins";font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+  @font-face{font-family:"Poppins";font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+  :root{--ivory:#fffbde;--tinta:#2a1433;--ameixa:#3d1c46;--violeta:#6225d8;--violeta-2:#7b4df2;
+    --lavanda:#c0a5c4;--lavanda-2:#e4d6e6;--wine:#9e122c;--pink:#dd34a8;--manteiga:#f2cf7a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#120818}
+  .faixa{position:relative;height:1350px;overflow:hidden;font-family:Poppins,sans-serif}
+  .camada{position:absolute;inset:0;pointer-events:none}
+  .lam{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
+  .abs{position:absolute}
+  .cab{position:absolute;left:90px;right:90px;top:90px;display:flex;justify-content:space-between;font:500 19px/1 Poppins;letter-spacing:.05em;color:var(--ivory);opacity:.9}
+  /* bloco central, como na referência: âncora "desejo" + serifa apertada + pílulas */
+  .bloco{position:absolute;left:90px;right:90px;top:150px;text-align:center;color:var(--ivory);z-index:5}
+  .desejo{font:italic 400 230px/.8 "Instrument Serif";letter-spacing:-.03em;color:var(--manteiga);text-shadow:0 6px 30px rgba(42,20,51,.35)}
+  .tit{font:400 104px/.84 "Instrument Serif";letter-spacing:-.04em;white-space:nowrap;margin-top:6px;text-shadow:0 4px 24px rgba(42,20,51,.3)}
+  .mod{font:600 44px/1 Poppins;letter-spacing:-.01em}
+  .pills{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .pill{display:inline-block;font:600 28px/1 Poppins;padding:16px 28px 15px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(42,20,51,.28)}
+  .p-iv{background:var(--ivory);color:var(--tinta)}
+  .p-wi{background:var(--wine);color:var(--ivory)}
+  .apoio{font:400 28px/1.32 Poppins;margin-top:24px}
+  .apoio b{font-weight:600}
+  .handle{position:absolute;font:500 24px/1 Poppins;color:var(--ivory);background:var(--pink);padding:.34em .75em .36em .55em;border-radius:4px;box-shadow:3px 3px 0 var(--tinta);z-index:9}
+  .handle svg{position:absolute;width:26px;left:-16px;bottom:-20px}
+  .arrasta{position:absolute;right:90px;bottom:100px;font:600 19px/1 Poppins;letter-spacing:.16em;color:var(--ivory);z-index:9}
+  .guia{position:absolute;left:90px;top:90px;width:900px;height:1170px;outline:2px dashed #0f0;z-index:99}
+</style>
+</head>
+<body>
+<div class="faixa" id="faixa">
+  <div class="camada" id="fundos"></div>
+  <div class="camada" id="pontes"></div>
+  <div class="camada" id="conteudos"></div>
+  <div class="camada" id="graos"></div>
+</div>
+<script>
+const W = 1080, H = 1350, N = 7;
+const params = new URLSearchParams(location.search);
+document.getElementById('faixa').style.width = N * W + 'px';
+document.body.style.width = N * W + 'px';
+const C = (k) => getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();
+const T = C('tinta');
+
+const svgUrl = (s) => `url("data:image/svg+xml;utf8,${s.replace(/#/g, '%23')}")`;
+document.documentElement.style.setProperty('--tx-grao', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`));
+
+const camada = (id) => document.getElementById(id);
+function lamina(k, foto, html) {
+  camada('fundos').insertAdjacentHTML('beforeend', `<div class="lam" style="left:${k * W}px"><img src="cenas/${foto}.png" style="width:1080px;height:1350px;display:block"></div>`);
+  camada('conteudos').insertAdjacentHTML('beforeend', `<div class="lam" id="l${k}" style="left:${k * W}px">${html}</div>`);
+  if (params.has('guia')) camada('graos').insertAdjacentHTML('beforeend', `<div class="lam" style="left:${k * W}px"><div class="guia"></div></div>`);
+}
+const cab = () => `<div class="cab"><span>@itsemsdesign</span><span>cartinha de natal · 2026</span></div>`;
+const CURSOR = `<svg viewBox="0 0 24 24"><path d="M3 2 L20 11 L12 13 L8 21 Z" fill="${T}" stroke="${C('ivory')}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const handle = (x = 90, y = 1196) => `<div class="handle" style="left:${x}px;top:${y}px">@itsemsdesign${CURSOR}</div>`;
+const arrasta = `<div class="arrasta">ARRASTA →</div>`;
+
+/* estrela em retícula (HalftoneStar) nos cortes, por cima da parede das fotos */
+function estrelaReticula(tam, cor, passo = 16) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = tam; const ctx = cv.getContext('2d');
+  const c = tam / 2, R = tam / 2, m = document.createElement('canvas').getContext('2d'); m.canvas.width = m.canvas.height = tam;
+  m.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * .45 : R * .95; m.lineTo(c + rr * Math.cos(a), c + rr * Math.sin(a)); } m.closePath();
+  ctx.fillStyle = cor;
+  for (let y = passo / 2; y < tam; y += passo) for (let x = passo / 2; x < tam; x += passo) {
+    if (!m.isPointInPath(x, y)) continue;
+    const d = Math.hypot(x - c, y - c) / R; ctx.beginPath(); ctx.arc(x, y, passo * .46 * Math.max(.14, 1 - d * .95), 0, 7); ctx.fill();
+  }
+  return cv.toDataURL();
+}
+const ponte = (x, y, tam, op, r = 0) => camada('pontes').insertAdjacentHTML('beforeend',
+  `<img class="abs" src="${estrelaReticula(tam, C('lavanda'))}" style="left:${x}px;top:${y}px;width:${tam}px;opacity:${op};transform:rotate(${r}deg);mix-blend-mode:screen">`);
+
+/* 1 · capa */
+lamina(0, '01-cartinha', `${cab()}
+  <div class="bloco" style="top:170px">
+    <div class="mod">esse ano eu escrevi a</div>
+    <div class="tit" style="font-size:150px;margin-top:22px">cartinha pro</div>
+    <div class="tit" style="font-size:150px">papai noel</div>
+    <div class="tit" style="font-size:150px">por <i class="desejo" style="font-size:190px;line-height:.8">você.</i></div>
+  </div>
+  ${handle()}`);
+
+/* 2 · agenda */
+lamina(1, '02-agenda', `${cab()}
+  <div class="bloco">
+    <div class="desejo">desejo</div>
+    <div class="tit">que a sua agenda de</div>
+    <div class="tit">janeiro já comece cheia</div>
+    <div class="apoio">e que 2027 venha com <b>cliente bom e prazo justo.</b></div>
+  </div>
+  ${handle()}`);
+
+/* 3 · aprovado */
+lamina(2, '03-aprovado', `${cab()}
+  <div class="bloco">
+    <div class="desejo">desejo</div>
+    <div class="tit">que o seu cliente</div>
+    <div class="tit">aprove de primeira</div>
+    <div class="pills"><span class="pill p-iv">sem refação,</span><span class="pill p-wi">sem “só um ajustezinho”</span></div>
+  </div>
+  ${handle()}`);
+
+/* 4 · pix */
+lamina(3, '04-pix', `${cab()}
+  <div class="bloco">
+    <div class="desejo">desejo</div>
+    <div class="tit">muito pix caindo</div>
+    <div class="tit">na sua conta,</div>
+    <div class="pills"><span class="pill p-iv">projeto fechado,</span><span class="pill p-wi">e cliente que volta.</span></div>
+  </div>
+  ${handle()}`);
+
+/* 5 · brilho */
+lamina(4, '05-brilho', `${cab()}
+  <div class="bloco">
+    <div class="desejo">desejo</div>
+    <div class="tit">que a sua marca brilhe</div>
+    <div class="apoio">e seja a primeira que vem na cabeça<br><b>quando alguém precisar do que você faz.</b></div>
+  </div>
+  ${handle()}`);
+
+/* 6 · férias */
+lamina(5, '06-ferias', `${cab()}
+  <div class="bloco">
+    <div class="desejo">desejo</div>
+    <div class="tit">férias de verdade,</div>
+    <div class="apoio">sem abrir o notebook<br><b>“só pra responder um e-mail”.</b></div>
+  </div>
+  ${handle()}`);
+
+/* 7 · chamada */
+lamina(6, '07-presente', `${cab()}
+  <div class="bloco" style="top:170px">
+    <div class="mod">e o último desejo da cartinha:</div>
+    <div class="tit" style="font-size:120px;margin-top:26px">que o seu presente</div>
+    <div class="tit" style="font-size:120px">seja uma marca <i class="desejo" style="font-size:150px;line-height:.8">nova.</i></div>
+    <div class="pills"><span class="pill p-wi">me chama na dm</span><span class="pill p-iv">e comenta qual desejo é seu</span></div>
+  </div>
+  ${handle()}
+  <div class="abs" style="left:872px;top:1000px;width:160px;text-align:center;transform:rotate(-14deg);font:400 46px/.9 'Instrument Serif';color:var(--wine);letter-spacing:-.02em;z-index:6">pra<br>você</div>
+  <img class="abs" src="assets/i-xoxo-ivory.png" style="left:820px;top:1190px;width:150px;transform:rotate(-6deg);z-index:7">`);
+
+/* ligação nos cortes: estrela em retícula sempre no mesmo canto de cima */
+for (let k = 1; k < N; k++) ponte(k * W - 140, -150, 280, .32, k * 9);
+
+camada('graos').insertAdjacentHTML('afterbegin',
+  `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:overlay;opacity:.22"></div>`);
+</script>
+<script src="scripts/palavra-curta.js"></script>
+<script>
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))])
+  .then(() => requestAnimationFrame(() => { window.READY = true; }));
+</script>
+</body>
+</html>
