@@ -1,6 +1,6 @@
 # EMS · "ano que vem eu arrumo" (carrossel 6 × 1080 × 1350)
 
-**Status:** v3, esperando a aprovação da Emi. A v1 (vetor) e a v2 (foto de cena) foram reprovadas. Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
+**Status:** v4, esperando a aprovação da Emi. A v1 (vetor) e a v2 (foto de cena) foram reprovadas; a v3 "tá melhorando, mas falta um tchan". Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
 
 ## De onde veio
 
@@ -8,6 +8,19 @@ A referência é o post da @thaynarodriguespsi de 15/12/2026, salvo em `referenc
 
 - **Da referência veio** a ideia: o fim do ano, o tempo que voa e a reflexão de dezembro. Da linguagem veio a tipografia gigante passando perto do objeto, o contraste entre a serifa enorme e o texto pequeno, a textura de tela no fundo e o "passa pro lado".
 - **Da referência não veio:** o relógio (que é o objeto dela, e a pintura do Dalí não está em domínio público), a fonte manuscrita, o bloco de microtexto, o azul e as frases.
+
+## v4 (17/12/2026): o tchan
+
+O que a Emi apontou na v3, e o que mudou:
+
+- **"a ampulheta poderia estar claramente maior, passando pro lado":** agora ela tem 1150 px e atravessa o corte entre a 3 e a 4, com metade do corpo de cada lado.
+- **"a agenda tá flutuando, nem dá pra entender o que é":** virou uma agenda aberta em "janeiro 2027", com reunião, briefing e entrega anotados e o dia 12 circulado em rosa (`fotos/04-agenda-aberta.png`).
+- **"o que a caixa de presente tem a ver com riscar a lista?":** saiu. A última lâmina mostra a mesma lista da 2, com só "arrumar a marca" marcado e riscado por um marcador rosa (`fotos/06-marcador.png`).
+- **"a lista não tem cheque pra marcar":** as bolinhas viraram caixinhas. Na 2 ficam vazias e na 6 fecha a história.
+- **"falta grafismo da marca":** em cada corte entra um grafismo da EMS (brilho rosa 1|2, estrela manteiga 2|3, brilho manteiga 4|5, estrela rosa 5|6). Também há brilhos ao lado do "arrumo.", o xoxo embaixo do "prometo não julgar" e a espiral (o ciclo) na 5.
+- **"não é pra usar emilly silva · design gráfico em cima":** o cabeçalho saiu.
+
+As regras novas ficaram gravadas no design system da EMS (49 a 53).
 
 ## v3 (17/12/2026): a linguagem das refs, com textura
 
