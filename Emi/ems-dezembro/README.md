@@ -1,6 +1,6 @@
 # EMS · "ano que vem eu arrumo" (carrossel 6 × 1080 × 1350)
 
-**Status:** v1, esperando a aprovação da Emi. Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
+**Status:** v2, esperando a aprovação da Emi. Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
 
 ## De onde veio
 
@@ -9,11 +9,26 @@ A referência é o post da @thaynarodriguespsi de 15/12/2026, salvo em `referenc
 - **Da referência veio** a ideia: o fim do ano, o tempo que voa e a reflexão de dezembro. Da linguagem veio a tipografia gigante passando perto do objeto, o contraste entre a serifa enorme e o texto pequeno, a textura de tela no fundo e o "passa pro lado".
 - **Da referência não veio:** o relógio (que é o objeto dela, e a pintura do Dalí não está em domínio público), a fonte manuscrita, o bloco de microtexto, o azul e as frases.
 
-## Decisões de marca
+## v2 (17/12/2026): foto surreal no lugar dos vetores
+
+A Emi reprovou a v1: "você está usando muitos vetores", "é para seguir as referências, sem sair da minha identidade visual", "não é só sobre o assunto". A v1 tinha pegado só o tema da ref; o que a ref tem de mais forte ficou de fora.
+
+**O que a ref ensina, e agora está no post:**
+- **Um objeto surreal fotografado que é a própria metáfora.** Na ref, o relógio derretendo é "o tempo que passa diferente". Aqui, cada lâmina tem a sua cena: a folhinha cujas folhas viram passarinhos ("dezembro passa voando"), a lista de metas sem fim, a ampulheta com poeira e teia (o tempo parado), o haltere de balão indo embora preso na agenda que fica firme (promessa x agenda), as bolas de papel amassado em fila (os anos da mesma meta) e a fita do presente desenhando um ✓ (riscar da lista).
+- **Foto de cena inteira**, já com o fundo nas cores da marca, gerada no Figma (`gpt-image-2.5-sunburst`, arquivo "EMS · ano que vem eu arrumo (fotos)"). Fica em `projeto/fotos/`.
+- **Tipografia que conversa com o objeto.** A serifa gigante passa por trás do objeto (recorte da mesma foto por cima, em `projeto/fotos/recortes/`, feito com rembg isnet), e o destaque em itálico fica na frente.
+- **Estrutura da ref:** assinatura no topo ("emilly silva · designer gráfico"), pergunta em Poppins com peso misto, um parágrafo pequeno ao lado da palavra gigante e o rodapé com o @ à esquerda e "passa pro lado →" à direita.
+- **Por cima de tudo:** textura de tela de pintura e grão.
+
+**O que não veio da ref:** o relógio, a fonte manuscrita, o bloco de microtexto e o azul. A fonte manuscrita virou o itálico da Instrument Serif, e as cores são as da EMS.
+
+**Conferido:** as palavras escondidas atrás do objeto ainda se leem de primeira. O haltere de látex murcho da primeira geração foi trocado pelo de balão, porque podia ser lido como outra coisa.
+
+## Decisões de marca (v1, mantidas no texto)
 
 - **Pilar:** oferta (identidade visual para começar 2027), com gancho de opinião. A regra de ouro pedia um post de oferta, porque os últimos (Muse e o ditado) foram de opinião e ferramenta.
 - **Jogo de palavras:** "ano que vem eu arrumo", a promessa de ano novo, e a virada "promessa é pra academia. marca é *agenda.*"
-- **Técnica:** tipografia em pôster sobre objetos de papel (a folhinha de parede, o caderno e a etiqueta de presente), sem 3D, sem colagem e sem foto gerada. O Muse foi 3D e o ditado foi colagem de obras.
+- **Técnica (v2):** foto surreal de cena inteira com a tipografia passando por trás e pela frente. A v1 era tipografia sobre objetos de papel desenhados em código, e foi reprovada como "muito vetor".
 - **Fundos:** uma família só (violeta, marfim 2, ameixa, violeta 2, lavanda 2 e violeta), fechando na cor em que o carrossel abriu.
 - **Matéria:** uma por lâmina: tela, grão forte, retícula, listrado, papel amassado e linho. Por cima da faixa inteira vão o relevo de papel (soft-light 0,45) e o grão (overlay 0,28).
 - **Ligação nos cortes:** as folhas arrancadas da folhinha nos cortes 1|2 ("30 dez") e 5|6 ("1 jan"), e a estrela em retícula nos cortes 2|3, 3|4 e 4|5.

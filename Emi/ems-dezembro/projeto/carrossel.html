@@ -4,237 +4,105 @@
 <meta charset="utf-8">
 <title>EMS · ano que vem eu arrumo</title>
 <style>
-/* EMS · "ano que vem eu arrumo" · carrossel 6 × 1080 × 1350 (faixa 6480 × 1350), margem de 90px em todos os lados */
+/* EMS · "ano que vem eu arrumo" v2 · carrossel 6 × 1080 × 1350, margem de 90px.
+   Linguagem da ref (@thaynarodriguespsi): objeto surreal em foto de cena inteira, serifa gigante passando por trás do objeto
+   (recorte da mesma foto por cima), destaque em itálico na frente, pergunta em Poppins com peso misto, rodapé "passa pro lado". */
 @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Regular.ttf); }
 @font-face { font-family: "Instrument Serif"; font-style: italic; src: url(fonts/InstrumentSerif-Italic.ttf); }
 @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/Poppins-Regular.ttf); }
 @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/Poppins-Medium.ttf); }
 @font-face { font-family: Poppins; font-weight: 600; src: url(fonts/Poppins-SemiBold.ttf); }
 :root {
-  --ivory: #fffbde; --ivory-2: #f4edcb; --lavanda-2: #e4d6e6; --lavanda: #c0a5c4; --tinta: #2a1433; --ameixa: #3d1c46; --plum: #5b216c;
-  --violeta: #6225d8; --violeta-2: #7b4df2; --pink: #dd34a8; --manteiga: #f2cf7a; --wine: #9e122c;
+  --ivory: #fffbde; --lavanda-2: #e4d6e6; --lavanda: #c0a5c4; --tinta: #2a1433; --ameixa: #3d1c46; --plum: #5b216c;
+  --violeta: #6225d8; --violeta-2: #7b4df2; --pink: #dd34a8; --manteiga: #f2cf7a;
   --serif: "Instrument Serif", Georgia, serif; --sans: Poppins, system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 6480px; height: 1350px; overflow: hidden; font-family: var(--sans); position: relative; background: var(--tinta); }
 #faixa { display: flex; }
-.lamina { position: relative; width: 1080px; height: 1350px; overflow: hidden; flex: none; color: var(--cor); background: var(--fundo); isolation: isolate; }
+.lamina { position: relative; width: 1080px; height: 1350px; overflow: hidden; flex: none; color: var(--cor); isolation: isolate; }
 .lamina > * { position: absolute; }
-.materia { inset: 0; pointer-events: none; }
+.foto, .recorte { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+.foto { z-index: 0; } .atras { z-index: 1; } .recorte { z-index: 2; } .frente { z-index: 3; }
+.cab, .rod, .arroba { z-index: 3; }
 
-/* uma matéria por lâmina */
-.tela { background:
-  repeating-linear-gradient(0deg, rgba(255,255,255,.055) 0 1px, transparent 1px 5px),
-  repeating-linear-gradient(90deg, rgba(42,20,51,.09) 0 1px, transparent 1px 5px); }
-.tela-fibra { filter: url(#fibra); opacity: .5; mix-blend-mode: soft-light; }
-.reticula { background: radial-gradient(circle, rgba(192,165,196,.16) 1.7px, transparent 2.2px) 0 0 / 15px 15px; }
-.listrado { background: repeating-linear-gradient(90deg, rgba(255,255,255,.075) 0 34px, transparent 34px 68px); }
-.amassado { filter: url(#amassado); mix-blend-mode: multiply; opacity: .55; }
-.linho { background:
-  repeating-linear-gradient(0deg, rgba(255,251,222,.07) 0 2px, transparent 2px 6px),
-  repeating-linear-gradient(90deg, rgba(42,20,51,.12) 0 2px, transparent 2px 7px); }
-.grao-forte { filter: url(#grao); opacity: .3; mix-blend-mode: overlay; }
-
-/* por cima da faixa inteira: relevo de papel + grão de impressão, contínuos */
-#relevo, #grao-faixa, #estrelas { position: absolute; left: 0; top: 0; width: 6480px; height: 1350px; pointer-events: none; }
-#relevo { filter: url(#papel); opacity: .45; mix-blend-mode: soft-light; }
-#grao-faixa { filter: url(#grao); opacity: .28; mix-blend-mode: overlay; }
-#estrelas { mix-blend-mode: soft-light; }
-
-/* cabeçalho fino, de revista */
-.cab { left: 90px; right: 90px; top: 90px; display: flex; justify-content: space-between; font-size: 21px; font-weight: 500; letter-spacing: .02em; opacity: .8; }
-
-.lead { font-size: 44px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
-.serif { font-family: var(--serif); font-weight: 400; line-height: .86; letter-spacing: -.025em; }
+.serif { font-family: var(--serif); font-weight: 400; line-height: .84; letter-spacing: -.03em; white-space: nowrap; }
 em { font-style: italic; color: var(--destaque); padding-right: .03em; }
-.apoio { font-size: 31px; line-height: 1.32; font-weight: 400; }
-.apoio b { font-weight: 600; }
+.pergunta { font-size: 42px; line-height: 1.12; font-weight: 400; letter-spacing: -.01em; }
+.pergunta b, .apoio b { font-weight: 600; }
+.apoio { font-size: 30px; line-height: 1.25; font-weight: 400; }
 .pilula { display: inline-block; font-size: 30px; font-weight: 600; line-height: 1; padding: 20px 32px 21px; border-radius: 999px; white-space: nowrap; }
 
-/* grafismos da marca, tingidos */
+/* assinatura no topo e rodapé, como na ref */
+.cab { left: 90px; top: 90px; font-size: 24px; font-weight: 400; letter-spacing: .01em; }
+.cab b { font-weight: 600; }
+.rod { right: 90px; bottom: 98px; font-size: 22px; font-weight: 500; opacity: .9; }
 .ic { display: block; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
-.ic.brilho { --m: url(assets/i-brilho.png); } .ic.cursor { --m: url(assets/i-cursor.png); } .ic.xoxo { --m: url(assets/i-xoxo.png); }
-.arroba { left: 90px; bottom: 90px; background: var(--pink); color: var(--ivory); font-size: 24px; font-weight: 500; padding: .32em .7em .36em .6em; border-radius: 4px; box-shadow: 3px 3px 0 var(--tinta); }
-.arroba .ic { position: absolute; right: -26px; bottom: -26px; width: 32px; height: 32px; color: var(--tinta); }
+.ic.cursor { --m: url(assets/i-cursor.png); } .ic.brilho { --m: url(assets/i-brilho.png); }
+.arroba { left: 90px; bottom: 90px; background: var(--pink); color: var(--ivory); font-size: 22px; font-weight: 500; padding: .32em .7em .36em .6em; border-radius: 4px; box-shadow: 3px 3px 0 var(--tinta); }
+.arroba .ic { position: absolute; right: -24px; bottom: -24px; width: 30px; height: 30px; color: var(--tinta); }
 
-/* folhinha de parede */
-.folhinha { width: 440px; }
-.folhinha .placa { position: relative; height: 104px; background: var(--tinta); color: var(--lavanda); display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 19px; font-weight: 500; letter-spacing: .14em; }
-.folhinha .placa::before { content: ""; position: absolute; top: 14px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--violeta); box-shadow: inset 2px 2px 0 rgba(0,0,0,.35); }
-.folhinha .placa span { margin-top: 30px; }
-.folhinha .tocos { height: 26px; position: relative; }
-.folhinha .tocos i { position: absolute; left: 0; right: 0; top: 0; background: var(--ivory-2); }
-.folha { background: var(--ivory); color: var(--tinta); text-align: center; position: relative; }
-.folha .mes { display: flex; justify-content: space-between; font-size: 24px; font-weight: 600; letter-spacing: .06em; color: var(--wine); }
-.folha .dia { font-family: var(--serif); line-height: .78; letter-spacing: -.04em; }
-.folha .semana { font-size: 28px; font-weight: 500; }
-.folha .santo { font-size: 19px; letter-spacing: .08em; color: var(--plum); }
-.folha .rodape { border-top: 2px dashed rgba(42,20,51,.35); font-size: 19px; font-weight: 500; letter-spacing: .02em; }
-.solta { filter: drop-shadow(8px 12px 0 rgba(42,20,51,.35)); }
-
-/* caderno */
-.caderno { background: var(--ivory); color: var(--tinta); box-shadow: 8px 10px 0 rgba(42,20,51,.22); }
-.caderno .pauta { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 67px, rgba(123,77,242,.32) 67px 69px, transparent 69px 70px); }
-.caderno .margem { position: absolute; top: 0; bottom: 0; left: 96px; width: 3px; background: rgba(158,18,44,.55); }
-.caderno .linhas { position: absolute; left: 130px; right: 40px; top: 81px; font-size: 34px; line-height: 70px; font-weight: 500; }
-.caderno .linhas div { height: 70px; white-space: nowrap; }
-.caderno s { text-decoration-thickness: 4px; text-decoration-color: var(--wine); color: rgba(42,20,51,.55); margin-right: 14px; }
-.caixa { display: inline-block; width: 34px; height: 34px; border: 3.5px solid var(--tinta); border-radius: 5px; vertical-align: -5px; margin-right: 22px; }
-.marca-texto { background: linear-gradient(transparent 18%, var(--manteiga) 18% 88%, transparent 88%); padding: 0 6px; margin-left: -6px; }
-
-/* risco de caneta */
-.risco { height: 40px; background: var(--pink); border-radius: 30px 8px 26px 6px; transform: rotate(-4deg); mix-blend-mode: normal; }
-
-/* etiqueta de presente */
-.tag { background: var(--ivory); color: var(--tinta); box-shadow: 8px 8px 0 var(--tinta); }
-.tag .furo { position: absolute; left: 46px; top: 50%; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; background: var(--violeta); box-shadow: inset 3px 3px 0 rgba(42,20,51,.45); border: 5px solid var(--manteiga); }
-.tag .rot { font-size: 21px; font-weight: 600; letter-spacing: .12em; color: var(--plum); }
-.tag .val { font-family: var(--serif); font-size: 74px; line-height: .95; letter-spacing: -.02em; }
-.tag .linha { border-top: 3px dashed rgba(42,20,51,.3); }
+/* por cima de tudo: tela de pintura + grão de impressão, contínuos na faixa */
+#tela, #grao { position: absolute; left: 0; top: 0; width: 6480px; height: 1350px; pointer-events: none; z-index: 10; }
+#tela { background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4px),
+  repeating-linear-gradient(90deg, rgba(42,20,51,.06) 0 1px, transparent 1px 4px); mix-blend-mode: soft-light; }
+#grao { filter: url(#f-grao); opacity: .22; mix-blend-mode: overlay; }
 </style>
 </head>
 <body>
 <div id="faixa"></div>
-<i id="relevo"></i>
-<svg id="estrelas" viewBox="0 0 6480 1350"></svg>
-<div id="soltas" style="position:absolute;left:0;top:0;width:6480px;height:1350px;pointer-events:none"></div>
-<i id="grao-faixa"></i>
+<i id="tela"></i><i id="grao"></i>
 <svg width="0" height="0" style="position:absolute">
-  <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.1"/></filter>
-  <filter id="papel"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.45"/></filter>
-  <filter id="fibra"><feTurbulence type="fractalNoise" baseFrequency=".9 .03" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.3 -.4"/></filter>
-  <filter id="amassado" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="5" seed="21" result="r"/>
-    <feDiffuseLighting in="r" surfaceScale="9" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="38"/></feDiffuseLighting>
-    <feColorMatrix in="l" type="saturate" values="0"/>
-  </filter>
+  <filter id="f-grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.1"/></filter>
 </svg>
 <script>
-// borda rasgada: polígono com dentes irregulares no lado pedido
-function rasgo(lado, dente = 14, amp = 10, seed = 1) {
-  let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  const pts = []; const n = Math.round(1000 / dente);
-  if (lado === 'baixo') {
-    pts.push('0 0', '100% 0');
-    for (let k = n; k >= 0; k--) pts.push(`${(k / n * 100).toFixed(2)}% calc(100% - ${(r() * amp).toFixed(1)}px)`);
-  } else if (lado === 'cima') {
-    for (let k = 0; k <= n; k++) pts.push(`${(k / n * 100).toFixed(2)}% ${(r() * amp).toFixed(1)}px`);
-    pts.push('100% 100%', '0 100%');
-  }
-  return `clip-path:polygon(${pts.join(',')})`;
-}
-// folha solta da folhinha (arrancada), usada nos cortes
-function folhaSolta(x, y, rot, dia, mes, ano, semana, w = 280) {
-  const h = Math.round(w * 1.32);
-  return `<div class="solta" style="position:absolute;left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;transform:rotate(${rot}deg)">
-    <div class="folha" style="height:${h}px;padding:${w * .1}px ${w * .09}px 0;${rasgo('cima', 12, 9, dia * 7 + 3)}">
-      <div class="mes" style="font-size:${w * .062}px"><span>${mes}</span><span>${ano}</span></div>
-      <div class="dia" style="font-size:${w * .78}px;margin-top:${w * .05}px">${dia}</div>
-      <div class="semana" style="font-size:${w * .07}px;margin-top:${w * .03}px">${semana}</div>
-    </div></div>`;
-}
 const L = [
-  // 1 · capa: a folhinha no último dia
-  { fundo: 'violeta', cor: 'ivory', destaque: 'manteiga', materia: '<i class="materia tela"></i><i class="materia tela-fibra"></i>', html: `
-    <div class="lead" style="left:90px;top:150px;width:560px">a frase mais dita<br>em dezembro:</div>
-    <h1 class="serif" style="left:84px;top:282px;font-size:186px">ano que vem<br>eu <em>arrumo.</em></h1>
-    <span class="pilula" style="left:90px;top:760px;background:var(--manteiga);color:var(--tinta);box-shadow:5px 5px 0 var(--tinta);transform:rotate(-2deg)">spoiler: ele sempre chega.</span>
-    <div class="folhinha" style="left:556px;top:628px;filter:drop-shadow(9px 12px 0 rgba(42,20,51,.45))">
-      <div class="placa"><span>EMSDESIGN.COM.BR</span></div>
-      <div class="tocos"><i style="height:26px;${rasgo('baixo', 10, 12, 5)}"></i><i style="height:16px;background:var(--ivory);${rasgo('baixo', 13, 8, 9)}"></i></div>
-      <div class="folha" style="height:494px;padding:26px 36px 0">
-        <div class="mes"><span>dezembro</span><span>2026</span></div>
-        <div class="dia" style="font-size:330px;margin-top:10px">31</div>
-        <div class="semana" style="margin-top:6px">quinta-feira</div>
-        <div class="santo" style="margin-top:6px">dia de são silvestre</div>
-        <div class="rodape" style="position:absolute;left:36px;right:36px;bottom:24px;padding-top:14px">último dia das metas de 2026</div>
-      </div>
-    </div>
-    <span class="arroba">@itsemsdesign<i class="ic cursor"></i></span>` },
-  // 2 · a lista do caderno, a mesma todo ano
-  { fundo: 'ivory-2', cor: 'tinta', destaque: 'pink', materia: '<i class="materia grao-forte"></i>', html: `
-    <div class="lead" style="left:90px;top:150px">a lista é a mesma</div>
-    <h1 class="serif" style="left:84px;top:212px;font-size:230px">todo <em>ano:</em></h1>
-    <div class="caderno" style="left:150px;top:470px;width:800px;height:640px;transform:rotate(-1.2deg);${rasgo('cima', 9, 11, 4)}">
-      <i class="pauta"></i><i class="margem"></i>
-      <div class="linhas">
-        <div style="font-weight:600">metas pra <s>2024</s><s>2025</s><s>2026</s><span style="color:var(--violeta)">2027</span></div>
-        <div></div>
-        <div><i class="caixa"></i>voltar pra academia</div>
-        <div><i class="caixa"></i>aprender inglês</div>
-        <div><i class="caixa"></i>beber mais água</div>
-        <div style="font-weight:600"><i class="caixa"></i><span class="marca-texto">arrumar a marca</span></div>
-        <div style="font-size:24px;color:var(--plum);font-weight:400">(copiado da lista do ano passado)</div>
-      </div>
-    </div>
-    <span class="pilula" style="right:90px;top:1080px;background:var(--violeta);color:var(--ivory);font-size:27px;transform:rotate(2deg)">o último item sempre fica pra depois.</span>
-    <span class="arroba">@itsemsdesign<i class="ic cursor"></i></span>` },
-  // 3 · 365 dias parada
-  { fundo: 'ameixa', cor: 'ivory', destaque: 'manteiga', materia: '<i class="materia reticula"></i>', html: `
-    <div class="lead" style="left:90px;top:150px;width:900px">enquanto isso, a sua marca ficou</div>
-    <div class="serif" style="left:70px;top:250px;font-size:520px;line-height:.8;letter-spacing:-.05em;color:var(--lavanda)">365</div>
-    <h1 class="serif" style="left:90px;top:690px;font-size:190px">dias <em>parada.</em></h1>
-    <p class="apoio" style="left:90px;top:900px;width:800px;opacity:.92">um ano inteiro de gente vendo o seu perfil, achando bonitinho e <b>não lembrando de quem era.</b></p>
-    <span class="arroba">@itsemsdesign<i class="ic cursor"></i></span>` },
-  // 4 · a virada: promessa x agenda
-  { fundo: 'violeta-2', cor: 'ivory', destaque: 'manteiga', materia: '<i class="materia listrado"></i>', html: `
-    <div class="serif" style="left:84px;top:150px;font-size:250px">promessa</div>
-    <i class="risco" style="left:70px;top:268px;width:880px"></i>
-    <div class="lead" style="left:90px;top:400px">é pra academia.</div>
-    <h1 class="serif" style="left:84px;top:520px;font-size:250px">marca é<br><em style="font-size:290px">agenda.</em></h1>
-    <i class="ic brilho" style="left:860px;top:620px;width:110px;height:110px;color:var(--manteiga)"></i>
-    <p class="apoio" style="left:90px;top:1095px;width:860px">tem dia marcado, tem processo e tem alguém cuidando dela do começo ao fim.</p>
-    <span class="arroba">@itsemsdesign<i class="ic cursor"></i></span>` },
+  // 1 · capa: a folhinha vira passarinho
+  { foto: '01-capa', cor: 'ivory', destaque: 'manteiga', rod: 'passa pro lado →', html: `
+    <p class="pergunta frente" style="left:90px;top:160px">a frase mais dita em <b>dezembro:</b></p>
+    <h1 class="serif frente" style="left:76px;top:230px;font-size:210px;text-shadow:5px 6px 0 rgba(42,20,51,.5)">ano que vem</h1>
+    <h1 class="serif frente" style="left:80px;top:930px;font-size:250px;text-shadow:5px 6px 0 rgba(42,20,51,.55)">eu <em>arrumo.</em></h1>` },
+  // 2 · a lista sem fim
+  { foto: '02-lista', cor: 'tinta', destaque: 'violeta', rod: 'passa pro lado →', html: `
+    <p class="pergunta frente" style="left:90px;top:170px;width:520px">a lista de metas<br>é <b>sempre a mesma</b></p>
+    <h1 class="serif atras" style="left:66px;top:330px;font-size:300px">todo</h1>
+    <h1 class="serif frente" style="right:84px;top:560px;font-size:300px"><em>ano:</em></h1>
+    <p class="apoio frente" style="left:90px;top:860px;width:300px">academia, inglês, água… e lá no fim, <b>arrumar a marca.</b></p>` },
+  // 3 · o tempo parado
+  { foto: '03-ampulheta', cor: 'ivory', destaque: 'manteiga', rod: 'passa pro lado →', html: `
+    <p class="pergunta frente" style="left:90px;top:170px;width:700px">enquanto isso, <b>a sua marca ficou</b></p>
+    <h1 class="serif atras" style="left:60px;top:270px;font-size:520px;color:var(--lavanda)">365</h1>
+    <h1 class="serif frente" style="left:84px;top:700px;font-size:200px">dias<br><em>parada.</em></h1>
+    <p class="apoio frente" style="left:90px;top:1125px;width:560px;font-size:26px">um ano inteiro de gente vendo o seu perfil e <b>não lembrando de quem era.</b></p>` },
+  // 4 · promessa voa, agenda fica
+  { foto: '04-agenda', cab: 'left:auto;right:90px', cor: 'ivory', destaque: 'manteiga', rod: 'passa pro lado →', html: `
+    <h1 class="serif frente" style="right:84px;top:170px;font-size:200px">promessa</h1>
+    <p class="pergunta frente" style="right:90px;top:345px;text-align:right"><b>é pra academia.</b></p>
+    <h1 class="serif frente" style="right:84px;top:455px;font-size:200px">marca é</h1>
+    <h1 class="serif atras" style="right:70px;top:600px;font-size:270px"><em>agenda.</em></h1>
+    <p class="apoio frente" style="left:90px;top:960px;width:370px">tem dia marcado, tem processo e tem <b>alguém cuidando dela.</b></p>` },
   // 5 · pergunta aberta
-  { fundo: 'lavanda-2', cor: 'tinta', destaque: 'violeta', materia: '<i class="materia amassado"></i>', html: `
-    <span class="pilula" style="left:90px;top:150px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
-    <h1 class="serif" style="left:88px;top:270px;font-size:142px">qual meta da sua<br>lista já vai<br>pro terceiro <em>ano?</em></h1>
-    <div style="left:110px;top:760px;width:860px;height:190px;background:var(--ivory);box-shadow:7px 7px 0 var(--tinta);border-radius:20px;display:flex;align-items:center;gap:36px;padding:0 50px;transform:rotate(-1.5deg)">
-      <i style="flex:none;width:100px;height:100px;border:7px solid var(--tinta);border-radius:14px;position:relative"></i>
-      <span class="serif" style="font-size:92px;line-height:1">arrumar a marca</span>
-    </div>
-    <div style="left:200px;top:880px;display:flex;align-items:flex-start;transform:rotate(-1.5deg)">
-      <i class="ic cursor" style="width:54px;height:54px;color:var(--pink)"></i>
-      <span style="margin-top:40px;margin-left:-6px;background:var(--pink);color:var(--ivory);font-size:20px;font-weight:600;padding:5px 12px 6px;border-radius:4px">emi</span>
-    </div>
-    <p class="apoio" style="left:90px;top:1030px;width:820px">comenta aqui embaixo. prometo não julgar.</p>
-    <span class="arroba">@itsemsdesign<i class="ic cursor"></i></span>` },
-  // 6 · chamada: etiqueta de presente
-  { fundo: 'violeta', cor: 'ivory', destaque: 'manteiga', materia: '<i class="materia linho"></i>', html: `
-    <h1 class="serif" style="left:0;width:1080px;text-align:center;top:150px;font-size:150px">pra riscar da lista<br>de <em>verdade:</em></h1>
-    <div class="tag" style="left:160px;top:500px;width:780px;height:500px;transform:rotate(-3deg);clip-path:polygon(130px 0,100% 0,100% 100%,130px 100%,0 76%,0 24%)">
-      <i class="furo"></i>
-      <div style="position:absolute;left:170px;right:60px;top:56px">
-        <div class="rot">PARA</div><div class="val">a sua marca</div>
-        <div class="rot" style="margin-top:28px">DE</div><div class="val">emi</div>
-        <div class="linha" style="margin-top:30px;padding-top:24px;font-size:28px;line-height:1.3;font-weight:500">vale: uma identidade visual pra começar 2027 com cara própria.</div>
-      </div>
-    </div>
-    <span class="pilula" style="right:90px;top:1080px;background:var(--pink);color:var(--ivory);font-size:34px;box-shadow:5px 5px 0 var(--tinta);transform:rotate(-2deg)">me chama na dm</span>
-    <i class="ic xoxo" style="left:820px;top:410px;width:120px;height:74px;color:var(--manteiga);transform:rotate(8deg)"></i>
-    <span class="arroba" style="left:auto;right:90px">@itsemsdesign<i class="ic cursor"></i></span>` },
+  { foto: '05-bolas', cor: 'tinta', destaque: 'violeta', rod: 'passa pro lado →', html: `
+    <span class="pilula frente" style="left:90px;top:160px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
+    <h1 class="serif frente" style="left:88px;top:280px;font-size:140px;line-height:.9">qual meta da sua<br>lista já vai pro<br>terceiro <em>ano?</em></h1>
+    <p class="apoio frente" style="left:90px;top:1070px;width:360px">comenta aqui embaixo. <b>prometo não julgar.</b></p>` },
+  // 6 · chamada: o presente risca a lista
+  { foto: '06-presente', cor: 'ivory', destaque: 'manteiga', rod: 'emsdesign.com.br', html: `
+    <h1 class="serif frente" style="left:76px;top:170px;font-size:172px;text-shadow:5px 6px 0 rgba(42,20,51,.45)">pra riscar<br>da lista</h1>
+    <h1 class="serif frente" style="left:80px;top:480px;font-size:190px;text-shadow:5px 6px 0 rgba(42,20,51,.45)">de <em>verdade:</em></h1>
+    <p class="apoio frente" style="right:90px;top:740px;width:330px;text-align:right">identidade visual pra começar 2027 com <b>cara própria.</b></p>
+    <span class="pilula frente" style="right:90px;top:920px;background:var(--manteiga);color:var(--tinta);box-shadow:5px 5px 0 var(--tinta);transform:rotate(-3deg)">me chama na dm</span>` },
 ];
 document.getElementById('faixa').innerHTML = L.map((l) => `
-<section class="lamina" style="--fundo:var(--${l.fundo});--cor:var(--${l.cor});--destaque:var(--${l.destaque})">
-  ${l.materia}
-  <div class="cab"><span>@itsemsdesign</span><span>promessa de ano novo</span></div>
+<section class="lamina" style="--cor:var(--${l.cor});--destaque:var(--${l.destaque})">
+  <img class="foto" src="fotos/${l.foto}-1080.jpg">
+  <img class="recorte" src="fotos/recortes/${l.foto}.png">
+  <div class="cab" style="${l.cab || ''}"><b>emilly silva</b> · designer gráfico</div>
   ${l.html}
+  <span class="arroba">@itsemsdesign<i class="ic cursor"></i></span>
+  <span class="rod">${l.rod}</span>
 </section>`).join('');
-
-// ligação nos cortes: folhas arrancadas da folhinha (1|2 e 5|6) e estrelas em retícula (2|3, 3|4, 4|5)
-document.getElementById('soltas').innerHTML =
-  folhaSolta(1080, 545, 16, 30, 'dezembro', '2026', 'quarta-feira', 270) +
-  folhaSolta(5400, 1150, -12, 1, 'janeiro', '2027', 'sexta-feira', 250);
-function estrela(cx, cy, R, passo, op) {
-  let s = '';
-  for (let y = -R; y <= R; y += passo) for (let x = -R; x <= R; x += passo) {
-    const d = Math.pow(Math.pow(Math.abs(x), .62) + Math.pow(Math.abs(y), .62), 1 / .62) / R;
-    if (d >= 1) continue;
-    s += `<circle cx="${cx + x}" cy="${cy + y}" r="${(passo * .5 * (1 - d * .72)).toFixed(1)}"/>`;
-  }
-  return `<g fill="#fff" opacity="${op}">${s}</g>`;
-}
-document.getElementById('estrelas').innerHTML = [[2160, 1110, 300, 22, .55], [3240, 300, 280, 22, .5], [4320, 1080, 300, 22, .55], [120, 1180, 240, 20, .35], [6380, 330, 220, 20, .4]].map((e) => estrela(...e)).join('');
 </script>
 <script src="palavra-curta.js"></script>
 <script>
