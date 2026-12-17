@@ -19,7 +19,7 @@ Montado em cima do que os posts aprovados e as referências têm em comum (figur
 | 4 | lavanda | conversa com avatares e reação (sem mockup) | "quem fez?" e não "quanto é?" |
 | 5 | violeta | checklist em papel + calendário de mesa "JAN 1" | antes de janeiro: (checklist de 5 itens) |
 | 6 | marfim | notebook com a resposta automática + post-it | descanse *de verdade* |
-| 7 | ameixa | "a lista tá feita. agora me conta: QUAL DESSES você *quer* pra 2027?" + enquete + estrela de natal grande com pisca-pisca no canto de baixo + selo no alto (sem o presente) | qual desses você *quer* pra 2027? comenta o número |
+| 7 | ameixa | "a lista tá feita. agora me conta: QUAL DESSES você *quer* pra 2027?" + enquete + estrela de natal grande com pisca-pisca no canto de baixo + etiqueta @itsemsdesign com cursor no alto (sem o presente e sem o selo) | qual desses você *quer* pra 2027? comenta o número |
 
 Ligações entre as lâminas: a caneca da capa pega no título e passa pra lâmina 2; nos cortes 1|2, 3|4 e 5|6 (quando a próxima lâmina é clara) a estrela em retícula vira **rosa** e atravessa o corte.
 
