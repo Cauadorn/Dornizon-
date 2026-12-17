@@ -31,13 +31,18 @@
   .obj{position:absolute;z-index:6;filter:drop-shadow(0 28px 26px rgba(18,6,24,.4)) drop-shadow(0 5px 5px rgba(18,6,24,.25))}
   .card{position:absolute;border-radius:26px;z-index:5;box-shadow:0 24px 44px rgba(18,6,24,.28)}
   .papel{position:absolute;background:var(--ivory);z-index:5;box-shadow:0 26px 40px rgba(18,6,24,.32),0 2px 0 rgba(0,0,0,.04)}
-  .papel::before{content:"";position:absolute;inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.12;pointer-events:none}
+  .papel::before{content:"";position:absolute;inset:0;background:var(--trama);pointer-events:none}
   .fita{position:absolute;width:190px;height:52px;background:rgba(192,165,196,.78);z-index:7;box-shadow:0 2px 4px rgba(0,0,0,.08)}
   .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font:600 21px/1 Poppins;flex:none}
   .item{display:flex;gap:20px;align-items:flex-start}
   .chk{flex:none;width:44px;height:44px;border-radius:12px;border:3px solid var(--violeta);display:grid;place-items:center;margin-top:-4px}
   .chk.on{background:var(--violeta)}
   .chk.on::after{content:"";width:12px;height:22px;border:solid var(--ivory);border-width:0 5px 5px 0;transform:translateY(-3px) rotate(45deg)}
+  .gasto{-webkit-mask-image:url(assets/tx-gasto.png);mask-image:url(assets/tx-gasto.png);-webkit-mask-size:512px;mask-size:512px}
+  .tit-reticula{background:radial-gradient(circle,#9b7bf7 1.7px,transparent 2.3px) 0 0/8px 8px,linear-gradient(180deg,#6225d8 35%,#4a1aa8);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+  .tit-riso{background:var(--tx-fino) 0 0/220px,var(--violeta);background-blend-mode:overlay;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+  :root{--trama:repeating-linear-gradient(0deg,rgba(42,20,51,.045) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(42,20,51,.035) 0 1px,transparent 1px 5px);
+    --riso:radial-gradient(circle,rgba(98,37,216,.09) 1.2px,transparent 1.7px) 0 0/6px 6px}
   .guia{position:absolute;left:90px;top:90px;width:900px;height:1170px;outline:2px dashed #0f0;z-index:99}
 </style>
 </head>
@@ -55,7 +60,7 @@ const params = new URLSearchParams(location.search);
 document.getElementById('faixa').style.width = N * W + 'px';
 document.body.style.width = N * W + 'px';
 const svgUrl = (s) => `url("data:image/svg+xml;utf8,${s.replace(/#/g, '%23').replace(/"/g, "'")}")`;
-document.documentElement.style.setProperty('--tx-grao', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`));
+document.documentElement.style.setProperty('--tx-fino', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='2.3' numOctaves='1' seed='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`));
 const T = '#2a1433';
 const CURSOR = `<svg viewBox="0 0 24 24"><path d="M3 2 L20 11 L12 13 L8 21 Z" fill="${T}" stroke="#fffbde" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const handle = (x = 90, y = 1196) => `<div class="handle" style="left:${x}px;top:${y}px">@itsemsdesign${CURSOR}</div>`;
@@ -90,8 +95,8 @@ fundo(0, 'radial-gradient(120% 90% at 30% 20%, #7b4df2 0%, #6225d8 45%, #4a1aa8 
   retícula('#8a63f5', [[880, 230, 300, 12]]));
 lamina(0, `
   ${cab('@itsemsdesign', 'edição de natal', 'nº 12 · dez', 'rgba(255,251,222,.75)')}
-  <div class="abs anton" style="left:92px;top:196px;font-size:130px;color:var(--ivory)">lista de</div>
-  <div class="abs anton" style="left:90px;top:316px;font-size:282px;color:var(--ivory)">desejos</div>
+  <div class="abs anton gasto" style="left:92px;top:196px;font-size:130px;color:var(--ivory)">lista de</div>
+  <div class="abs anton gasto" style="left:90px;top:316px;font-size:282px;color:var(--ivory)">desejos</div>
   <div class="abs serif" style="left:90px;top:640px;font-size:100px;color:var(--ivory)">pra sua marca<br>em <i style="color:var(--manteiga)">2027</i></div>
   <img class="obj" data-sangra src="natal/recortes/caneca.png" style="left:560px;top:465px;width:610px;transform:rotate(4deg);z-index:7">
   ${cur(540, 820, 'emi')}
@@ -105,12 +110,12 @@ lamina(0, `
   `);
 
 /* ───────── 2 · desejo nº 1: reconhecida de longe ───────── */
-fundo(1, 'var(--ivory)', `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.14"></div>
+fundo(1, 'var(--ivory)', `<div class="abs" style="inset:0;background:var(--trama)"></div>
   <div class="abs" style="left:0;right:0;top:0;height:100%;background:repeating-linear-gradient(0deg,transparent 0 63px,rgba(98,37,216,.08) 63px 65px)"></div>`);
 lamina(1, `
   ${cab('lista de desejos 2027', 'desejo nº 1', '1/5', 'rgba(42,20,51,.55)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--pink)">desejo que a sua marca seja</div>
-  <div class="abs anton" style="left:92px;top:254px;font-size:180px;color:var(--violeta)">reconhecida</div>
+  <div class="abs anton tit-reticula" style="left:92px;top:254px;font-size:180px;color:var(--violeta)">reconhecida</div>
   <div class="abs serif" id="longe" style="left:90px;top:418px;font-size:190px;color:${T}"><i>de longe</i><span id="bl" style="display:inline-block;width:0;height:0"></span></div>
   <div class="abs" data-sangra style="left:799px;top:0;width:3px;height:180px;background:linear-gradient(90deg,#b8872c,#f2d68a,#b8872c);z-index:7"></div>
   <img class="obj" data-sangra src="natal/recortes/bolinha.png" style="left:700px;top:170px;width:200px;z-index:7">
@@ -126,7 +131,7 @@ lamina(1, `
   `);
 
 /* ───────── 3 · desejo nº 2: feed de uma marca só ───────── */
-fundo(2, 'var(--ameixa)', `<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 80% 60%, rgba(123,77,242,.35), transparent 70%)"></div>` +
+fundo(2, 'var(--ameixa)', `<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 80% 60%, rgba(123,77,242,.35), transparent 70%)"></div><div class="abs" style="inset:0;background:radial-gradient(circle,rgba(255,251,222,.05) 1.2px,transparent 1.7px) 0 0/6px 6px"></div>` +
   retícula('#5b216c', [[160, 330, 280, -14]]));
 const tiles = ['#6225d8', '#fffbde', '#dd34a8', '#fffbde', '#7b4df2', '#f2cf7a', '#3d1c46', '#6225d8', '#fffbde'];
 const tileTxt = ['<span class="serif" style="font-size:42px;color:#fffbde"><i>nova</i></span>', '<span class="anton" style="font-size:36px;color:#6225d8">dica</span>', '<span class="serif" style="font-size:40px;color:#fffbde">top <i>5</i></span>', '<span class="serif" style="font-size:38px;color:#2a1433">antes<br>e <i>depois</i></span>', '<span class="anton" style="font-size:30px;color:#fffbde">case</span>', '<span class="anton" style="font-size:32px;color:#2a1433">5 erros</span>', '<span class="serif" style="font-size:42px;color:#f2cf7a"><i>oi!</i></span>', '<span class="serif" style="font-size:36px;color:#fffbde">por <i>trás</i></span>', '<span class="anton" style="font-size:32px;color:#dd34a8">enquete</span>'];
@@ -158,7 +163,7 @@ lamina(2, `
   `);
 
 /* ───────── 4 · desejo nº 3: quem fez? ───────── */
-fundo(3, 'var(--lavanda-2)', `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.12"></div>` +
+fundo(3, 'var(--lavanda-2)', `<div class="abs" style="inset:0;background:var(--riso)"></div>` +
   retícula('#c9b2d0', [[930, 760, 250, 14]]));
 const bolha = (txt, eu, x, y, w) => `<div class="abs" style="left:${x}px;top:${y}px;max-width:${w}px;z-index:6;background:${eu ? 'var(--violeta)' : 'var(--ivory)'};color:${eu ? 'var(--ivory)' : T};font:500 25px/1.3 Poppins;padding:20px 26px;border-radius:${eu ? '30px 30px 8px 30px' : '30px 30px 30px 8px'};box-shadow:0 12px 24px rgba(42,20,51,.14)">${txt}</div>`;
 lamina(3, `
@@ -195,8 +200,8 @@ const tarefa = (txt, on, ult) => `<div class="item" style="padding:20px 0${ult ?
 lamina(4, `
   ${cab('lista de desejos 2027', 'desejo nº 4', '4/5', 'rgba(255,251,222,.7)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--manteiga)">desejo um ano que já comece organizado</div>
-  <div class="abs anton" style="left:92px;top:250px;font-size:176px;color:var(--ivory)">antes de</div>
-  <div class="abs anton" style="left:92px;top:404px;font-size:176px;color:var(--ivory)">janeiro<span style="color:var(--pink)">:</span></div>
+  <div class="abs anton gasto" style="left:92px;top:250px;font-size:176px;color:var(--ivory)">antes de</div>
+  <div class="abs anton gasto" style="left:92px;top:404px;font-size:176px;color:var(--ivory)">janeiro<span style="color:var(--pink)">:</span></div>
   ${img('calendario', 722, 262, 250, 6, 7)}
   <div class="papel" style="left:130px;top:660px;width:820px;padding:30px 52px 26px;border-radius:10px;transform:rotate(1.5deg)">
     <div class="fita" style="left:310px;top:-26px;transform:rotate(3deg)"></div>
@@ -210,12 +215,12 @@ lamina(4, `
   `);
 
 /* ───────── 6 · desejo nº 5: descansar ───────── */
-fundo(5, 'var(--ivory)', `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.14"></div>` +
+fundo(5, 'var(--ivory)', `<div class="abs" style="inset:0;background:var(--trama)"></div>` +
   retícula('#e4d6e6', [[930, 300, 260, 18]]));
 lamina(5, `
   ${cab('lista de desejos 2027', 'desejo nº 5', '5/5', 'rgba(42,20,51,.55)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--pink)">e, por último, desejo que você</div>
-  <div class="abs anton" style="left:92px;top:250px;font-size:240px;color:var(--violeta)">descanse</div>
+  <div class="abs anton tit-riso" style="left:92px;top:250px;font-size:240px;color:var(--violeta)">descanse</div>
   <div class="abs serif" style="left:90px;top:472px;font-size:96px;color:${T}">de <i>verdade</i></div>
   <!-- notebook -->
   <div class="abs" style="left:110px;top:640px;width:860px;z-index:5">
@@ -267,7 +272,7 @@ lamina(6, `
   ${handle(90, 1206)}
   `);
 
-document.getElementById('graos').innerHTML = `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:overlay;opacity:.14"></div>`;
+document.getElementById('graos').innerHTML = `<div class="abs" style="inset:0;background-image:var(--tx-fino);background-size:220px;mix-blend-mode:overlay;opacity:.32"></div>`;
 </script>
 <script src="scripts/palavra-curta.js"></script>
 <script>
@@ -276,11 +281,12 @@ function selecionaTinta() {
   const el = document.getElementById('longe'), lam = el.closest('.lam').getBoundingClientRect();
   const ctx = document.createElement('canvas').getContext('2d');
   ctx.font = 'italic 190px "Instrument Serif"';
+  ctx.letterSpacing = getComputedStyle(el).letterSpacing;
   const m = ctx.measureText('de longe');
   const bl = document.getElementById('bl').getBoundingClientRect().top - lam.top;
   const r = document.createRange(); r.selectNodeContents(el.querySelector('i'));
   const x0 = r.getBoundingClientRect().left - lam.left;
-  const p = 22, L = x0 - m.actualBoundingBoxLeft - p, R = x0 + m.actualBoundingBoxRight + p;
+  const p = 8, L = x0 - m.actualBoundingBoxLeft - p, R = x0 + m.actualBoundingBoxRight + p;
   const Tp = bl - m.actualBoundingBoxAscent - p, B = bl + m.actualBoundingBoxDescent + p;
   el.closest('.lam').insertAdjacentHTML('beforeend', sel(Math.round(L), Math.round(Tp), Math.round(R - L), Math.round(B - Tp)) + cur(Math.round(R) - 14, Math.round(B) - 14, 'emi'));
 }

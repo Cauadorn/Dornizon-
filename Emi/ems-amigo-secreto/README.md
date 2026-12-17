@@ -27,6 +27,12 @@ Ajustes da v7.1 (feedback da Emi): caneca maior encaixada no título; cursor e c
 
 Ajustes da v7.2: a seleção do "de longe" é medida pela tinta da letra (sempre abraça o texto); celular mais perto e mais reto, sem a bengala; "quem fez?" sem seleção, com a conversa ancorada em avatares; o calendário "JAN 1" no lugar dos biscoitos.
 
+Texturas (v7.3), sem papel amassado, uma família que se completa:
+- **grão de filme** fino em tudo (`--tx-fino`, overlay);
+- **trama de linho** nos fundos marfim e nos papéis (`--trama`);
+- **retícula de risografia** no fundo lavanda e no ameixa (`--riso`);
+- **títulos com textura, só alguns:** "lista de desejos" e "antes de janeiro" com impressão gasta (`.gasto`, máscara `assets/tx-gasto.png`); "reconhecida" com retícula dentro da letra (`.tit-reticula`); "descanse" com grão de riso dentro (`.tit-riso`). "Quem fez?" e os títulos em serifa ficam lisos.
+
 ## Versões anteriores
 
 | Versão | Arquivo | Por que não foi |
