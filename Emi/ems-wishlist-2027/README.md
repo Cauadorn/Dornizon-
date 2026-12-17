@@ -8,6 +8,13 @@ Versão 2. Segue o layout do post de referência (@gabsdesignerr, "Wishlist 2027
 - capa com o selo da EMS no lugar da foto de rosto, e o @ repetido embaixo como na referência;
 - última lâmina com a pergunta "o que tem na sua wishlist?".
 
+Grafismos da marca (componentes do design system EMS), versão 3:
+- estrela em retícula (HalftoneStar) cortada pela borda, no máximo duas por lâmina e longe do texto;
+- balão de emojis (EmojiBubble) com emojis da Apple em `projeto/emoji/` (emoji-datasource-apple);
+- número do item como sticker (StickerWord): 01 a 05;
+- moldura de seleção do Figma (SelectionBox) em "2027" e em "valorizem";
+- anotação curta com seta à mão.
+
 Lâminas:
 1. capa "minha wishlist 2027"
 2. sony fx30
