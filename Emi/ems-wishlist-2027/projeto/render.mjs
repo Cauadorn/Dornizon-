@@ -13,6 +13,7 @@ const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
 const p = await b.newPage({ viewport: { width: 7560, height: 1350 }, deviceScaleFactor: 1 });
 await p.goto('file://' + path.join(dir, 'carrossel.html'));
 await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
+console.log((await p.evaluate(() => window.CENTRO)).join('\n')); console.log('largura txt iphone', await p.evaluate(() => { const r=document.getElementById('txt-iphone').getBoundingClientRect(); return [r.left-2160, r.right-2160]; }));
 await p.waitForTimeout(300);
 for (let i = 0; i < 7; i++) {
   const n = String(i + 1).padStart(2, '0');

@@ -55,7 +55,7 @@ svg.chapada{position:absolute;pointer-events:none}
 <div id="faixa">
 
 <!-- 1 · capa -->
-<section class="lamina" style="left:0;background:var(--violeta)">
+<section class="lamina" data-fixo style="left:0;background:var(--violeta)">
   <svg class="estrela" data-cor="#fffbde" style="left:640px;top:-170px;width:620px;height:620px;opacity:0.22;transform:rotate(12deg)"></svg><svg class="estrela" data-cor="#fffbde" style="left:-260px;top:820px;width:560px;height:560px;opacity:0.16;transform:rotate(-8deg)"></svg>
   <img class="prod" src="produtos/selo-ems.png" style="left:325px;top:200px;width:430px;filter:drop-shadow(0 18px 24px rgba(42,20,51,.45))">
   <div class="abs" style="left:150px;top:150px;transform:rotate(-6deg);background:var(--ivory);color:var(--tinta);font:600 30px/1.05 Poppins;padding:16px 24px 14px;border-radius:999px;box-shadow:5px 5px 0 var(--tinta)">story maker,<br>fotógrafa e designer</div>
@@ -96,7 +96,7 @@ svg.chapada{position:absolute;pointer-events:none}
   <div class="nota" style="left:110px;top:1150px;color:var(--manteiga)">na cor burgundy</div>
   <svg class="seta" style="left:330px;top:1050px;stroke:var(--manteiga)" width="120" height="110"><path d="M10 100 C50 96 80 70 92 16 M92 16 L78 32 M92 16 L102 36"/></svg>
   <svg class="brilho" style="left:880px;top:640px" width="110" height="110"><use href="#brilho3"/></svg>
-  <div class="txt" style="left:610px;top:980px;width:380px;color:var(--ivory)">story maker vive com&nbsp;o&nbsp;celular na&nbsp;mão. o&nbsp;<b>iphone 18 pro max</b> na&nbsp;cor burgundy seria o&nbsp;meu estúdio de&nbsp;bolso.</div>
+  <div class="txt" id="txt-iphone" style="left:598px;top:980px;white-space:nowrap;color:var(--ivory)">story maker vive<br>com o celular na mão.<br>o <b>iphone 18 pro max</b><br>na cor burgundy seria<br>o meu estúdio de bolso.</div>
 </section>
 
 <!-- 4 · hollyland lark m2s ultimate -->
@@ -146,7 +146,7 @@ svg.chapada{position:absolute;pointer-events:none}
 </section>
 
 <!-- 7 · clientes que valorizem meu trabalho + pergunta -->
-<section class="lamina" style="left:6480px;background:var(--ameixa)">
+<section class="lamina" data-fixo style="left:6480px;background:var(--ameixa)">
   <div class="repete" style="left:90px;top:100px;color:var(--lavanda)">minha wishlist de criativa pra 2027 · minha wishlist<br>de criativa pra 2027 · minha wishlist de criativa</div>
   <svg class="estrela" data-cor="#7b4df2" style="left:620px;top:120px;width:640px;height:640px;opacity:0.55;transform:rotate(14deg)"></svg>
   <div class="abs" style="left:90px;top:250px;font:600 44px/1 Poppins;color:var(--ivory)">e, acima de tudo,</div>
@@ -199,7 +199,22 @@ function estrelas(){
 estrelas();
 ruido('relevo', 6, 110);
 ruido('grao', 1, 170);
-Promise.all([...document.images].map(i => i.decode())).then(() => document.fonts.ready).then(() => window.READY = true);
+// centraliza na vertical o conjunto de cada lâmina (texto, produto e o que acompanha), sem contar as estrelas de fundo
+function centralizar(){
+  const out=[];
+  document.querySelectorAll('.lamina').forEach((sec,i)=>{
+    if(sec.dataset.fixo!==undefined) return;
+    const base=sec.getBoundingClientRect().top;
+    const els=[...sec.children].filter(e=>!e.matches('svg.estrela,svg.chapada,svg.seta'));
+    let a=1e9,b=-1e9;
+    els.forEach(e=>{const r=e.getBoundingClientRect(); if(r.height===0)return; a=Math.min(a,r.top-base); b=Math.max(b,r.bottom-base);});
+    const dy=Math.round(675-(a+b)/2);
+    [...sec.children].filter(e=>!e.matches('svg.estrela')).forEach(e=>{ e.style.top=(parseFloat(getComputedStyle(e).top)+dy)+'px'; });
+    out.push(`${i+1}: topo ${Math.round(a)} base ${Math.round(b)} dy ${dy}`);
+  });
+  window.CENTRO=out;
+}
+Promise.all([...document.images].map(i => i.decode())).then(() => document.fonts.ready).then(() => { centralizar(); window.READY = true; });
 </script>
 </body>
 </html>
