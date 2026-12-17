@@ -1,35 +1,41 @@
-# EMS · "o que vem junto quando você fecha comigo" (v3)
+# EMS · carrossel "o que vem junto quando você fecha comigo" (v4)
 
-Carrossel de 5 lâminas (1080 × 1350) para a @itsemsdesign. Partiu da referência da @aclara.designer (post Dg-UZbJlary), mas na linguagem da EMS: a ideia dos "bastidores" (contrato, boas-vindas, acompanhamento) em layout próprio. A v1 (camarim) e a v2 (cópia próxima da referência) foram descartadas.
+Carrossel de 5 lâminas (1080×1350) para o @itsemsdesign. Formato **bastidores do estúdio**: os três "luxos" que toda cliente recebe (contrato, guia de boas-vindas e painel de acompanhamento).
 
-## v3, depois do retorno da Emi
-- Layout próprio em vez de cópia da referência: título em Instrument Serif com uma palavra em itálico e etapas numeradas 01, 02 e 03. Sem etiquetas rasgadas nem contornos nas letras.
-- Uma foto só da Emi (óculos e moletom ameixa), escolhida por ela, em cor natural e inteira numa moldura, sem recorte e sem nada sobre o rosto.
-- Objetos reais com sentido:
-  - clipe prendendo a foto e o contrato;
-  - guia saindo de dentro do envelope (fundo, guia, frente);
-  - celular com o painel na tela.
-- Sobreposições só onde fazem sentido físico. Estrelas em retícula cruzando os cortes, textura e grão.
+## O que mudou da v3 para a v4
+- O nível agora é o dos posts aprovados (figurinhas e muse): títulos enormes em Anton, misturados com Instrument Serif itálico em pink ou manteiga.
+- Cada lâmina tem um objeto 3D que interage com o texto:
+  - capa: presente;
+  - contrato: caneta assinando + clipe;
+  - guia: envelope lilás com a carta;
+  - painel: celular com a tela do painel em perspectiva.
+- Detalhes de interface: caixa de seleção do Figma com a tag "emi", cursores ("cliente"), checklists com check pink, chips, emojis Apple e halftone cruzando o corte entre as lâminas.
+- Só uma foto da Emi (óculos + moletom ameixa), em cor natural e sem nada sobre o rosto.
 
-## Precisa da confirmação da Emi
-- Itens do processo citados: contrato com escopo, prazos e investimento; guia de boas-vindas; painel da cliente com passo a passo.
-- O conteúdo da tela do painel é ilustrativo.
+## Lâminas
+1. **capa:** "o que VEM JUNTO quando você fecha comigo." · 3 coisas que toda cliente recebe e quase ninguém vê.
+2. **contrato:** "tudo COMBINADO antes de começar." · escopo, prazos e investimento.
+3. **guia:** "um guia de BOAS-VINDAS só pra você." · como eu trabalho, os prazos, cada etapa.
+4. **painel:** "O SEU PAINEL pra acompanhar tudo." · acompanha, envia materiais, aprova e pede ajustes.
+5. **CTA:** "e pra você, qual FAZ MAIS diferença?" · contrato, guia ou painel? (comentários + dm)
 
-## Legenda
-existe um lado do meu trabalho que quase ninguém vê, mas que toda cliente sente:
+## A Emi precisa confirmar
+- Se o contrato cobre mesmo escopo, prazos e investimento (valores e forma de pagamento).
+- Se o guia de boas-vindas existe com esse conteúdo (como trabalha, prazos, etapas).
+- Se o painel da cliente existe e permite enviar materiais e aprovar etapas, e se vai junto um passo a passo de uso. A tela da lâmina 4 é ilustrativa.
+- Os objetos (caneta, envelope, celular, presente) foram gerados no Canva. As peças de apoio ficaram no Canva dela e podem ser apagadas.
 
-↳ o contrato que deixa tudo alinhado antes de começar
-↳ o guia de boas-vindas com prazos e etapas
-↳ um painel só seu pra acompanhar, aprovar e pedir ajustes
+## Legenda sugerida
+o que você vê é o design pronto. o que quase ninguém vê é tudo que vem junto 💜
 
-marca bonita também é processo tranquilo. e pra você, qual desses luxos faz mais diferença na hora de fechar com alguém?
+quando você fecha comigo, você recebe:
+→ um contrato com tudo combinado antes de começar
+→ um guia de boas-vindas pra entender cada etapa
+→ um painel pra acompanhar, enviar materiais e aprovar
 
-↳ identidade visual, social media e site: dm aberta
-
-#identidadevisual #designgrafico #branding #designerfreelancer #socialmedia
+me conta nos comentários: qual desses faz mais diferença pra você?
+identidade visual, social media e site: dm aberta ✨
 
 ## Arquivos
 - `entrega/lamina-01..05.png` e `entrega/visao-geral.jpg`
-- `projeto/carrossel.html`: faixa 5400 × 1350. Para gerar de novo: `node projeto/render.mjs`.
-- `projeto/assets/`: recortes e fotos tratadas.
-- `referencias/`: as 5 lâminas da referência.
+- `projeto/carrossel.html` + `projeto/render.mjs` (`node render.mjs` regera as lâminas)
