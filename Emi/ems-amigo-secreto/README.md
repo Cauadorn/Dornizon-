@@ -1,28 +1,26 @@
-# EMS · "montei um calendário do advento com desejos pra sua marca"
+# EMS · "a sua marca escreveu uma cartinha pro papai noel e eu li"
 
-Carrossel de natal da @itsemsdesign (7 lâminas, 1080 × 1350). **Versão atual: v5.**
+Carrossel de natal da @itsemsdesign (7 lâminas, 1080 × 1350). **Versão atual: v6, feita do zero.**
 
-## O conceito (v5)
+## O conceito
 
-O carrossel inteiro é **um painel de calendário do advento**, uma peça só de ponta a ponta. Cada lâmina é uma portinha de papel aberta, e pela porta aparece a cena do desejo, com a caneca de gorrinho dentro.
+Quem narra é a **marca do cliente**, numa cartinha pro papai noel. Cada pedido da carta é uma dor real de quem tem marca, contada como piada. Nas margens, a Emi "corrige" a carta com caneta rosa, como se estivesse revisando um briefing. A piada abre a porta e o argumento vende.
 
-- **Formatos das portas:** retângulo, arco, círculo, cápsula e porta dupla.
-- **Ligação entre as lâminas:** as abas abertas atravessam o corte pra lâmina vizinha (1→2 e 2→3; a da 5 cai na 4; a porta dupla da 6 encosta na 5 e na 7). As portas fechadas nº 7 e nº 12 ficam em cima dos cortes.
-- **Capa:** a porta 01 entreaberta, com luz saindo.
-- **Fecho:** a porta nº 24, fechada e embrulhada com fita, que "só abre na dm: uma marca nova".
-- **Âncora:** "desejo" em Instrument Serif itálico manteiga, com a pílula "DESEJO Nº 0X".
-
-| # | Desejo | Porta |
+| # | Foto (flat lay em veludo violeta) | Texto |
 |---|---|---|
-| 1 | capa: montei um calendário do advento com desejos pra sua *marca.* | 01 entreaberta |
-| 2 | que o seu cliente aprove de primeira | retângulo, aba atravessa pra 3 |
-| 3 | que a sua agenda de janeiro fique cheia | arco |
-| 4 | muito pix caindo na sua conta, | círculo + notificação de pix |
-| 5 | que a sua marca brilhe muito | cápsula, aba atravessa pra 4 |
-| 6 | férias de verdade, | porta dupla |
-| 7 | a porta nº 24 só abre na dm: uma marca *nova.* | fechada, com fita |
+| 1 | envelope com lacre | a sua marca escreveu uma cartinha pro papai noel e eu *li.* · "de: sua marca" · nota: *abri sem querer.* |
+| 2 | carta + caneca com gorrinho | querido papai noel, esse ano eu me comportei. postei ~~todo dia~~ quase todo dia… · *(a gente viu.)* |
+| 3 | carta + biscoitos e lápis rosa | 1. uma logo que não fosse ~~igual~~ parecida com a do concorrente · *anotado.* |
+| 4 | carta + bolinhas e fita | 2. um feed que parecesse de uma marca só, e não de ~~três~~ quatro · *isso tem jeito.* |
+| 5 | carta + bengala de doce | 3. que perguntassem "quem fez?" e não "quanto é?" · *essa é a minha favorita.* |
+| 6 | carta + caneta-tinteiro e lacre | ps: se o trenó estiver lotado, pode mandar a emi mesmo. com carinho, *sua marca* · *pode deixar.* |
+| 7 | caneca, celular e presente | o papai noel tá com a agenda lotada. a minha ainda tem vaga pra *janeiro.* · dm chegando no celular · me chama na dm |
 
-As portas são feitas em HTML/CSS 3D, com textura de papel. As fotos de dentro estão em `projeto/cenas/` e foram geradas no Figma com GPT Image.
+## Técnica
+
+- **Fotos:** em `projeto/carta/`, geradas no Figma com GPT Image, com o papel em branco. O texto da carta é aplicado em HTML: Instrument Serif em tinta, multiplicado sobre o papel.
+- **Caneta da Emi:** Instrument Serif itálico rosa, com risco e sublinhado à mão.
+- **Ligação entre as lâminas:** a própria carta, que vai virando de página (1/5 a 5/5), sempre sobre o mesmo veludo.
 
 ## Versões anteriores
 
@@ -32,6 +30,7 @@ As portas são feitas em HTML/CSS 3D, com textura de papel. As fotos de dentro e
 | v2 | `projeto/carrossel-v2-recortes.html` | objetos soltos, sem conexão |
 | v3 | `projeto/carrossel-v3-cenas.html` | copiou a fórmula do "caça com gato", tudo igual |
 | v4 | `projeto/carrossel-v4-desejo.html` | só texto + imagem, sem um conceito que amarrasse |
+| v5 | `projeto/carrossel-v5-portas.html` | portas de calendário do advento: não funcionou |
 
 ## Imagens
 
