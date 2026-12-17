@@ -27,3 +27,12 @@ Lâminas:
 As fotos de produto estão em `projeto/produtos/` (são imagens oficiais, recortadas). As duas fotos da lâmina 6 (`projeto/fotos/cetim.png` e `caixa.png`) foram geradas com IA no Figma e representam a "geração de imagem".
 
 Para exportar: `node projeto/render.mjs`. Gera `entrega/wishlist-2027-01..07.png` e `visao-geral.jpg`.
+
+## Versão animada
+
+`node projeto/video.mjs` gera `entrega/animado/wishlist-2027-01..07.mp4` (1080 × 1350, 30 fps, 6 s, em loop), um vídeo por lâmina pra subir no carrossel.
+- capa: a Emi pisca (pálpebra desenhada por cima do selo só no vídeo; o selo em si não muda), o selo flutua, o balão de emojis dá um pulinho e o 2027 balança;
+- sony fx30: a câmera dá duas balançadinhas pro lado;
+- produtos: flutuam devagar; a estrela atrás gira; os números e os balões balançam; as setas se desenham;
+- último slide: "valorizem" pulsa e a pergunta flutua.
+As imagens paradas (`node projeto/render.mjs`) continuam iguais.
