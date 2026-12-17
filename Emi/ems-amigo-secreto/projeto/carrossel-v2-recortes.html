@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EMS · a cartinha pro papai noel é por você</title>
+<style>
+  @font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.ttf)}
+  @font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+  @font-face{font-family:"Poppins";font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+  @font-face{font-family:"Poppins";font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+  @font-face{font-family:"Poppins";font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+  :root{--ivory:#fffbde;--ivory-2:#f4edcb;--tinta:#2a1433;--ameixa:#3d1c46;--cp:#482952;--plum:#5b216c;--violeta:#6225d8;--violeta-2:#7b4df2;
+    --lavanda:#c0a5c4;--lavanda-2:#e4d6e6;--wine:#9e122c;--pink:#dd34a8;--manteiga:#f2cf7a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#120818}
+  .faixa{position:relative;height:1350px;overflow:hidden;font-family:Poppins,sans-serif}
+  .camada{position:absolute;inset:0;pointer-events:none}
+  .lam{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
+  .abs{position:absolute}
+  .z{position:absolute;z-index:5}
+  .cab{position:absolute;left:90px;right:90px;top:90px;display:flex;justify-content:space-between;font:500 19px/1 Poppins;letter-spacing:.05em}
+  .serif{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.035em;line-height:.8;white-space:nowrap}
+  .serif i{font-style:italic;letter-spacing:-.02em}
+  .mod{font:600 46px/1 Poppins;letter-spacing:-.01em}
+  .rot{display:inline-block;font:600 21px/1 Poppins;letter-spacing:.12em;padding:11px 18px 10px;border-radius:999px}
+  .apoio{font:400 30px/1.32 Poppins}
+  .apoio b{font-weight:600}
+  .pill{display:inline-block;font:600 30px/1 Poppins;padding:17px 30px 16px;border-radius:999px;white-space:nowrap}
+  .handle{position:absolute;font:500 24px/1 Poppins;color:var(--ivory);background:var(--pink);padding:.34em .75em .36em .55em;border-radius:4px;box-shadow:3px 3px 0 var(--tinta);z-index:9}
+  .handle svg{position:absolute;width:26px;left:-16px;bottom:-20px}
+  .obj{position:absolute;z-index:6;filter:drop-shadow(0 26px 26px rgba(42,20,51,.42)) drop-shadow(0 4px 4px rgba(42,20,51,.25))}
+  .guia{position:absolute;left:90px;top:90px;width:900px;height:1170px;outline:2px dashed #0f0;z-index:99}
+</style>
+</head>
+<body>
+<div class="faixa" id="faixa">
+  <div class="camada" id="fundos"></div>
+  <div class="camada" id="pontes"></div>
+  <div class="camada" id="conteudos"></div>
+  <div class="camada" id="frente"></div>
+  <div class="camada" id="graos"></div>
+</div>
+<script>
+const W = 1080, H = 1350, N = 7;
+const params = new URLSearchParams(location.search);
+document.getElementById('faixa').style.width = N * W + 'px';
+document.body.style.width = N * W + 'px';
+const C = (k) => getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();
+const T = C('tinta');
+
+/* ---------- matérias (variáveis CSS) ---------- */
+const svgUrl = (s) => `url("data:image/svg+xml;utf8,${s.replace(/#/g, '%23')}")`;
+const ruido = (tam, freq, oct, seed) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='${tam}' height='${tam}'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${oct}' seed='${seed}' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`);
+const relevo = (tam, freq, oct, seed, alt) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='${tam}' height='${tam}'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${oct}' seed='${seed}' stitchTiles='stitch'/><feDiffuseLighting lighting-color='white' surfaceScale='${alt}'><feDistantLight azimuth='225' elevation='55'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(#p)'/></svg>`);
+const setTx = (k, v) => document.documentElement.style.setProperty('--tx-' + k, v);
+setTx('grao', ruido(300, .95, 3, 11));
+setTx('relevo', relevo(700, .035, 5, 3, 2.2));
+setTx('amassado', relevo(900, '0.009 0.012', 5, 21, 6));
+setTx('linho', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.9 .035' numOctaves='2' seed='7' result='h'/><feTurbulence type='fractalNoise' baseFrequency='.035 .9' numOctaves='2' seed='3' result='v'/><feBlend in='h' in2='v' mode='multiply'/><feColorMatrix type='matrix' values='0 0 0 0 .1  0 0 0 0 .04  0 0 0 0 .2  0 0 0 -1.3 1'/></filter><rect width='100%' height='100%' filter='url(#l)'/></svg>`));
+setTx('fibra', svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .42  0 0 0 -.9 .62'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`));
+
+const camada = (id) => document.getElementById(id);
+function lamina(k, html, fundo) {
+  camada('fundos').insertAdjacentHTML('beforeend', `<div class="lam" style="left:${k * W}px">${fundo}</div>`);
+  camada('conteudos').insertAdjacentHTML('beforeend', `<div class="lam" id="l${k}" style="left:${k * W}px">${html}</div>`);
+  if (params.has('guia')) camada('graos').insertAdjacentHTML('beforeend', `<div class="lam" style="left:${k * W}px"><div class="guia"></div></div>`);
+}
+const cab = (cor) => `<div class="cab" style="color:${cor}"><span>@itsemsdesign</span><span>cartinha de natal · 2026</span></div>`;
+const CURSOR = `<svg viewBox="0 0 24 24"><path d="M3 2 L20 11 L12 13 L8 21 Z" fill="${T}" stroke="${C('ivory')}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const handle = (x, y, bg = 'var(--pink)') => `<div class="handle" style="left:${x}px;top:${y}px;background:${bg}">@itsemsdesign${CURSOR}</div>`;
+const obj = (src, x, y, w, r = 0, z = 6) => `<img class="obj" src="natal/recortes/${src}.png" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);z-index:${z}">`;
+const brilho = (x, y, tam, r = 0, op = 1) => `<img class="abs" src="assets/i-brilho-manteiga.png" style="left:${x}px;top:${y}px;width:${tam}px;transform:rotate(${r}deg);opacity:${op};z-index:7">`;
+
+/* estrela em retícula da EMS (HalftoneStar) — aqui faz de estrela de natal */
+function estrelaReticula(tam, cor, passo = 18) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = tam; const ctx = cv.getContext('2d');
+  const c = tam / 2, R = tam / 2, m = document.createElement('canvas').getContext('2d'); m.canvas.width = m.canvas.height = tam;
+  m.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * .45 : R * .95; m.lineTo(c + rr * Math.cos(a), c + rr * Math.sin(a)); } m.closePath();
+  ctx.fillStyle = cor;
+  for (let y = passo / 2; y < tam; y += passo) for (let x = passo / 2; x < tam; x += passo) {
+    if (!m.isPointInPath(x, y)) continue;
+    const d = Math.hypot(x - c, y - c) / R; ctx.beginPath(); ctx.arc(x, y, passo * .46 * Math.max(.14, 1 - d * .95), 0, 7); ctx.fill();
+  }
+  return cv.toDataURL();
+}
+const ponte = (x, y, tam, cor, op, r = 0, passo = 18) => camada('pontes').insertAdjacentHTML('beforeend',
+  `<img class="abs" src="${estrelaReticula(tam, cor, passo)}" style="left:${x}px;top:${y}px;width:${tam}px;opacity:${op};transform:rotate(${r}deg)">`);
+const estrelaLocal = (x, y, tam, cor, op, r = 0) => `<img class="abs" src="${estrelaReticula(tam, cor)}" style="left:${x}px;top:${y}px;width:${tam}px;opacity:${op};transform:rotate(${r}deg)">`;
+
+/* =============== 1 · capa: a cartinha =============== */
+lamina(0, `
+  ${cab(C('ivory'))}
+  ${estrelaLocal(560, -230, 720, C('violeta-2'), .5, 12)}
+  <div class="z" style="left:90px;top:190px;color:var(--ivory)">
+    <div class="mod">esse ano eu escrevi a</div>
+    <div class="serif" style="font-size:212px;margin-top:22px;margin-left:-8px">cartinha pro</div>
+    <div class="serif" style="font-size:212px;margin-top:2px;margin-left:-8px">papai noel</div>
+    <div class="serif" style="font-size:212px;margin-top:2px;margin-left:-8px">por <i style="color:var(--manteiga)">você.</i></div>
+  </div>
+  <div class="z" style="left:90px;top:900px;width:430px">
+    <div class="apoio" style="color:var(--ivory)">só coisa boa pra quem tem marca, <b>pra quem me acompanha</b> e pra quem ainda vai chegar.</div>
+    <span class="pill" style="background:var(--wine);color:var(--ivory);margin-top:30px">abre a cartinha →</span>
+  </div>
+  ${brilho(900, 330, 70, 10)}
+  ${handle(90, 1196)}
+`, `<div class="abs" style="inset:0;background:var(--violeta)"></div>
+    <div class="abs" style="inset:0;background-image:var(--tx-linho);background-size:400px;mix-blend-mode:multiply;opacity:.55"></div>`);
+/* a caneca atravessa o corte 1|2 */
+camada('frente').insertAdjacentHTML('beforeend', obj('caneca', 610, 790, 660, -3, 6));
+
+/* =============== 2 · desejo 01: aprovação de primeira =============== */
+lamina(1, `
+  ${cab(C('tinta'))}
+  <div class="z" style="left:90px;top:190px"><span class="rot" style="background:var(--wine);color:var(--ivory)">desejo 01</span></div>
+  <div class="z" style="left:90px;top:262px;color:var(--tinta)">
+    <div class="mod">que o seu cliente aprove</div>
+    <div class="serif" style="font-size:196px;margin-top:22px;margin-left:-8px">de <i style="color:var(--pink)">primeira.</i></div>
+  </div>
+  ${obj('biscoitos', 570, 700, 420, 6)}
+  <div class="z" style="left:90px;top:620px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;z-index:8">
+    <span class="pill" style="background:var(--lavanda-2);color:var(--tinta);transform:rotate(-3deg)">sem refação,</span>
+    <span class="pill" style="background:var(--lavanda);color:var(--tinta);transform:rotate(2deg)">sem “só um ajustezinho”</span>
+    <span class="pill" style="background:var(--violeta);color:var(--ivory);transform:rotate(-1.5deg)">e com briefing bem feito.</span>
+  </div>
+  ${handle(780, 1196, 'var(--violeta)')}
+`, `<div class="abs" style="inset:0;background:var(--ivory)"></div>
+    <div class="abs" style="inset:0;background-image:var(--tx-fibra);background-size:520px;mix-blend-mode:multiply;opacity:.55"></div>`);
+
+/* =============== 3 · desejo 02: a marca brilha =============== */
+lamina(2, `
+  ${cab(C('ivory'))}
+  <div class="abs" style="left:300px;top:330px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(242,207,122,.45),rgba(242,207,122,.12) 45%,transparent 70%);z-index:4"></div>
+  ${obj('estrela', 450, 530, 450, -6)}
+  ${brilho(310, 560, 90, -8)}${brilho(880, 470, 60, 14)}${brilho(900, 900, 80, 6, .9)}
+  <div class="z" style="left:90px;top:190px"><span class="rot" style="background:var(--manteiga);color:var(--tinta)">desejo 02</span></div>
+  <div class="z" style="left:90px;top:262px;color:var(--ivory)">
+    <div class="mod">que a sua marca</div>
+    <div class="serif" style="font-size:270px;color:var(--manteiga);margin-top:18px;margin-left:-10px"><i>brilhe.</i></div>
+  </div>
+  <div class="z apoio" style="left:90px;top:1030px;width:540px;color:var(--ivory)">e seja a primeira que vem na cabeça <b>quando alguém precisar do que você faz.</b></div>
+  ${handle(90, 1196)}
+`, `<div class="abs" style="inset:0;background:var(--ameixa)"></div>
+    <div class="abs" style="inset:0;background-image:radial-gradient(rgba(192,165,196,.55) 1.5px,transparent 2.1px);background-size:12px 12px;opacity:.22"></div>`);
+
+/* =============== 4 · desejo 03: orgulho de mostrar =============== */
+lamina(3, `
+  ${cab(C('tinta'))}
+  <div class="z" style="left:0;right:0;top:190px;text-align:center"><span class="rot" style="background:var(--violeta);color:var(--ivory)">desejo 03</span></div>
+  <div class="z" style="left:0;right:0;top:262px;text-align:center;color:var(--tinta)">
+    <div class="mod">uma marca que dá</div>
+    <div class="serif" style="font-size:230px;margin-top:20px"><i style="color:var(--pink)">orgulho</i></div>
+    <div class="serif" style="font-size:120px;margin-top:4px">de mostrar.</div>
+  </div>
+  ${obj('globo', 520, 640, 400, 0)}
+  <div class="z apoio" style="left:90px;top:840px;width:380px;color:var(--tinta)">daquelas que você manda <b>o @ sem pensar duas vezes.</b></div>
+  ${brilho(900, 690, 60, 10)}
+  ${handle(780, 1196, 'var(--violeta)')}
+`, `<div class="abs" style="inset:0;background:var(--lavanda-2)"></div>
+    <div class="abs" style="inset:0;background-image:var(--tx-amassado);background-size:900px;mix-blend-mode:multiply;opacity:.35"></div>`);
+
+/* =============== 5 · desejo 04: férias de verdade =============== */
+lamina(4, `
+  ${cab(C('ivory'))}
+  <div class="z" style="left:90px;top:190px"><span class="rot" style="background:var(--ivory);color:var(--tinta)">desejo 04</span></div>
+  <div class="z" style="left:90px;top:262px;color:var(--ivory)">
+    <div class="mod">e no fim do ano,</div>
+    <div class="serif" style="font-size:210px;margin-top:20px;margin-left:-8px">férias de</div>
+    <div class="serif" style="font-size:250px;color:var(--manteiga);margin-top:-2px;margin-left:-8px"><i>verdade.</i></div>
+  </div>
+  <div class="z apoio" style="left:90px;top:820px;width:500px;color:var(--ivory)">sem abrir o notebook <b>“só pra responder um e-mail”.</b></div>
+  <div class="z" style="left:90px;top:1010px"><span class="pill" style="background:var(--wine);color:var(--ivory)">você merece descansar.</span></div>
+  ${handle(90, 1196)}
+`, `<div class="abs" style="inset:0;background:var(--violeta-2)"></div>
+    <div class="abs" style="inset:0;background-image:repeating-linear-gradient(90deg,rgba(98,37,216,.45) 0 26px,transparent 26px 52px);opacity:.5"></div>
+    <div class="abs" style="inset:0;background-image:var(--tx-linho);background-size:400px;mix-blend-mode:multiply;opacity:.35"></div>`);
+/* as pantufas: uma de cada lado do corte 5|6 */
+camada('frente').insertAdjacentHTML('beforeend', obj('pantufas', 5 * W - 330, 900, 640, -4, 6));
+
+/* =============== 6 · pergunta =============== */
+lamina(5, `
+  ${cab(C('tinta'))}
+  ${estrelaLocal(560, -200, 640, C('lavanda'), .5, -10)}
+  <div class="z" style="left:90px;top:200px;color:var(--tinta)">
+    <div class="mod">qual desses você quer</div>
+    <div class="serif" style="font-size:250px;margin-top:20px;margin-left:-10px">pra <i style="color:var(--pink)">2027?</i></div>
+  </div>
+  <div class="z" style="left:90px;top:540px;display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+    <span class="pill" style="background:var(--violeta);color:var(--ivory)">01 · aprovação de primeira</span>
+    <span class="pill" style="background:var(--lavanda);color:var(--tinta)">02 · uma marca que brilha</span>
+    <span class="pill" style="background:var(--lavanda-2);color:var(--tinta)">03 · orgulho de mostrar</span>
+    <span class="pill" style="background:var(--wine);color:var(--ivory)">04 · férias de verdade</span>
+  </div>
+  <div class="z apoio" style="left:530px;top:1010px;width:460px;color:var(--tinta);text-align:right">comenta o número <b>que eu fico torcendo daqui.</b></div>
+  ${handle(780, 1196, 'var(--violeta)')}
+`, `<div class="abs" style="inset:0;background:var(--ivory)"></div>
+    <div class="abs" style="inset:0;background-image:var(--tx-fibra);background-size:520px;mix-blend-mode:multiply;opacity:.5"></div>`);
+
+/* =============== 7 · chamada: o presente =============== */
+lamina(6, `
+  ${cab(C('ivory'))}
+  <div class="z" style="left:0;right:0;top:190px;text-align:center;color:var(--ivory)">
+    <div class="mod">e se a sua marca quiser um desses</div>
+    <div class="serif" style="font-size:200px;margin-top:22px">de presente,</div>
+    <div class="serif" style="font-size:150px;margin-top:6px">é só <i style="color:var(--manteiga);font-size:220px">pedir.</i></div>
+  </div>
+  ${obj('presente', 360, 650, 360, 3)}
+  ${brilho(250, 680, 80, -10)}${brilho(790, 640, 64, 12)}
+  <div class="z" style="left:0;right:0;top:1100px;text-align:center"><span class="pill" style="background:var(--manteiga);color:var(--tinta)">me chama na dm · feliz natal!</span></div>
+  ${handle(90, 1206)}
+  <img class="abs" src="assets/i-xoxo-ivory.png" style="left:810px;top:1196px;width:160px;transform:rotate(-6deg);z-index:7;opacity:.9">
+`, `<div class="abs" style="inset:0;background:var(--violeta)"></div>
+    <div class="abs" style="inset:0;background-image:var(--tx-linho);background-size:400px;mix-blend-mode:multiply;opacity:.55"></div>`);
+
+/* ---------- ligações nos cortes (estrela em retícula) ---------- */
+ponte(2 * W - 230, -170, 460, C('lavanda'), .5, -12);           // 2|3
+ponte(3 * W - 220, 1020, 440, C('violeta'), .45, 20, 16);       // 3|4
+ponte(4 * W - 240, -140, 480, C('violeta'), .35, 8);            // 4|5
+ponte(6 * W - 220, 1060, 440, C('violeta-2'), .4, 24);          // 6|7
+
+/* ---------- camada contínua: relevo de papel + grão ---------- */
+camada('graos').insertAdjacentHTML('afterbegin', `
+  <div class="abs" style="inset:0;background-image:var(--tx-relevo);background-size:700px;mix-blend-mode:soft-light;opacity:.45"></div>
+  <div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:overlay;opacity:.28"></div>`);
+</script>
+<script src="scripts/palavra-curta.js"></script>
+<script>
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))])
+  .then(() => requestAnimationFrame(() => { window.READY = true; }));
+</script>
+</body>
+</html>

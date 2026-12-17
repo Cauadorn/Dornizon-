@@ -2,30 +2,41 @@
 
 Carrossel de natal da @itsemsdesign (7 lâminas, 1080 × 1350).
 
-**Referência:** carrossel da @jessilima_designer, "coisas que eu desejo pra você, designer, neste final de ano" (`referencias/post-jessilima/`). De lá veio o tom de desejar coisas boas e o objeto fofo de natal, como a xícara com gorrinho de papai noel.
+**Referência:** carrossel da @jessilima_designer, "coisas que eu desejo pra você, designer, neste final de ano" (`referencias/post-jessilima/`). De lá vieram:
+- a palavra-âncora **"desejo"** repetida grande em toda lâmina;
+- o bloco centralizado com serifa apertada e pílulas embaixo;
+- a xícara com gorrinho de papai noel.
 
-## Por que a v2
+## A v3, e por que houve três versões
 
-A v1 ("tirei a sua marca no amigo secreto", em `v1-vetor/`) era toda ilustração vetorial em adesivo. Ficou parecida com os outros posts e sem clima de natal. A v2 troca os vetores por **objetos fotográficos de natal** gerados por IA, recortados e com sombra, e usa um tom de cartinha desejando coisas boas.
+| Versão | Onde está | Como era | O que a Emi achou |
+|---|---|---|---|
+| v1 | `v1-vetor/` | ilustração vetorial | vetor demais, sem clima de natal |
+| v2 | `projeto/carrossel-v2-recortes.html` | objetos recortados soltos, cada lâmina de uma cor | sem conexão, muito espaço sobrando, longe dos posts recentes |
+| v3 | atual | ver abaixo | — |
+
+A v3 segue o que funcionou nos posts recentes ("caça com gato", "o muse no estúdio"):
+- **um personagem fixo**: a mesma caneca lilás com gorrinho vinho, em cena fotográfica inteira;
+- **só duas paredes alternando**: violeta e ameixa (com a praia na lâmina de férias);
+- os mesmos elementos em todas as lâminas: âncora "desejo" em manteiga, texto em marfim, pílulas marfim + vinho.
 
 ## Lâminas
 
-| # | Fundo | Texto | Objeto |
+| # | Parede | Texto | Cena com a caneca |
 |---|---|---|---|
-| 1 | violeta + linho | capa: esse ano eu escrevi a cartinha pro papai noel por *você.* | caneca de chocolate com gorrinho (atravessa o corte 1\|2) |
-| 2 | marfim + fibra | desejo 01: que o seu cliente aprove de *primeira.* | biscoitos de estrela com check |
-| 3 | ameixa + meio-tom | desejo 02: que a sua marca *brilhe.* | estrela dourada de árvore |
-| 4 | lavanda-2 + papel amassado | desejo 03: uma marca que dá *orgulho* de mostrar | globo de neve com lojinha |
-| 5 | violeta-2 + listrado | desejo 04: férias de *verdade.* | pantufas (uma de cada lado do corte 5\|6) |
-| 6 | marfim + fibra | qual desses você quer pra *2027?* | (só tipografia e pílulas numeradas) |
-| 7 | violeta + linho | chamada: é só *pedir.* / me chama na dm | presente roxo com laço manteiga |
+| 1 | violeta | esse ano eu escrevi a cartinha pro papai noel por *você.* | cartinha no envelope com lacre |
+| 2 | ameixa | *desejo* que a sua agenda de janeiro já comece cheia | calendário todo marcado |
+| 3 | violeta | *desejo* que o seu cliente aprove de primeira | carimbo de coração com check |
+| 4 | ameixa | *desejo* muito pix caindo na sua conta, | cofrinho, moedas e celular |
+| 5 | violeta | *desejo* que a sua marca brilhe | estrela dourada acesa |
+| 6 | céu lavanda | *desejo* férias de verdade, | praia, notebook coberto pela toalha |
+| 7 | violeta | que o seu presente seja uma marca *nova.* / me chama na dm | presente com etiqueta "pra você" |
 
 ## Técnica
 
-- Objetos gerados no Figma (gerador de imagem), com fundo #E9E9E9 e cores da paleta no prompt. Originais em `projeto/natal/origem/`; recortes (rembg) em `projeto/natal/recortes/`.
-- Arquivo Figma: https://www.figma.com/design/33QmVB2GWPkwhvXOjEKbhE
-- Tipografia: Poppins 600 + Instrument Serif, uma palavra em itálico por título. Rosa como destaque em fundo claro e manteiga em fundo escuro. Pílulas vinho dão o calor de natal.
-- Estrelas em retícula ligam os cortes; relevo de papel e grão contínuos por cima.
+- **Fotos:** cenas inteiras geradas no Figma com GPT Image (gpt-image-2.5-sunburst), com as cores em hex no prompt. Estão em `projeto/cenas/`.
+- **Arquivo Figma:** https://www.figma.com/design/33QmVB2GWPkwhvXOjEKbhE
+- **Ligação entre lâminas:** é o próprio sistema (personagem, âncora e paleta), mais uma estrela em retícula em cada corte, no topo.
 
 ## Como renderizar
 
