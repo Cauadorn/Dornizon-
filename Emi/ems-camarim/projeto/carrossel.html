@@ -84,6 +84,7 @@ canvas.global{position:absolute;left:0;top:0;width:5400px;height:1350px;pointer-
   <img class="abs" src="assets/emi-v4.png" style="left:420px;top:610px;width:720px;z-index:8;filter:drop-shadow(0 24px 30px rgba(42,20,51,.35))">
   <img class="abs sombra" src="assets/presente.png" style="left:330px;top:1000px;width:350px;transform:rotate(-6deg);z-index:10">
   <img class="abs" src="emoji/2728.png" style="left:300px;top:960px;width:64px;z-index:11">
+  <img class="abs" src="assets/camera.png" style="left:512px;top:672px;width:420px;transform:rotate(-7deg);z-index:9;filter:drop-shadow(0 22px 22px rgba(42,20,51,.45)) drop-shadow(0 6px 8px rgba(42,20,51,.3))">
 
   <div class="pill" style="left:90px;top:760px;background:var(--pink);color:var(--ivory);font-size:27px;padding:9px 22px 11px">bastidores do estúdio</div>
   <div class="bloco" style="left:90px;top:828px;width:300px;font-size:27px;line-height:1.3;color:var(--ivory)">3 coisas que toda cliente recebe <b style="font-weight:700">e quase ninguém&nbsp;vê.</b></div>
@@ -152,7 +153,7 @@ canvas.global{position:absolute;left:0;top:0;width:5400px;height:1350px;pointer-
   <div class="bloco anton" style="left:86px;top:326px;font-size:214px;color:var(--violeta)">painel</div>
   <div class="bloco serif" style="left:94px;top:534px;font-size:72px;color:var(--pink)"><i>pra acompanhar tudo.</i></div>
 
-  <div class="abs" id="cel" style="left:650px;top:470px;width:352px;height:840px;z-index:10">
+  <div class="abs" id="cel" style="left:400px;top:700px;width:660px;height:1575px;z-index:10">
     <div id="tela">
       <div class="top">painel da cliente</div>
       <h6>identidade <i>visual</i></h6>
@@ -161,16 +162,22 @@ canvas.global{position:absolute;left:0;top:0;width:5400px;height:1350px;pointer-
       <div class="sec"><div class="t"><span>entregue</span><span>1</span></div><div class="th"><div style="background:var(--pink)"></div></div></div>
       <div class="bt">aprovar etapa</div>
     </div>
-    <img src="assets/celular-3d.png" style="position:absolute;left:0;top:0;width:100%;z-index:2;filter:drop-shadow(0 30px 30px rgba(42,20,51,.35))">
+    <img src="assets/celular-3d.png" style="position:absolute;left:0;top:0;width:100%;z-index:2;filter:drop-shadow(0 30px 40px rgba(42,20,51,.4))">
   </div>
-  <div class="abs" style="left:880px;top:1120px;z-index:14"><img src="assets/i-cursor.png" style="width:34px;display:block"><span style="position:absolute;left:30px;top:30px;background:var(--violeta);color:#fff;font-size:17px;font-weight:600;padding:3px 10px;border-radius:4px;white-space:nowrap">cliente</span></div>
+  <canvas class="abs star" data-x="1000" data-y="560" data-r="100" data-cor="#dd34a8" style="z-index:9"></canvas>
+  <div class="cartao sombra" id="notif" style="left:560px;top:618px;width:440px;padding:18px 22px;border-radius:26px;display:flex;gap:16px;align-items:center;z-index:16;transform:rotate(3deg)">
+    <img src="assets/selo-ems.png" style="width:62px;height:62px;border-radius:16px;background:var(--violeta);padding:6px">
+    <div style="font-size:21px;line-height:1.25"><b style="font-weight:700">painel ems</b> · agora<br>nova etapa pronta pra você&nbsp;aprovar</div>
+  </div>
+  <img class="abs" src="emoji/2728.png" style="left:520px;top:590px;width:66px;z-index:17">
+  <div class="abs" style="left:800px;top:1170px;z-index:14"><img src="assets/i-cursor.png" style="width:38px;display:block"><span style="position:absolute;left:32px;top:32px;background:var(--violeta);color:#fff;font-size:18px;font-weight:600;padding:3px 10px;border-radius:4px;white-space:nowrap">cliente</span></div>
 
-  <div class="cartao sombra" style="left:90px;top:676px;width:520px;padding:36px 38px 34px">
-    <div class="serif" style="font-size:48px;margin-bottom:22px">no painel <i style="color:var(--violeta)">você:</i></div>
-    <div class="check" style="margin-bottom:16px"><span class="c"></span><p style="font-size:25px;line-height:1.25"><b style="font-weight:700">acompanha</b> cada etapa</p></div>
-    <div class="check" style="margin-bottom:16px"><span class="c"></span><p style="font-size:25px;line-height:1.25"><b style="font-weight:700">envia</b> os seus materiais</p></div>
-    <div class="check" style="margin-bottom:22px"><span class="c"></span><p style="font-size:25px;line-height:1.25"><b style="font-weight:700">aprova</b> e pede ajustes</p></div>
-    <div style="border-top:2px dashed var(--lavanda);padding-top:16px;font-size:20px;line-height:1.3;opacity:.8">+ um passo a passo de como usar, junto com o&nbsp;acesso.</div>
+  <div class="bloco" style="left:90px;top:720px;width:330px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+    <div class="serif" style="font-size:50px;color:var(--ameixa)">no painel <i style="color:var(--violeta)">você:</i></div>
+    <div class="check"><span class="c"></span><p style="font-size:25px;line-height:1.25;color:var(--ameixa)"><b style="font-weight:700">acompanha</b> cada&nbsp;etapa</p></div>
+    <div class="check"><span class="c"></span><p style="font-size:25px;line-height:1.25;color:var(--ameixa)"><b style="font-weight:700">envia</b> os seus materiais</p></div>
+    <div class="check"><span class="c"></span><p style="font-size:25px;line-height:1.25;color:var(--ameixa)"><b style="font-weight:700">aprova</b> e pede&nbsp;ajustes</p></div>
+    <div style="margin-top:8px;border-top:2px dashed var(--lavanda);padding-top:14px;font-size:20px;line-height:1.3;color:var(--ameixa);opacity:.8">+ um passo a passo de como usar, junto com o&nbsp;acesso.</div>
   </div>
 
   <div class="tag"><img src="assets/i-cursor.png">@itsemsdesign</div>
@@ -191,9 +198,9 @@ canvas.global{position:absolute;left:0;top:0;width:5400px;height:1350px;pointer-
     <div style="font-size:21px;font-weight:500;margin-top:20px;opacity:.75">↳ identidade visual, social media e site: dm aberta</div>
     <svg width="90" height="70" style="position:absolute;left:120px;bottom:-56px"><path d="M0 0 L90 0 L12 70 Z" fill="#fffbde"/></svg>
   </div>
-  <img class="abs" src="emoji/1f49c.png" style="left:860px;top:672px;width:76px;z-index:13">
-  <img class="abs sombra" src="assets/caneta.png" style="left:560px;top:1060px;width:300px;transform:rotate(-14deg);z-index:11">
-  <img class="abs" src="assets/selo-ems.png" style="left:860px;top:1100px;width:130px;z-index:13">
+  <img class="abs" src="emoji/1f49c.png" style="left:118px;top:668px;width:76px;z-index:13">
+  <img class="abs" src="assets/caneta.png" style="left:640px;top:700px;width:520px;transform:rotate(38deg);z-index:20;filter:drop-shadow(0 26px 22px rgba(42,20,51,.4))">
+  <img class="abs" src="assets/selo-ems.png" style="left:430px;top:1140px;width:110px;z-index:13">
 
   <div class="tag"><img src="assets/i-cursor.png">@itsemsdesign</div>
 </section>
@@ -225,7 +232,7 @@ document.querySelectorAll('canvas.pts').forEach(cv=>{
 });
 // estrelas em retícula
 document.querySelectorAll('canvas.star').forEach(cv=>{
-  const R=+cv.dataset.r,cx=+cv.dataset.x,cy=+cv.dataset.y,S=R*2+20;cv.width=S;cv.height=S;cv.style.left=(cx-S/2)+'px';cv.style.top=(cy-S/2)+'px';cv.style.zIndex=20;
+  const R=+cv.dataset.r,cx=+cv.dataset.x,cy=+cv.dataset.y,S=R*2+20;cv.width=S;cv.height=S;cv.style.left=(cx-S/2)+'px';cv.style.top=(cy-S/2)+'px';cv.style.zIndex=cv.style.zIndex||20;
   const g=cv.getContext('2d');g.fillStyle=cv.dataset.cor;const c=S/2;
   const P=new Path2D();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,rr=i%2?R*.42:R;const x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;i?P.lineTo(x,y):P.moveTo(x,y)}P.closePath();
   const p=Math.max(7,R/9);for(let y=0;y<S;y+=p)for(let x=0;x<S;x+=p){if(!g.isPointInPath(P,x,y))continue;const d=Math.hypot(x-c,y-c)/R;g.beginPath();g.arc(x,y,Math.max(.8,p*.48*(1-d*.6)),0,7);g.fill()}
@@ -233,7 +240,7 @@ document.querySelectorAll('canvas.star').forEach(cv=>{
 // tela do celular em perspectiva (homografia para os cantos da tela da foto)
 (()=>{
   const img=document.querySelector('#cel img'),el=document.getElementById('tela');
-  const k=352/781; // escala da imagem
+  const k=660/781; // escala da imagem
   const dst=[[93+14,200+16],[656-14,42+18],[666-12,1794-16],[44+14,1740-18]].map(([x,y])=>[x*k,y*k]);
   const w=560,h=1180,src=[[0,0],[w,0],[w,h],[0,h]];
   function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let m=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[m][i]))m=j;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let j=i+1;j<n;j++){const f=A[j][i]/A[i][i];for(let q=i;q<n;q++)A[j][q]-=f*A[i][q];b[j]-=f*b[i]}}const x=Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let q=i+1;q<n;q++)s-=A[i][q]*x[q];x[i]=s/A[i][i]}return x}

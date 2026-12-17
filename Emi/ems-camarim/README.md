@@ -10,7 +10,8 @@ Carrossel de 5 lâminas (1080×1350) para o @itsemsdesign. Formato **bastidores 
   - guia: envelope lilás com a carta;
   - painel: celular com a tela do painel em perspectiva.
 - Detalhes de interface: caixa de seleção do Figma com a tag "emi", cursores ("cliente"), checklists com check pink, chips, emojis Apple e halftone cruzando o corte entre as lâminas.
-- Só uma foto da Emi (óculos + moletom ameixa), em cor natural e sem nada sobre o rosto.
+- Capa com a foto da Emi (óculos + moletom ameixa) e a câmera rosa na frente do rosto, como na v2.
+- Lâmina 4: celular grande e cortado embaixo, com notificação do painel e retícula acima. Lâmina 5: caneta atravessando o balão.
 
 ## Lâminas
 1. **capa:** "o que VEM JUNTO quando você fecha comigo." · 3 coisas que toda cliente recebe e quase ninguém vê.
