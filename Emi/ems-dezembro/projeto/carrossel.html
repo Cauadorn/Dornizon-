@@ -110,7 +110,7 @@ const g = (n, x, y, w, cor, rot = 0, z = 'z5', h = w) => `<i class="ic g ${z}" s
 const PONTES = [
   { k: 0, html: (dx) => g('brilho', dx - 95, 500, 190, 'pink', 8) },
   { k: 1, html: (dx) => g('estrela', dx - 80, 120, 160, 'manteiga', -12) },
-  { k: 2, html: (dx) => `<img class="obj z2" src="fotos/duotone/03-ampulheta.png" style="left:${dx - 215}px;top:640px;width:450px">` },
+  { k: 2, html: (dx) => `<img class="obj z2" src="fotos/duotone/03-ampulheta-limpa.png" style="left:${dx - 285}px;top:270px;width:375px;transform:rotate(6deg)">` },
   { k: 3, html: (dx) => g('brilho', dx - 80, 30, 160, 'manteiga', -6) },
   { k: 4, html: (dx) => g('estrela', dx - 75, 600, 150, 'pink', 14) },
 ];
@@ -120,36 +120,33 @@ const L = [
     ${obj('01-capa', 40, 110, 570, 'z2')}
     <p class="lead z3" style="left:640px;top:170px;width:350px">a frase mais dita em <b>dezembro</b> é sempre a mesma:</p>
     <p class="micro z1" style="left:640px;top:370px;width:350px;color:var(--lavanda-2)">${micro.repeat(8)}</p>
-    <h1 class="serif falha z3" style="left:74px;top:760px;font-size:206px">ano que vem</h1>
+    <h1 class="serif falha z3" style="left:74px;top:805px;font-size:206px">ano que vem</h1>
     <h1 class="serif falha z3" style="left:78px;top:935px;font-size:206px">eu <em style="font-size:262px">arrumo.</em></h1>
     ${g('brilho', 905, 820, 96, 'manteiga', 0)}${g('brilho', 862, 905, 46, 'pink', 0)}` },
   { fundo: 'ivory-2', cor: 'tinta', destaque: 'pink', mat: materia('f-papel', 'overlay', .9) + materia('f-tela', 'soft-light', .6), html: `
-    <p class="lead z3" style="left:0;width:1080px;text-align:center;top:180px">antes de prometer de novo,<br>repara numa <b>coisa:</b></p>
-    <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:300px;font-size:250px">[a mesma]</h1>
-    <h2 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:520px;font-size:118px;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:14px">lista de todo <em>ano</em></h2>
-    <ul class="z3" style="left:90px;top:745px;--bolinha:var(--violeta)">
-      <li>voltar pra academia</li><li>aprender inglês</li><li>beber mais água</li>
-      <li style="font-weight:600;color:var(--pink);--bolinha:var(--pink)">arrumar a marca</li></ul>
-    ${obj('02-lista', 690, 610, 300, 'z2')}
-    <div class="cartao z3" style="left:560px;top:1010px;width:400px;background:var(--violeta);color:var(--ivory);transform:rotate(3deg);box-shadow:6px 6px 0 var(--tinta)">copiado da lista do ano passado, <b>que copiou da retrasada.</b></div>` },
+    <p class="lead z3" style="left:0;width:1080px;text-align:center;top:170px">antes de prometer de novo,<br>repara numa <b>coisa:</b></p>
+    <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:290px;font-size:250px">[a mesma]</h1>
+    <h2 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:505px;font-size:118px;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:14px">lista de todo <em>ano</em></h2>
+    ${obj('02-listas-anos', 80, 630, 470, 'z2')}
+    <p class="lead z3" style="left:650px;top:820px;width:340px;font-size:38px">copiada da lista do ano passado, <b>que copiou da retrasada.</b></p>
+    ${g('estrela', 640, 1040, 70, 'pink', -10)}${g('brilho', 730, 1055, 48, 'violeta', 0)}` },
   { fundo: 'ameixa', cor: 'ivory', destaque: 'manteiga', mat: materia('f-papel', 'overlay', .9) + materia('f-tela', 'soft-light', .5), html: `
-    <div class="cartao z3" style="left:90px;top:190px;width:330px;background:var(--tinta);color:var(--ivory);font-size:28px"><div style="font-size:26px;letter-spacing:.1em;margin-bottom:12px;color:var(--lavanda)">•••</div>enquanto a promessa passa de ano, <b>a sua marca fica:</b></div>
-    <h1 class="poster falha z3" style="right:90px;top:160px;font-size:360px;text-align:right">365<br>DIAS</h1>
-    <h1 class="serif falha z4" style="left:78px;top:830px;font-size:325px"><em>parada.</em></h1>
-    <p class="apoio z4" style="left:90px;top:470px;width:330px;font-size:28px">um ano inteiro de gente vendo o seu perfil e <b>não lembrando de quem era.</b></p>` },
+    <p class="lead z3" style="left:90px;top:160px;width:900px">enquanto a promessa passa de ano,<br>a sua <b>marca fica:</b></p>
+    <h1 class="poster falha z3" style="left:84px;top:290px;font-size:330px">365<br>DIAS</h1>
+    <h1 class="serif falha z4" style="left:78px;top:850px;font-size:300px"><em>parada.</em></h1>
+    <p class="apoio z4" style="left:90px;top:1140px;width:640px;font-size:28px">um ano inteiro de gente vendo o seu perfil e <b>não lembrando de quem era.</b></p>` },
   { fundo: 'violeta-2', cor: 'ivory', destaque: 'manteiga', mat: materia('f-linho', 'overlay', .9) + materia('f-papel', 'soft-light', .5), html: `
-    <span class="pilula z4" style="right:90px;top:150px;background:var(--manteiga);color:var(--tinta);transform:rotate(2deg)"><b>promessa</b> é pra academia.</span>
-    <h1 class="poster falha z4" style="right:90px;top:270px;font-size:250px;text-align:right">MARCA É</h1>
-    <h1 class="serif falha z4" style="right:90px;top:500px;font-size:270px;text-align:right"><em>agenda.</em></h1>
-    ${obj('04-agenda-aberta', 290, 690, 570, 'z3')}
-    <div class="cartao z5" style="left:690px;top:1040px;width:300px;background:var(--manteiga);color:var(--tinta);font-size:25px;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--tinta)">tem dia marcado, tem processo e <b>tem alguém cuidando dela.</b></div>` },
+    <p class="lead z4" style="left:0;width:1080px;text-align:center;top:160px"><b>promessa</b> é pra academia.</p>
+    <h1 class="poster falha z4" style="left:0;width:1080px;text-align:center;top:240px;font-size:270px">MARCA É</h1>
+    <h1 class="serif falha z4" style="left:0;width:1080px;text-align:center;top:470px;font-size:300px"><em>agenda.</em></h1>
+    ${obj('04-agenda-aberta', 90, 645, 600, 'z3')}
+    <p class="apoio z4" style="left:735px;top:880px;width:255px;font-size:32px">tem dia marcado, tem processo e <b>tem alguém cuidando dela.</b></p>` },
   { fundo: 'lavanda-2', cor: 'tinta', destaque: 'violeta', mat: materia('f-amassado', 'overlay', 1) + materia('f-tela', 'soft-light', .5), html: `
-    <span class="pilula z3" style="left:90px;top:160px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
-    <h1 class="serif falha z3" style="left:84px;top:300px;font-size:168px">qual meta<br>da sua lista<br>já vai pro<br>terceiro <em>ano?</em></h1>
-    <div class="cartao z3" style="left:690px;top:290px;width:300px;background:var(--violeta);color:var(--ivory);transform:rotate(3deg);box-shadow:6px 6px 0 var(--tinta)">comenta aqui embaixo. <b>prometo não julgar.</b></div>
-    ${g('xoxo', 735, 500, 220, 'pink', -4, 'z5', 60)}
-    ${g('espiral', 830, 640, 150, 'violeta', 0, 'z2', 160)}
-    ${obj('05-bolas', 280, 790, 700, 'z3')}` },
+    <span class="pilula z3" style="left:90px;top:140px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
+    <h1 class="serif falha z3" style="left:84px;top:250px;font-size:146px">qual meta<br>da sua lista<br>já vai pro<br>terceiro <em>ano?</em></h1>
+    ${obj('05-bolinho', 640, 640, 320, 'z3')}
+    <p class="lead z3" style="left:90px;top:860px;width:460px;font-size:40px">comenta aqui embaixo. <b>prometo não julgar.</b></p>
+    ${g('xoxo', 90, 1030, 230, 'pink', -4, 'z5', 63)}` },
   { fundo: 'violeta', cor: 'ivory', destaque: 'manteiga', mat: materia('f-tela', 'overlay', .85) + materia('f-papel', 'soft-light', .7), html: `
     <h1 class="serif falha z3" style="left:0;width:1080px;text-align:center;top:130px;font-size:176px">pra riscar<br>da lista<br>de <em>verdade:</em></h1>
     <div class="cartao z3" style="left:90px;top:600px;width:600px;padding:40px 44px;background:var(--ivory);color:var(--tinta);transform:rotate(-2.5deg);box-shadow:8px 8px 0 var(--tinta)">

@@ -1,6 +1,6 @@
 # EMS · "ano que vem eu arrumo" (carrossel 6 × 1080 × 1350)
 
-**Status:** v4, esperando a aprovação da Emi. A v1 (vetor) e a v2 (foto de cena) foram reprovadas; a v3 "tá melhorando, mas falta um tchan". Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
+**Status:** v5, esperando a aprovação da Emi. A v1 (vetor) e a v2 (foto de cena) foram reprovadas; a v3 "tá melhorando, mas falta um tchan". Os arquivos finais estão em `entrega/`: `lamina-01` a `lamina-06`, `visao-geral.jpg` e `legenda.txt`.
 
 ## De onde veio
 
@@ -8,6 +8,17 @@ A referência é o post da @thaynarodriguespsi de 15/12/2026, salvo em `referenc
 
 - **Da referência veio** a ideia: o fim do ano, o tempo que voa e a reflexão de dezembro. Da linguagem veio a tipografia gigante passando perto do objeto, o contraste entre a serifa enorme e o texto pequeno, a textura de tela no fundo e o "passa pro lado".
 - **Da referência não veio:** o relógio (que é o objeto dela, e a pintura do Dalí não está em domínio público), a fonte manuscrita, o bloco de microtexto, o azul e as frases.
+
+## v5 (17/12/2026): ajustes lâmina a lâmina
+
+A Emi gostou da última lâmina; o resto estava "esquisitinho".
+
+- **1:** "ano que vem" desceu e ficou mais perto do "eu arrumo".
+- **2:** a fita de papel não se lia como lista. Entraram três folhas com a mesma lista, uma por ano (2025, 2026, 2027, `fotos/02-listas-anos.png`), e o cartão violeta virou texto solto.
+- **3:** a ampulheta foi gerada de novo em fundo branco, com vidro translúcido, porque o recorte antigo tinha sobra de fundo (`fotos/03-ampulheta-limpa.png`). Ela passa só um pouco para a 4. O cartão virou texto solto, e "365 DIAS", "parada." e o apoio foram reencaixados sem buraco.
+- **4:** a pílula e o cartão saíram. Agora são lead, "MARCA É", "agenda." centralizados, a agenda grande embaixo à esquerda e o apoio à direita.
+- **5:** os papéis amassados não tinham sentido e foram trocados por um bolinho com vela de 3 (a meta fazendo aniversário, `fotos/05-bolinho.png`). O cartão virou texto solto com o xoxo.
+- **6:** sem mudança.
 
 ## v4 (17/12/2026): o tchan
 
