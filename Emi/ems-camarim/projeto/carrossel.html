@@ -2,212 +2,201 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>EMS · luxos que as minhas clientes têm</title>
+<title>EMS · o que vem junto quando você fecha comigo</title>
 <style>
-@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
 @font-face{font-family:Poppins;font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
 @font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
-@font-face{font-family:Poppins;font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
 @font-face{font-family:Instrument;src:url(fonts/InstrumentSerif-Regular.ttf)}
 @font-face{font-family:Instrument;font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
-:root{--ivory:#fffbde;--ivory2:#f4edcb;--tinta:#2a1433;--ameixa:#3d1c46;--creative:#482952;--plum:#5b216c;--violeta:#6225d8;--violeta2:#7b4df2;--lavanda:#c0a5c4;--lavanda2:#e4d6e6;--wine:#9e122c;--pink:#dd34a8;--manteiga:#f2cf7a}
+:root{--ivory:#fffbde;--ivory2:#f4edcb;--tinta:#2a1433;--ameixa:#3d1c46;--plum:#5b216c;--violeta:#6225d8;--violeta2:#7b4df2;--lavanda:#c0a5c4;--lavanda2:#e4d6e6;--pink:#dd34a8;--manteiga:#f2cf7a}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:5400px;height:1350px;overflow:hidden;background:#000}
-#faixa{position:relative;width:5400px;height:1350px;overflow:hidden;font-family:Poppins;letter-spacing:-.035em}
+#faixa{position:relative;width:5400px;height:1350px;overflow:hidden;font-family:Poppins;letter-spacing:-.03em}
 .lam{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
 .bg{position:absolute;inset:0}
 .abs{position:absolute}
 canvas.tex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 canvas.global{position:absolute;left:0;top:0;width:5400px;height:1350px;pointer-events:none;z-index:50}
-.sombra{filter:drop-shadow(0 22px 26px rgba(42,20,51,.42)) drop-shadow(0 4px 6px rgba(42,20,51,.35))}
-.sombra-l{filter:drop-shadow(0 10px 14px rgba(42,20,51,.38))}
-/* cabeçalho e rodapé */
-.fio{position:absolute;left:90px;right:90px;display:flex;justify-content:space-between;align-items:center;font-size:25px;font-weight:500;letter-spacing:-.02em;z-index:30}
-.fio i{font-family:Instrument;font-style:italic;font-size:31px;font-weight:400;letter-spacing:0}
-.fio.top{top:44px}.fio.bot{bottom:44px}
-/* etiqueta rasgada */
-.etq{position:absolute;z-index:12}
-.etq .papel{position:absolute;inset:0}
-.etq .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Anton;text-transform:uppercase;letter-spacing:.01em;line-height:1}
-.etq img.clip{position:absolute;left:50%;transform:translateX(-50%);z-index:3}
-/* pílulas e cartões */
-.pilula{position:absolute;border-radius:999px;text-align:center;line-height:1.12;z-index:14}
-.cartao{position:absolute;border-radius:34px;text-align:center;line-height:1.16;z-index:14}
-.tracejado{position:absolute;inset:12px;border:3px dashed currentColor;border-radius:24px;opacity:.55}
-b{font-weight:800}
-.chamada{position:absolute;text-align:center;line-height:1.1;z-index:14}
-/* capas impressas */
-.doc{position:absolute;width:250px;height:340px;border-radius:6px;overflow:hidden;padding:26px 20px;display:flex;flex-direction:column;z-index:9}
-.doc .d1{font-family:Anton;font-size:58px;line-height:.92;text-transform:uppercase;letter-spacing:.005em}
-.doc .d2{font-family:Instrument;font-style:italic;font-size:33px;line-height:.95;margin-top:6px;letter-spacing:-.01em}
-.doc .d3{margin-top:auto;align-self:flex-start;border-radius:99px;padding:7px 15px;font-size:17px;font-weight:700;letter-spacing:-.02em}
-.doc .d0{font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:14px;opacity:.8}
-.doc canvas{position:absolute;inset:0;width:100%;height:100%}
-/* kanban */
-.col{position:absolute;width:290px;background:var(--tinta);border-radius:20px;padding:14px 14px 16px;z-index:10}
-.col .cab{display:flex;justify-content:space-between;color:var(--lavanda2);font-size:17px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin:2px 4px 12px}
-.col .cab span:last-child{opacity:.7;letter-spacing:.1em}
-.col .ft{position:relative;border-radius:12px;overflow:hidden;height:200px;border:3px solid #fffef6}
-.col .ft img{width:100%;height:100%;object-fit:cover;display:block}
-.col .ft em{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-family:Instrument;font-style:italic;font-size:62px;color:#fffef6;letter-spacing:-.01em;text-shadow:0 0 1px #2a1433,0 2px 0 rgba(42,20,51,.55),0 0 18px rgba(42,20,51,.6);-webkit-text-stroke:1.5px #2a1433;paint-order:stroke fill}
-/* chat */
-.chat{position:absolute;background:#21102a;display:flex;flex-direction:column;gap:14px;padding:70px 16px 20px;font-size:17px;line-height:1.3;letter-spacing:-.01em;color:#fffef6;overflow:hidden}
-.chat .topo{position:absolute;left:0;right:0;top:0;height:58px;background:#2f1838;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:17px;font-weight:600}
-.chat .av{width:34px;height:34px;border-radius:50%;background:var(--lavanda2) url(assets/selo-ems.png) center/70% no-repeat}
-.bal{align-self:flex-end;max-width:92%;background:var(--plum);border-radius:16px 16px 4px 16px;padding:10px 12px 8px}
-.bal small{display:block;text-align:right;font-size:12px;opacity:.7;margin-top:4px}
-.bal .lk{color:#ffc4ea;text-decoration:underline;word-break:break-all}
-.bal .vid{height:120px;border-radius:10px;background:linear-gradient(135deg,#7b4df2,#3d1c46);position:relative;margin-bottom:6px;overflow:hidden}
-.bal .vid:after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:26px solid #fffef6;border-top:16px solid transparent;border-bottom:16px solid transparent;transform:translate(-35%,-50%)}
-.bal .vid span{position:absolute;left:8px;bottom:6px;font-size:12px;font-weight:600}
-/* arquivo pdf */
-.arquivo{position:absolute;width:360px;border-radius:18px;background:var(--lavanda2);color:var(--ameixa);padding:14px;z-index:16}
-.arquivo .mini{height:120px;border-radius:10px;background:var(--violeta2);position:relative;overflow:hidden;margin-bottom:12px}
-.arquivo .mini div{position:absolute;left:18px;top:20px;font-family:Anton;font-size:46px;color:var(--lavanda2);text-transform:uppercase;line-height:.9}
-.arquivo p{font-size:22px;font-weight:600;line-height:1.15}
-.arquivo small{display:block;font-size:16px;opacity:.7;margin-top:6px}
+.sombra{filter:drop-shadow(0 26px 30px rgba(42,20,51,.30)) drop-shadow(0 6px 8px rgba(42,20,51,.22))}
+
+.cab{position:absolute;left:90px;right:90px;top:54px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:500;letter-spacing:-.01em;z-index:30}
+.cab i{font-family:Instrument;font-style:italic;font-size:30px;font-weight:400;letter-spacing:0}
+.rod{position:absolute;left:90px;right:90px;bottom:62px;display:flex;justify-content:space-between;align-items:center;z-index:30}
+.handle{background:var(--pink);color:var(--ivory);border-radius:99px;padding:9px 22px 10px;font-size:23px;font-weight:600;letter-spacing:-.01em}
+
+.titulo{position:absolute;left:90px;right:90px;font-family:Instrument;font-weight:400;letter-spacing:-.025em;line-height:.9;z-index:12}
+.titulo i{font-style:italic}
+.texto{position:absolute;font-size:31px;font-weight:400;line-height:1.32;z-index:12}
+.texto b{font-weight:600}
+.etapa{position:absolute;left:90px;top:150px;display:flex;align-items:center;gap:14px;font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;z-index:12}
+.etapa span{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-size:22px;letter-spacing:0}
+
+.folha{position:absolute;background:#fffef8;border-radius:4px;padding:64px 50px 40px;color:var(--ameixa);z-index:8}
+.folha h4{font-family:Instrument;font-weight:400;font-size:44px;line-height:.95;letter-spacing:-.02em}
+.folha h4 i{font-style:italic;color:var(--violeta)}
+.folha .meta{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:18px}
+.folha .cl{margin-top:20px;font-size:15.5px;line-height:1.45;letter-spacing:-.01em}
+.folha .cl b{display:block;font-weight:700;font-size:15px;letter-spacing:.02em;margin-bottom:2px}
+.folha .ass{display:flex;gap:28px;margin-top:30px}
+.folha .ass div{flex:1;border-top:2px solid var(--ameixa);padding-top:6px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.folha .rub{position:absolute;font-family:Instrument;font-style:italic;font-size:46px;color:var(--violeta);transform:rotate(-6deg)}
+
+.lista{position:absolute;z-index:12}
+.lista div{display:flex;gap:18px;align-items:baseline;padding:20px 0;border-top:2px solid currentColor}
+.lista div:last-child{border-bottom:2px solid currentColor}
+.lista em{font-family:Instrument;font-style:italic;font-size:38px;line-height:1;min-width:44px}
+.lista p{font-size:29px;line-height:1.2;font-weight:500}
+
+.guia{position:absolute;width:420px;height:540px;border-radius:8px;background:var(--violeta);color:var(--ivory);padding:44px 38px;overflow:hidden}
+.guia .meta{font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.guia h5{font-family:Instrument;font-weight:400;font-size:84px;line-height:.86;letter-spacing:-.025em;margin-top:22px}
+.guia h5 i{font-style:italic}
+.guia canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.tela{position:absolute;background:var(--ivory);overflow:hidden;color:var(--ameixa);padding:66px 18px 18px;font-size:15px;letter-spacing:-.01em}
+.tela .top{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.tela h6{font-family:Instrument;font-weight:400;font-size:34px;line-height:1;letter-spacing:-.02em;margin:4px 0 14px}
+.tela h6 i{font-style:italic}
+.tela .sec{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 0 rgba(61,28,70,.08)}
+.tela .sec .t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
+.tela .sec .t span:last-child{background:var(--lavanda2);border-radius:99px;padding:1px 9px;letter-spacing:0}
+.tela .th{display:flex;gap:7px}
+.tela .th div{flex:1;height:58px;border-radius:8px;background-size:cover;background-position:center}
+.tela .bt{margin-top:4px;background:var(--violeta);color:var(--ivory);border-radius:99px;text-align:center;padding:10px;font-weight:600;font-size:14px}
+
+.item{position:absolute;width:270px;height:300px;background:var(--ivory);border-radius:26px;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:24px;color:var(--ameixa)}
+.item img{position:absolute}
+.item p{font-family:Instrument;font-size:36px;line-height:1;letter-spacing:-.02em}
+.item p i{font-style:italic}
+.item small{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:6px}
 </style>
 </head>
 <body>
 <div id="faixa">
 
-<!-- =============== 1 · CAPA =============== -->
+<!-- ========== 1 · CAPA ========== -->
 <section class="lam" style="left:0">
-  <div class="bg" style="background:var(--lavanda)"><canvas class="tex" data-tex="papel" data-cor="#3d1c46" data-a=".09"></canvas></div>
-  <img class="abs" src="assets/emi-fundo.png" style="left:-330px;top:-40px;height:1500px;opacity:.20;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 92%),linear-gradient(to bottom,#000 50%,transparent 85%);-webkit-mask-composite:source-in;mask-composite:intersect">
-  <div class="fio top" style="color:var(--ameixa)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="bg" style="background:var(--violeta)"><canvas class="tex" data-cor="#ffffff" data-a=".07"></canvas></div>
+  <div class="cab" style="color:var(--lavanda2)"><span>@itsemsdesign</span><i>bastidores</i></div>
 
-  <div class="abs" id="luxos1" style="left:0;right:0;top:96px;text-align:center;font-family:Anton;font-size:318px;line-height:1;color:var(--lavanda2);-webkit-text-stroke:5px var(--ameixa);paint-order:stroke fill;text-shadow:9px 9px 0 var(--plum);letter-spacing:.02em;z-index:6">LUXOS</div>
-  <div class="pilula" style="left:50%;top:430px;transform:translateX(-50%) rotate(-2deg);background:var(--ameixa);color:var(--ivory);font-size:44px;font-weight:700;padding:14px 38px 16px;white-space:nowrap;z-index:13">que as minhas clientes têm</div>
+  <div class="titulo" style="top:150px;font-size:142px;color:var(--ivory)">o que vem <i style="color:var(--manteiga)">junto</i><br>quando você<br>fecha comigo</div>
 
-  <img class="abs sombra" src="assets/emi-capa.png" style="left:176px;top:480px;width:740px;z-index:8;-webkit-mask-image:linear-gradient(to right,#000 80%,transparent 99%),linear-gradient(to bottom,#000 78%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect">
-  <img class="abs sombra" src="assets/camera.png" style="left:470px;top:530px;width:300px;transform:rotate(-12deg);z-index:11">
+  <div class="abs sombra" style="left:440px;top:600px;width:540px;height:640px;background:var(--ivory);border-radius:14px;padding:16px;transform:rotate(3deg);z-index:9">
+    <img src="assets/emi.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:6px;display:block">
+  </div>
+  <img class="abs" src="assets/clipe.png" style="left:640px;top:520px;width:170px;transform:rotate(3deg);z-index:11;filter:drop-shadow(0 8px 8px rgba(42,20,51,.35))">
 
-  <div class="abs" style="left:0;right:0;top:952px;text-align:center;font-family:Instrument;font-style:italic;font-size:162px;line-height:.84;color:var(--lavanda2);-webkit-text-stroke:3px var(--ameixa);paint-order:stroke fill;text-shadow:5px 6px 0 var(--ameixa);letter-spacing:-.025em;z-index:12">quando fecham<br>comigo!</div>
+  <div class="texto" style="left:90px;top:700px;width:320px;color:var(--lavanda2)">um tour pelos <b style="color:var(--ivory)">bastidores</b> de um projeto comigo, do primeiro <i style="font-family:Instrument;font-size:38px;color:var(--ivory)">oi</i> até a&nbsp;entrega.</div>
 
-  <div class="fio bot" style="color:var(--ameixa)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="rod"><span class="handle">@itsemsdesign</span><span></span></div>
 </section>
 
-<!-- =============== 2 · CONTRATO =============== -->
+<!-- ========== 2 · CONTRATO ========== -->
 <section class="lam" style="left:1080px">
-  <div class="bg" style="background:var(--violeta)"><canvas class="tex" data-tex="papel" data-cor="#ffffff" data-a=".08"></canvas></div>
-  <div class="fio top" style="color:var(--lavanda2)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="bg" style="background:var(--ivory)"><canvas class="tex" data-cor="#3d1c46" data-a=".07"></canvas></div>
+  <div class="cab" style="color:var(--plum)"><span>@itsemsdesign</span><i>bastidores</i></div>
 
-  <div class="etq" style="left:238px;top:170px;width:604px;height:180px;transform:rotate(-3deg)" data-cor="#e4d6e6" data-seed="21">
-    <img class="clip sombra-l" src="assets/clipe-tinta.png" style="top:-74px;width:128px">
-    <div class="txt" style="font-size:122px;color:var(--ameixa)">contrato</div>
+  <div class="etapa" style="color:var(--plum)"><span style="background:var(--violeta);color:var(--ivory)">01</span>contrato</div>
+  <div class="titulo" style="top:236px;font-size:112px;color:var(--ameixa)">tudo <i style="color:var(--violeta)">combinado</i><br>antes de começar</div>
+
+  <div class="folha sombra" style="left:100px;top:540px;width:500px;height:640px;transform:rotate(-3deg)">
+    <div class="meta">emilly silva · ems</div>
+    <h4>contrato de<br><i>prestação de serviços</i></h4>
+    <div class="cl"><b>1. escopo</b>o que entra no projeto e o que fica de fora, tudo por escrito.</div>
+    <div class="cl"><b>2. prazos</b>a data de cada etapa, do briefing à entrega final.</div>
+    <div class="cl"><b>3. investimento</b>valores e forma de pagamento combinados.</div>
+    <div class="ass"><div>contratante</div><div>contratada</div></div>
+    <div class="rub" style="left:300px;top:552px">emilly</div>
   </div>
+  <img class="abs" src="assets/clipe.png" style="left:262px;top:452px;width:170px;transform:rotate(-3deg);z-index:9;filter:drop-shadow(0 8px 8px rgba(42,20,51,.3))">
 
-  <img class="abs sombra" src="assets/cesto.png" style="left:95px;top:300px;width:890px;transform:rotate(-4deg);z-index:7">
-  <div class="doc sombra" style="left:150px;top:470px;transform:rotate(-12deg);background:var(--ivory);color:var(--ameixa)" data-dots="#c0a5c4">
-    <div class="d0">emilly silva · ems</div><div class="d1">contrato</div><div class="d2">de prestação de serviços</div><div class="d3" style="background:var(--violeta);color:var(--ivory)">identidade visual</div></div>
-  <div class="doc sombra" style="left:410px;top:430px;transform:rotate(-2deg);background:var(--ameixa);color:var(--lavanda2)" data-dots="#5b216c">
-    <div class="d0">emilly silva · ems</div><div class="d1">contrato</div><div class="d2">de prestação de serviços</div><div class="d3" style="background:var(--lavanda2);color:var(--ameixa)">social media</div></div>
-  <div class="doc sombra" style="left:668px;top:478px;transform:rotate(9deg);background:var(--lavanda2);color:var(--ameixa)" data-dots="#7b4df2">
-    <div class="d0">emilly silva · ems</div><div class="d1">contrato</div><div class="d2">de prestação de serviços</div><div class="d3" style="background:var(--pink);color:var(--ivory)">site</div></div>
+  <div class="lista" style="left:650px;top:600px;width:340px;color:var(--ameixa)">
+    <div><em>a.</em><p>escopo claro</p></div>
+    <div><em>b.</em><p>prazo de cada etapa</p></div>
+    <div><em>c.</em><p>valores sem surpresa</p></div>
+  </div>
+  <div class="texto" style="left:650px;top:960px;width:340px;font-size:27px;color:var(--plum)">assim a gente começa sabendo <b>o que vai acontecer</b> em cada&nbsp;passo.</div>
 
-  <div class="chamada" style="left:60px;right:60px;top:892px;font-size:52px;font-weight:500;color:var(--ivory);white-space:nowrap;text-shadow:0 0 18px #3d1c46,0 3px 10px #2a1433">aqui a gente deixa <b style="color:var(--manteiga)">tudo alinhado</b><br>antes de começar!</div>
-  <div class="cartao" style="left:150px;right:150px;top:1050px;background:var(--ameixa);color:var(--lavanda2);font-size:31px;font-weight:500;padding:30px 40px 32px"><div class="tracejado"></div>valores, prazos e etapas do projeto<br>ficam <b style="color:var(--ivory)">formalizados no contrato.</b></div>
-
-  <div class="fio bot" style="color:var(--lavanda2)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="rod"><span class="handle">@itsemsdesign</span><span></span></div>
 </section>
 
-<!-- =============== 3 · ONBOARDING =============== -->
+<!-- ========== 3 · BOAS-VINDAS ========== -->
 <section class="lam" style="left:2160px">
-  <div class="bg" style="background:var(--ameixa)"><canvas class="tex" data-tex="papel" data-cor="#e4d6e6" data-a=".07"></canvas></div>
-  <div class="fio top" style="color:var(--lavanda)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="bg" style="background:var(--lavanda)"><canvas class="tex" data-cor="#3d1c46" data-a=".08"></canvas></div>
+  <div class="cab" style="color:var(--ameixa)"><span>@itsemsdesign</span><i>bastidores</i></div>
 
-  <div class="etq" style="left:180px;top:170px;width:720px;height:176px;transform:rotate(2deg)" data-cor="#7b4df2" data-seed="33">
-    <img class="clip sombra-l" src="assets/clipe-rosa.png" style="top:-74px;width:128px">
-    <div class="txt" style="font-size:118px;color:var(--ivory)">onboarding</div>
+  <div class="etapa" style="color:var(--ameixa)"><span style="background:var(--ameixa);color:var(--lavanda2)">02</span>boas-vindas</div>
+  <div class="titulo" style="top:236px;font-size:112px;color:var(--ameixa)">um guia feito<br>pra <i style="color:var(--violeta)">você</i></div>
+
+  <img class="abs" src="assets/envelope.png" style="left:250px;top:640px;width:580px;z-index:6;filter:drop-shadow(0 26px 30px rgba(42,20,51,.28))">
+  <div class="guia" style="left:350px;top:500px;width:380px;height:460px;z-index:7;transform:rotate(-4deg)" data-dots="#7b4df2">
+    <div class="meta">ems · guia da cliente</div>
+    <h5 style="font-size:76px">boas-<br><i>vindas!</i></h5>
+    <div style="position:absolute;left:38px;bottom:150px;width:300px;font-size:19px;line-height:1.35;opacity:.9">como eu trabalho, os prazos e o que acontece em cada etapa.</div>
   </div>
+  <img class="abs" src="assets/envelope-frente.png" style="left:250px;top:640px;width:580px;z-index:8">
 
-  <div class="chamada" style="left:90px;right:90px;top:368px;font-size:46px;font-weight:500;color:var(--lavanda2);white-space:nowrap"><b style="color:var(--ivory)">um guia de boas-vindas</b> com o meu<br>jeito de trabalhar, os prazos e as etapas!</div>
+  <div class="texto" style="left:600px;top:254px;width:390px;font-size:27px;color:var(--ameixa)">tudo o que você precisa saber pra <b>acompanhar o projeto</b> sem&nbsp;dúvida.</div>
 
-  <!-- envelope + guias -->
-  <div class="doc sombra" style="left:126px;top:612px;width:290px;height:380px;transform:rotate(-14deg);background:var(--plum);color:var(--lavanda2)" data-dots="#7b4df2">
-    <div class="d0">ems · guia da cliente</div><div class="d1" style="font-size:64px">boas-<br>vindas</div><div class="d2" style="font-size:36px">que bom ter você<br>por aqui!</div><div class="d3" style="background:var(--lavanda2);color:var(--plum)">identidade visual</div></div>
-  <img class="abs sombra" src="assets/envelope-lavanda.png" style="left:80px;top:770px;width:510px;transform:rotate(-6deg);z-index:10">
-  <div class="doc sombra" style="left:640px;top:600px;width:290px;height:380px;transform:rotate(11deg);background:var(--lavanda2);color:var(--ameixa)" data-dots="#c0a5c4">
-    <div class="d0">ems · guia da cliente</div><div class="d1" style="font-size:58px">etapas<br>do projeto</div><div class="d2" style="font-size:36px">do briefing<br>à entrega</div><div class="d3" style="background:var(--violeta);color:var(--ivory)">social media</div></div>
-  <div class="arquivo sombra" style="left:520px;top:850px;transform:rotate(-3deg)">
-    <div class="mini"><div>boas-<br>vindas</div><canvas class="tex" data-tex="papel" data-cor="#ffffff" data-a=".1"></canvas></div>
-    <p>boas-vindas · identidade visual.pdf</p><small>12 páginas · 8,4 MB · pdf</small>
-  </div>
-
-  <div class="pilula" style="left:150px;right:150px;top:1112px;background:var(--lavanda2);color:var(--ameixa);font-size:36px;font-weight:500;padding:22px 40px 24px;z-index:18"><b>tudo o que você precisa saber</b><br>pra acompanhar o projeto!</div>
-
-  <div class="fio bot" style="color:var(--lavanda)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="rod"><span class="handle">@itsemsdesign</span><span></span></div>
 </section>
 
-<!-- =============== 4 · PAINEL =============== -->
+<!-- ========== 4 · PAINEL ========== -->
 <section class="lam" style="left:3240px">
-  <div class="bg" style="background:var(--lavanda)"><canvas class="tex" data-tex="papel" data-cor="#3d1c46" data-a=".09"></canvas></div>
-  <div class="fio top" style="color:var(--ameixa)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="bg" style="background:var(--ameixa)"><canvas class="tex" data-cor="#e4d6e6" data-a=".06"></canvas></div>
+  <div class="cab" style="color:var(--lavanda)"><span>@itsemsdesign</span><i>bastidores</i></div>
 
-  <div class="etq" style="left:300px;top:170px;width:480px;height:176px;transform:rotate(-2deg)" data-cor="#3d1c46" data-seed="47">
-    <img class="clip sombra-l" src="assets/clipe-lavanda.png" style="top:-74px;width:128px">
-    <div class="txt" style="font-size:124px;color:var(--lavanda2)">painel</div>
+  <div class="etapa" style="color:var(--lavanda)"><span style="background:var(--lavanda2);color:var(--ameixa)">03</span>acompanhamento</div>
+  <div class="titulo" style="top:236px;font-size:112px;color:var(--ivory)">um espaço<br>só <i style="color:var(--manteiga)">seu</i></div>
+
+  <div class="lista" style="left:90px;top:560px;width:420px;color:var(--lavanda2)">
+    <div><em>→</em><p>acompanha cada etapa</p></div>
+    <div><em>→</em><p>envia os seus materiais</p></div>
+    <div><em>→</em><p>aprova e pede ajustes</p></div>
   </div>
-  <div class="chamada" style="left:90px;right:90px;top:358px;font-size:46px;font-weight:500;color:var(--ameixa)">cada cliente tem um <b>espaço só dela!</b></div>
+  <div class="texto" style="left:90px;top:930px;width:400px;font-size:27px;color:var(--lavanda)">junto com o acesso, mando um <b style="color:var(--ivory)">passo a passo</b> de como&nbsp;usar.</div>
 
-  <div class="col sombra" style="left:72px;top:452px;transform:rotate(-2deg)"><div class="cab"><span>• materiais</span><span>4 ···</span></div><div class="ft"><img src="assets/card-materiais.jpg"><em>materiais</em></div></div>
-  <div class="col sombra" style="left:395px;top:440px"><div class="cab"><span>• aprovados</span><span>2 ···</span></div><div class="ft"><img src="assets/card-aprovados.jpg"><em>aprovados</em></div></div>
-  <div class="col sombra" style="left:718px;top:452px;transform:rotate(2deg)"><div class="cab"><span>• entrega</span><span>1 ···</span></div><div class="ft"><img src="assets/card-entrega.jpg"><em>entrega</em></div></div>
-
-  <div class="cartao" style="left:96px;width:560px;top:718px;background:var(--lavanda2);color:var(--ameixa);font-size:32px;font-weight:500;padding:30px 36px 32px;z-index:15"><div class="tracejado"></div>onde você acompanha tudo,<br><b>envia materiais, aprova<br>e pede ajustes!</b></div>
-
-  <div class="etq" style="left:80px;top:980px;width:560px;height:210px;transform:rotate(-2deg)" data-cor="#2a1433" data-seed="58" data-bordas="all">
-    <div class="txt" style="font-family:Poppins;text-transform:none;font-size:31px;font-weight:500;color:var(--lavanda2);line-height:1.18;letter-spacing:-.035em;padding:0 46px;text-align:left;justify-content:flex-start"><span>junto com o link de acesso, mando um <b style="color:var(--ivory)">passo a passo</b> de como&nbsp;usar.</span></div>
-  </div>
-
-  <div class="abs sombra" id="cel" style="left:700px;top:740px;width:272px;transform:rotate(7deg);z-index:17">
-    <img src="assets/celular.png" style="width:100%;display:block;position:relative;z-index:2">
-    <div class="chat" style="left:7%;top:3.2%;width:84.6%;height:93%;border-radius:30px;z-index:3">
-      <div class="topo"><div class="av"></div>emilly · ems</div>
-      <div class="bal"><div class="vid"><span>1:44</span></div>o tutorial do painel<small>11:51 ✓✓</small></div>
-      <div class="bal"><span class="lk">link do seu painel ↗</span><small>11:52 ✓✓</small></div>
-      <div class="bal">pra acessar o seu espaço é só entrar pelo link e criar a sua conta por lá!<small>11:52 ✓✓</small></div>
+  <div class="abs" id="cel" style="left:560px;top:440px;width:400px;z-index:10;filter:drop-shadow(0 30px 36px rgba(0,0,0,.45))">
+    <div class="tela" style="left:7%;top:3%;width:85%;height:93.5%;border-radius:40px;z-index:3">
+      <div class="top">painel da cliente</div>
+      <h6>identidade <i>visual</i></h6>
+      <div class="sec"><div class="t"><span>materiais</span><span>4</span></div><div class="th"><div style="background:var(--lavanda)"></div><div style="background:var(--manteiga)"></div><div style="background:var(--violeta2)"></div></div></div>
+      <div class="sec"><div class="t"><span>em aprovação</span><span>2</span></div><div class="th"><div style="background-image:url(assets/site-ems.jpg)"></div><div style="background:var(--plum)"></div></div></div>
+      <div class="sec"><div class="t"><span>entregue</span><span>1</span></div><div class="th"><div style="background:var(--pink)"></div></div></div>
+      <div class="bt">aprovar etapa</div>
     </div>
+    <img src="assets/celular.png" style="width:100%;display:block;position:relative;z-index:2">
   </div>
 
-  <div class="fio bot" style="color:var(--ameixa)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="rod"><span class="handle">@itsemsdesign</span><span></span></div>
 </section>
 
-<!-- =============== 5 · FECHO =============== -->
+<!-- ========== 5 · FECHO ========== -->
 <section class="lam" style="left:4320px">
-  <div class="bg" style="background:var(--creative)"><canvas class="tex" data-tex="papel" data-cor="#e4d6e6" data-a=".07"></canvas></div>
-  <div class="fio top" style="color:var(--lavanda)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="bg" style="background:var(--violeta)"><canvas class="tex" data-cor="#ffffff" data-a=".07"></canvas></div>
+  <div class="cab" style="color:var(--lavanda2)"><span>@itsemsdesign</span><i>bastidores</i></div>
 
-  <div class="chamada" style="left:90px;right:90px;top:128px;font-size:76px;font-weight:800;color:var(--lavanda2);letter-spacing:-.05em">esses são os</div>
-  <div class="abs" style="left:0;right:0;top:186px;text-align:center;font-family:Anton;font-size:330px;line-height:1;color:var(--lavanda2);-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;text-shadow:9px 9px 0 var(--violeta);letter-spacing:.02em;z-index:6">LUXOS</div>
+  <div class="titulo" style="top:150px;font-size:126px;color:var(--ivory)">marca bonita<br>também é processo<br><i style="color:var(--manteiga)">tranquilo</i></div>
 
-  <div class="abs sombra" style="left:120px;top:470px;width:840px;height:560px;border-radius:44px;overflow:hidden;border:6px solid var(--lavanda2);transform:rotate(-2deg);z-index:9">
-    <img src="assets/emi-fecho-foto.jpg" style="width:100%;height:100%;object-fit:cover;object-position:28% 30%">
+  <div class="item sombra" style="left:90px;top:610px;transform:rotate(-3deg)"><img src="assets/clipe.png" style="width:150px;top:44px"><small>01</small><p>o <i>contrato</i></p></div>
+  <div class="item sombra" style="left:405px;top:590px"><img src="assets/envelope.png" style="width:200px;top:40px"><small>02</small><p>o <i>guia</i></p></div>
+  <div class="item sombra" style="left:720px;top:610px;transform:rotate(3deg)"><img src="assets/celular.png" style="width:92px;top:26px"><small>03</small><p>o <i>painel</i></p></div>
+
+  <div class="abs" style="left:90px;top:990px;width:720px;background:var(--ivory);color:var(--ameixa);border-radius:28px;padding:28px 34px 30px;z-index:12">
+    <div style="font-family:Instrument;font-size:44px;line-height:1;letter-spacing:-.02em">qual desses faz mais <i style="color:var(--violeta)">diferença</i> pra você?</div>
+    <div style="font-size:22px;font-weight:500;margin-top:12px;opacity:.75">me conta nos comentários · dm aberta pra projetos</div>
   </div>
+  <img class="abs" src="assets/selo-ems.png" style="left:850px;top:990px;width:140px;z-index:13">
 
-  <div class="pilula" style="left:130px;right:130px;top:972px;background:var(--lavanda2);color:var(--ameixa);font-size:35px;font-weight:500;padding:30px 50px 32px;border-radius:60px;z-index:16">que fazem você ficar tranquila, sabendo<br>que existe um <b>processo organizado</b><br>e pensado com cuidado <b style="color:var(--violeta)">pra você!</b></div>
-  <img class="abs" src="assets/selo-ems.png" style="left:852px;top:1060px;width:120px;z-index:18">
-
-  <div class="fio bot" style="color:var(--lavanda)"><span>@itsemsdesign</span><i>design gráfico</i><span>@itsemsdesign</span></div>
+  <div class="rod"><span class="handle">@itsemsdesign</span><span></span></div>
 </section>
 
-<!-- estrelas em retícula (grafismo da marca), algumas atravessando os cortes -->
-<canvas class="abs star" data-x="150" data-y="210" data-r="80" data-cor="#7b4df2" data-a="1"></canvas>
-<canvas class="abs star" data-x="905" data-y="150" data-r="62" data-cor="#dd34a8" data-a="1"></canvas>
-<canvas class="abs star" data-x="1080" data-y="760" data-r="120" data-cor="#dd34a8" data-a="1"></canvas>
-<canvas class="abs star" data-x="140" data-y="880" data-r="70" data-cor="#3d1c46" data-a="1"></canvas>
-<canvas class="abs star" data-x="1950" data-y="300" data-r="85" data-cor="#dd34a8" data-a="1"></canvas>
-<canvas class="abs star" data-x="2160" data-y="1010" data-r="110" data-cor="#e4d6e6" data-a="1"></canvas>
-<canvas class="abs star" data-x="2290" data-y="250" data-r="60" data-cor="#dd34a8" data-a="1"></canvas>
-<canvas class="abs star" data-x="3080" data-y="660" data-r="76" data-cor="#c0a5c4" data-a="1"></canvas>
-<canvas class="abs star" data-x="3240" data-y="300" data-r="118" data-cor="#7b4df2" data-a="1"></canvas>
-<canvas class="abs star" data-x="4120" data-y="720" data-r="66" data-cor="#dd34a8" data-a="1"></canvas>
-<canvas class="abs star" data-x="4320" data-y="1000" data-r="120" data-cor="#3d1c46" data-a="1"></canvas>
-<canvas class="abs star" data-x="5200" data-y="470" data-r="88" data-cor="#dd34a8" data-a="1"></canvas>
-<canvas class="abs star" data-x="4460" data-y="980" data-r="56" data-cor="#f2cf7a" data-a="1"></canvas>
+<canvas class="abs star" data-x="1080" data-y="560" data-r="96" data-cor="#dd34a8"></canvas>
+<canvas class="abs star" data-x="2160" data-y="440" data-r="90" data-cor="#7b4df2"></canvas>
+<canvas class="abs star" data-x="3240" data-y="1150" data-r="100" data-cor="#dd34a8"></canvas>
+<canvas class="abs star" data-x="4320" data-y="330" data-r="96" data-cor="#f2cf7a"></canvas>
 
 <canvas class="global" id="relevo" width="5400" height="1350" style="mix-blend-mode:soft-light;opacity:.45"></canvas>
 <canvas class="global" id="grao" width="5400" height="1350" style="mix-blend-mode:overlay;opacity:.28"></canvas>
@@ -215,57 +204,28 @@ b{font-weight:800}
 
 <script>
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%100000)/100000}}
-function rasgado(w,h,seed,amp=10){
-  const r=rng(seed),pts=[];const st=4;let v=amp/2;
-  const j=()=>{v+=(r()-.5)*amp*.55;if(r()<.04)v+=(r()-.5)*amp*1.6;v=Math.min(amp,Math.max(0,v));return v};
-  for(let x=0;x<=w;x+=st)pts.push([x,j()]);
-  for(let y=0;y<=h;y+=st)pts.push([w-j(),y]);
-  for(let x=w;x>=0;x-=st)pts.push([x,h-j()]);
-  for(let y=h;y>=0;y-=st)pts.push([j(),y]);
-  return pts;
-}
-const poly=p=>'polygon('+p.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')+')';
-
-function textura(cv,tipo,cor,alfa){
+function textura(cv,cor,alfa){
   const W=cv.width=cv.clientWidth||cv.parentElement.clientWidth,H=cv.height=cv.clientHeight||cv.parentElement.clientHeight;
-  const g=cv.getContext('2d');g.fillStyle=cor;g.strokeStyle=cor;const r=rng(W*7+H+tipo.length*99);
+  const g=cv.getContext('2d');g.fillStyle=cor;g.strokeStyle=cor;const r=rng(W*7+H);
   for(let i=0;i<W*H*.05;i++){g.globalAlpha=alfa*r();g.fillRect(r()*W,r()*H,1.5,1.5)}
   for(let i=0;i<W*H/900;i++){g.globalAlpha=alfa*.9*r();g.lineWidth=.6+r()*.6;const x=r()*W,y=r()*H,a=r()*6.3,l=6+r()*22;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(a)*l/2+r()*5,y+Math.sin(a)*l/2,x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
-  // manchas de papel
-  for(let i=0;i<W*H/60000;i++){const x=r()*W,y=r()*H,R=60+r()*240;const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,cor);gr.addColorStop(1,'transparent');g.globalAlpha=alfa*.5;g.fillStyle=gr;g.fillRect(x-R,y-R,R*2,R*2)}
   g.globalAlpha=1;
 }
-document.querySelectorAll('.bg canvas.tex, .arquivo canvas.tex').forEach(cv=>textura(cv,cv.dataset.tex,cv.dataset.cor,+cv.dataset.a));
+document.querySelectorAll('.bg canvas.tex').forEach(cv=>textura(cv,cv.dataset.cor,+cv.dataset.a));
 
-// etiquetas rasgadas: borda branca de papel + face colorida com textura
-document.querySelectorAll('.etq').forEach(el=>{
-  const w=el.offsetWidth,h=el.offsetHeight,seed=+el.dataset.seed||1,cor=el.dataset.cor;
-  const borda=document.createElement('div');borda.className='papel';borda.style.background='#fffef6';borda.style.clipPath=poly(rasgado(w,h,seed+3,5));
-  borda.style.filter='drop-shadow(0 0 0 #000)';
-  const face=document.createElement('div');face.className='papel';face.style.background=cor;face.style.clipPath=poly(rasgado(w,h,seed,13));
-  const cv=document.createElement('canvas');cv.className='tex';face.appendChild(cv);
-  const sh=document.createElement('div');sh.className='papel';sh.style.background='rgba(42,20,51,.45)';sh.style.clipPath=poly(rasgado(w,h,seed+3,5));sh.style.transform='translate(6px,12px)';sh.style.filter='blur(8px)';
-  el.prepend(face);el.prepend(borda);el.prepend(sh);
-  const escuro=['#2a1433','#3d1c46','#7b4df2'].includes(cor);
-  textura(cv,'papel',escuro?'#ffffff':'#3d1c46',.12);
-});
-
-// capas impressas: retícula de pontos no canto
-document.querySelectorAll('.doc').forEach((el,i)=>{
+document.querySelectorAll('.guia').forEach(el=>{
   const cv=document.createElement('canvas');el.prepend(cv);const W=cv.width=el.offsetWidth,H=cv.height=el.offsetHeight;const g=cv.getContext('2d');g.fillStyle=el.dataset.dots;
-  for(let y=0;y<H;y+=16)for(let x=(y/16%2)*8;x<W;x+=16){const d=Math.hypot(W-x,H*.62-y)/(W*.9);const s=Math.max(0,5.2*(1-d));if(s>.4){g.beginPath();g.arc(x,y,s,0,7);g.fill()}}
-  [...el.children].forEach(c=>{if(c!==cv)c.style.position='relative'});
+  for(let y=0;y<H;y+=18)for(let x=(y/18%2)*9;x<W;x+=18){const d=Math.hypot(W-x,H-y)/(W*1.1);const s=Math.max(0,6.5*(1-d));if(s>.5){g.beginPath();g.arc(x,y,s,0,7);g.fill()}}
+  [...el.children].forEach(c=>{if(c!==cv&&getComputedStyle(c).position==='static')c.style.position='relative'});
 });
 
-// estrela em retícula
 document.querySelectorAll('canvas.star').forEach(cv=>{
-  const R=+cv.dataset.r,cx=+cv.dataset.x,cy=+cv.dataset.y,S=R*2+20;cv.width=S;cv.height=S;cv.style.left=(cx-S/2)+'px';cv.style.top=(cy-S/2)+'px';cv.style.opacity=cv.dataset.a;cv.style.zIndex=20;
+  const R=+cv.dataset.r,cx=+cv.dataset.x,cy=+cv.dataset.y,S=R*2+20;cv.width=S;cv.height=S;cv.style.left=(cx-S/2)+'px';cv.style.top=(cy-S/2)+'px';cv.style.zIndex=20;
   const g=cv.getContext('2d');g.fillStyle=cv.dataset.cor;const c=S/2;
   const P=new Path2D();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,rr=i%2?R*.42:R;const x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;i?P.lineTo(x,y):P.moveTo(x,y)}P.closePath();
   const p=Math.max(7,R/9);for(let y=0;y<S;y+=p)for(let x=0;x<S;x+=p){if(!g.isPointInPath(P,x,y))continue;const d=Math.hypot(x-c,y-c)/R;g.beginPath();g.arc(x,y,Math.max(.8,p*.48*(1-d*.6)),0,7);g.fill()}
 });
 
-// camadas globais: relevo de papel + grão
 (()=>{const cv=document.getElementById('relevo'),g=cv.getContext('2d'),W=cv.width,H=cv.height;const r=rng(99);
   const sm=document.createElement('canvas');sm.width=W/6;sm.height=H/6;const s=sm.getContext('2d');const im=s.createImageData(sm.width,sm.height);
   for(let i=0;i<im.data.length;i+=4){const v=128+(r()-.5)*90;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}s.putImageData(im,0,0);
@@ -273,7 +233,6 @@ document.querySelectorAll('canvas.star').forEach(cv=>{
   const cv2=document.getElementById('grao'),g2=cv2.getContext('2d');const im2=g2.createImageData(W,H);const r2=rng(7);
   for(let i=0;i<im2.data.length;i+=4){const v=128+(r2()-.5)*150;im2.data[i]=im2.data[i+1]=im2.data[i+2]=v;im2.data[i+3]=255}g2.putImageData(im2,0,0);
 })();
-
 document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r)))).then(()=>{window.READY=true});
 </script>
 </body>

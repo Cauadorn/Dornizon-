@@ -1,27 +1,19 @@
-# EMS · "luxos que as minhas clientes têm quando fecham comigo" (v2)
+# EMS · "o que vem junto quando você fecha comigo" (v3)
 
-Carrossel de 5 lâminas (1080 × 1350) para a @itsemsdesign, com a diagramação da referência enviada (@aclara.designer, post Dg-UZbJlary). A v1 ("toda cliente tem camarim") foi descartada.
+Carrossel de 5 lâminas (1080 × 1350) para a @itsemsdesign. Partiu da referência da @aclara.designer (post Dg-UZbJlary), mas na linguagem da EMS: a ideia dos "bastidores" (contrato, boas-vindas, acompanhamento) em layout próprio. A v1 (camarim) e a v2 (cópia próxima da referência) foram descartadas.
 
-## O que mudou da v1 para a v2
-- Segue a referência lâmina a lâmina:
-  1. capa com o título gigante, a pílula e a foto recortada com a câmera no olho;
-  2. etiqueta rasgada presa por clipe e um cesto com contratos impressos;
-  3. onboarding com envelope, guias e o chip do PDF;
-  4. painel com três colunas, o card tracejado, o bloco escuro rasgado e o print de conversa;
-  5. fecho "esses são os LUXOS" com a foto em moldura arredondada.
-- Usa fotos e objetos reais em vez de vetores:
-  - fotos da Emi do Drive ("Fotos minhas"), recortadas e em preto e branco;
-  - clipe, cesto de arame, câmera, envelope e celular são fotos de produto geradas no Canva, recortadas e tingidas nas cores da EMS.
-- A identidade da EMS fica nas cores (lavanda, violeta, ameixa, marfim, rosa só de acento), nas fontes, no grafismo e nas texturas:
-  - fontes: Anton caixa-alta como no post do muse, Instrument Serif itálico e Poppins;
-  - grafismo: estrelas em retícula, algumas atravessando os cortes entre as lâminas;
-  - texturas: relevo e grão por cima de tudo, papel em todos os fundos;
-  - selo EMS no fecho.
+## v3, depois do retorno da Emi
+- Layout próprio em vez de cópia da referência: título em Instrument Serif com uma palavra em itálico e etapas numeradas 01, 02 e 03. Sem etiquetas rasgadas nem contornos nas letras.
+- Uma foto só da Emi (óculos e moletom ameixa), escolhida por ela, em cor natural e inteira numa moldura, sem recorte e sem nada sobre o rosto.
+- Objetos reais com sentido:
+  - clipe prendendo a foto e o contrato;
+  - guia saindo de dentro do envelope (fundo, guia, frente);
+  - celular com o painel na tela.
+- Sobreposições só onde fazem sentido físico. Estrelas em retícula cruzando os cortes, textura e grão.
 
 ## Precisa da confirmação da Emi
-- Itens do processo citados no post: contrato por serviço, guia de boas-vindas em PDF, painel da cliente com tutorial em vídeo.
-- Texto do chip do PDF ("12 páginas · 8,4 MB") e o "1:44" do vídeo. São ilustrativos e devem ser trocados pelos reais, ou removidos.
-- Nome da ferramenta do painel: usei "PAINEL" para não inventar (Trello, Notion…).
+- Itens do processo citados: contrato com escopo, prazos e investimento; guia de boas-vindas; painel da cliente com passo a passo.
+- O conteúdo da tela do painel é ilustrativo.
 
 ## Legenda
 existe um lado do meu trabalho que quase ninguém vê, mas que toda cliente sente:
