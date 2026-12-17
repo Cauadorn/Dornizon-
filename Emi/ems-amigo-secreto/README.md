@@ -18,10 +18,12 @@ Montado em cima do que os posts aprovados e as referências têm em comum (figur
 | 3 | ameixa | celular com o feed + papel com fita | um feed com cara de *uma* marca só (o teste do print) |
 | 4 | lavanda | direct | "quem fez?" e não "quanto é?" |
 | 5 | violeta | checklist em papel + biscoito | antes de janeiro: (checklist de 5 itens) |
-| 6 | marfim | resposta automática de e-mail + pantufas | descanse *de verdade* |
+| 6 | marfim | notebook com a resposta automática + post-it | descanse *de verdade* |
 | 7 | ameixa | enquete + presente + selo | qual desses você *quer* pra 2027? comenta o número |
 
-Ligações entre as lâminas: o pinho atravessa o corte 1|2 e a bengala, o corte 3|4.
+Ligações entre as lâminas: a caneca da capa pega no título e passa pra lâmina 2; nos cortes 1|2, 3|4 e 5|6 (quando a próxima lâmina é clara) a estrela em retícula vira **rosa** e atravessa o corte.
+
+Ajustes da v7.1 (feedback da Emi): caneca maior encaixada no título; cursor e caixa de seleção do Figma de volta (`emi`, `seu cliente`, `você`); títulos sem ponto final e mais juntos; "marca só" sem viúva; celular maior com o perfil completo; biscoitos ao lado do "antes de"; e-mail de resposta automática dentro de um notebook, com post-it; estrela maior na enquete.
 
 ## Versões anteriores
 

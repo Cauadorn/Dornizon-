@@ -44,6 +44,7 @@
 <body>
 <div class="faixa" id="faixa">
   <div class="abs" id="fundos" style="inset:0"></div>
+  <div class="abs" id="estrelas" style="inset:0;pointer-events:none"></div>
   <div class="abs" id="conteudos" style="inset:0"></div>
   <div class="abs" id="pontes" style="inset:0;pointer-events:none"></div>
   <div class="abs" id="graos" style="inset:0;pointer-events:none"></div>
@@ -63,9 +64,11 @@ const cab = (a, b, c, cor) => `<div class="cab" style="color:${cor}"><span>${a}<
 const img = (src, x, y, w, r = 0, z = 6, extra = '') => `<img class="obj" ${extra} src="natal/recortes/${src}.png" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);z-index:${z}">`;
 
 /* estrelas em retícula (HalftoneStar) */
+let _pid = 0;
 function estrela(cx, cy, R, r) { let p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return p.join(' '); }
-function retícula(cor, estrelas, passo = 16, raio = 4.2) {
-  return `<svg class="abs" style="inset:0" width="1080" height="1350"><defs><pattern id="p${cor.replace('#', '')}${estrelas.length}" width="${passo}" height="${passo}" patternUnits="userSpaceOnUse"><circle cx="${passo / 2}" cy="${passo / 2}" r="${raio}" fill="${cor}"/></pattern></defs>${estrelas.map(([x, y, R, rot]) => `<polygon transform="rotate(${rot} ${x} ${y})" points="${estrela(x, y, R, R * .5)}" fill="url(#p${cor.replace('#', '')}${estrelas.length})"/>`).join('')}</svg>`;
+function retícula(cor, estrelas, w = 1080, passo = 16, raio = 4.2) {
+  const id = 'pt' + (++_pid);
+  return `<svg class="abs" style="left:0;top:0" width="${w}" height="1350"><defs><pattern id="${id}" width="${passo}" height="${passo}" patternUnits="userSpaceOnUse"><circle cx="${passo / 2}" cy="${passo / 2}" r="${raio}" fill="${cor}"/></pattern></defs>${estrelas.map(([x, y, R, rot]) => `<polygon transform="rotate(${rot} ${x} ${y})" points="${estrela(x, y, R, R * .5)}" fill="url(#${id})"/>`).join('')}</svg>`;
 }
 function fundo(k, cor, extra = '') {
   document.getElementById('fundos').insertAdjacentHTML('beforeend', `<div class="fundo" style="left:${k * W}px;background:${cor}">${extra}</div>`);
@@ -75,23 +78,30 @@ function lamina(k, html) {
     `<div class="lam" style="left:${k * W}px">${html}${params.has('guia') ? '<div class="guia"></div>' : ''}</div>`);
 }
 const ponte = (html) => document.getElementById('pontes').insertAdjacentHTML('beforeend', html);
+/* seleção do figma (SelectionBox) e cursor com nome */
+const sel = (x, y, w, h, cor = 'var(--pink)') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:3px solid ${cor};z-index:8;pointer-events:none">${[[-9, -9], [w - 12, -9], [-9, h - 12], [w - 12, h - 12]].map(([a, b]) => `<i style="position:absolute;left:${a}px;top:${b}px;width:15px;height:15px;background:#fff;border:3px solid ${cor}"></i>`).join('')}</div>`;
+const cur = (x, y, nome, cor = 'var(--pink)', txt = 'var(--ivory)') => `<div class="abs" style="left:${x}px;top:${y}px;z-index:9"><svg width="34" height="34" viewBox="0 0 24 24" style="display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))"><path d="M3 2 L20 11 L12 13 L8 21 Z" fill="${cor}" stroke="#fffbde" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="position:absolute;left:28px;top:28px;font:600 19px/1 Poppins;background:${cor};color:${txt};padding:7px 12px 8px;border-radius:4px 12px 12px 12px;white-space:nowrap">${nome}</span></div>`;
+
+/* estrelas que atravessam o corte: quando a próxima lâmina é clara, a estrela vira rosa */
+document.getElementById('estrelas').innerHTML = retícula('#dd34a8', [[1080, 1170, 250, 10], [3240, 1190, 230, -12], [5400, 1180, 240, 16]], N * W, 16, 4.4);
 
 /* ───────── 1 · capa ───────── */
 fundo(0, 'radial-gradient(120% 90% at 30% 20%, #7b4df2 0%, #6225d8 45%, #4a1aa8 100%)',
-  retícula('#8a63f5', [[900, 260, 330, 12], [150, 1180, 300, -8]]));
+  retícula('#8a63f5', [[880, 230, 300, 12]]));
 lamina(0, `
   ${cab('@itsemsdesign', 'edição de natal', 'nº 12 · dez', 'rgba(255,251,222,.75)')}
   <div class="abs anton" style="left:92px;top:196px;font-size:130px;color:var(--ivory)">lista de</div>
-  <div class="abs anton" style="left:90px;top:330px;font-size:282px;color:var(--ivory);letter-spacing:-.01em">desejos</div>
-  <div class="abs serif" style="left:90px;top:630px;font-size:100px;color:var(--ivory)">pra sua marca<br>em <i style="color:var(--manteiga)">2027</i></div>
-  <div class="papel" style="left:96px;top:900px;width:400px;padding:44px 38px 34px;border-radius:10px 10px 10px 10px;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)">
+  <div class="abs anton" style="left:90px;top:316px;font-size:282px;color:var(--ivory)">desejos</div>
+  <div class="abs serif" style="left:90px;top:640px;font-size:100px;color:var(--ivory)">pra sua marca<br>em <i style="color:var(--manteiga)">2027</i></div>
+  <img class="obj" data-sangra src="natal/recortes/caneca.png" style="left:560px;top:465px;width:610px;transform:rotate(4deg);z-index:7">
+  ${cur(540, 820, 'emi')}
+  <div class="papel" style="left:96px;top:900px;width:400px;padding:44px 38px 34px;border-radius:10px;transform:rotate(-5deg)">
     <div style="position:absolute;left:50%;top:16px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#5229b8;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)"></div>
     <div style="font:500 22px/1.5 Poppins;color:${T}">para: <b style="font-weight:600">sua marca</b><br>de: <b style="font-weight:600">emi</b></div>
     <div style="height:2px;background:repeating-linear-gradient(90deg,${T} 0 8px,transparent 8px 14px);opacity:.3;margin:16px 0"></div>
     <div style="font:400 21px/1.36 Poppins;color:${T}">5 desejos e <b style="font-weight:600;color:var(--violeta)">1 checklist</b> pra levar pro ano novo.</div>
   </div>
-  ${img('caneca', 545, 700, 420, 4, 7)}
-  <div class="abs" style="left:560px;top:1160px;z-index:8">${pill('arrasta pra abrir →', 'var(--pink)', 'var(--ivory)', -2)}</div>
+  <div class="abs" style="left:560px;top:1170px;z-index:8">${pill('arrasta pra abrir →', 'var(--pink)', 'var(--ivory)', -2)}</div>
   `);
 
 /* ───────── 2 · desejo nº 1: reconhecida de longe ───────── */
@@ -101,10 +111,12 @@ lamina(1, `
   ${cab('lista de desejos 2027', 'desejo nº 1', '1/5', 'rgba(42,20,51,.55)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--pink)">desejo que a sua marca seja</div>
   <div class="abs anton" style="left:92px;top:254px;font-size:180px;color:var(--violeta)">reconhecida</div>
-  <div class="abs serif" style="left:90px;top:440px;font-size:200px;color:${T}"><i>de longe.</i></div>
+  <div class="abs serif" style="left:90px;top:418px;font-size:190px;color:${T}"><i>de longe</i></div>
+  ${sel(80, 448, 600, 196)}
+  ${cur(664, 628, 'emi')}
   <div class="abs" data-sangra style="left:799px;top:0;width:3px;height:180px;background:linear-gradient(90deg,#b8872c,#f2d68a,#b8872c);z-index:7"></div>
   <img class="obj" data-sangra src="natal/recortes/bolinha.png" style="left:700px;top:170px;width:200px;z-index:7">
-  <div class="card" style="left:90px;top:720px;width:900px;background:var(--violeta);padding:44px 48px 46px;color:var(--ivory)">
+  <div class="card" style="left:90px;top:730px;width:900px;background:var(--violeta);padding:44px 48px 46px;color:var(--ivory)">
     <div style="font:600 20px/1 Poppins;letter-spacing:.12em;opacity:.7">COMO CHEGAR LÁ</div>
     <div style="display:grid;gap:26px;margin-top:30px">
       <div class="item"><span class="num" style="background:var(--manteiga);color:${T}">2</span><div class="apoio"><b>fontes.</b> uma pra gritar, outra pra explicar. o resto é tamanho e peso.</div></div>
@@ -112,48 +124,57 @@ lamina(1, `
       <div class="item"><span class="num" style="background:var(--manteiga);color:${T}">1</span><div class="apoio"><b>elemento seu.</b> um grafismo, um selo, um jeito de cortar foto. repete até cansar.</div></div>
     </div>
   </div>
-  <div class="abs" style="left:530px;top:1150px;z-index:8">${pill('você cansa antes do público.', 'var(--pink)', 'var(--ivory)', 2)}</div>
+  <div class="abs" style="left:530px;top:1160px;z-index:8">${pill('você cansa antes do público.', 'var(--pink)', 'var(--ivory)', 2)}</div>
   `);
 
 /* ───────── 3 · desejo nº 2: feed de uma marca só ───────── */
-fundo(2, 'var(--ameixa)', `<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 80% 60%, rgba(123,77,242,.35), transparent 70%)"></div>`);
+fundo(2, 'var(--ameixa)', `<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 80% 60%, rgba(123,77,242,.35), transparent 70%)"></div>` +
+  retícula('#5b216c', [[160, 330, 280, -14]]));
 const tiles = ['#6225d8', '#fffbde', '#dd34a8', '#fffbde', '#7b4df2', '#f2cf7a', '#3d1c46', '#6225d8', '#fffbde'];
-const tileTxt = ['<span class="serif" style="font-size:40px;color:#fffbde"><i>nova</i></span>', '<span class="anton" style="font-size:34px;color:#6225d8">dica</span>', '', '<span class="serif" style="font-size:36px;color:#2a1433">antes<br>e <i>depois</i></span>', '', '<span class="anton" style="font-size:30px;color:#2a1433">5 erros</span>', '<span class="serif" style="font-size:38px;color:#f2cf7a"><i>oi!</i></span>', '', '<span class="anton" style="font-size:30px;color:#dd34a8">case</span>'];
+const tileTxt = ['<span class="serif" style="font-size:42px;color:#fffbde"><i>nova</i></span>', '<span class="anton" style="font-size:36px;color:#6225d8">dica</span>', '<span class="serif" style="font-size:40px;color:#fffbde">top <i>5</i></span>', '<span class="serif" style="font-size:38px;color:#2a1433">antes<br>e <i>depois</i></span>', '<span class="anton" style="font-size:30px;color:#fffbde">case</span>', '<span class="anton" style="font-size:32px;color:#2a1433">5 erros</span>', '<span class="serif" style="font-size:42px;color:#f2cf7a"><i>oi!</i></span>', '<span class="serif" style="font-size:36px;color:#fffbde">por <i>trás</i></span>', '<span class="anton" style="font-size:32px;color:#dd34a8">enquete</span>'];
 lamina(2, `
   ${cab('lista de desejos 2027', 'desejo nº 2', '2/5', 'rgba(255,251,222,.6)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--manteiga)">desejo um feed</div>
-  <div class="abs serif" style="left:90px;top:250px;font-size:128px;color:var(--ivory)">com cara<br>de <i style="color:var(--pink)">uma</i> marca<br>só.</div>
-  <div class="abs" style="left:560px;top:520px;width:400px;height:770px;border-radius:58px;background:#120818;padding:16px;transform:rotate(6deg);z-index:5;box-shadow:0 40px 60px rgba(0,0,0,.5)">
-    <div style="width:100%;height:100%;border-radius:44px;background:var(--ivory);overflow:hidden;padding:58px 18px 0">
-      <div style="display:flex;align-items:center;gap:14px;padding:0 6px">
-        <div style="width:70px;height:70px;border-radius:50%;background:var(--violeta);display:grid;place-items:center;font:italic 30px/1 'Instrument Serif';color:var(--ivory)">m</div>
-        <div><div style="font:600 21px/1.1 Poppins;color:${T}">suamarca</div><div style="font:400 16px/1.3 Poppins;color:#8a7392">desde 2019 · 12 mil</div></div>
+  <div class="abs serif" style="left:90px;top:250px;font-size:128px;color:var(--ivory)">com cara<br>de <i style="color:var(--pink)">uma</i><br>marca só</div>
+  <div class="abs" style="left:540px;top:400px;width:450px;height:900px;border-radius:64px;background:#120818;padding:16px;transform:rotate(6deg);z-index:5;box-shadow:0 40px 60px rgba(0,0,0,.5)">
+    <div style="width:100%;height:100%;border-radius:50px;background:var(--ivory);overflow:hidden;padding:26px 20px 0;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;justify-content:space-between;font:600 17px/1 Poppins;color:${T};padding:0 14px"><span>9:41</span><span>●●● ▮</span></div>
+      <div style="display:flex;align-items:center;gap:16px;padding:22px 8px 0">
+        <div style="width:84px;height:84px;border-radius:50%;background:var(--violeta);border:4px solid var(--pink);display:grid;place-items:center;font:italic 36px/1 'Instrument Serif';color:var(--ivory)">m</div>
+        <div style="display:flex;gap:18px;text-align:center;font:400 14px/1.2 Poppins;color:#8a7392">${[['248', 'posts'], ['12 mil', 'seguidores'], ['310', 'seguindo']].map(([a, b]) => `<div><b style="display:block;font:600 19px/1.2 Poppins;color:${T}">${a}</b>${b}</div>`).join('')}</div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:22px">
+      <div style="padding:14px 8px 0;font:400 16px/1.35 Poppins;color:${T}"><b style="font-weight:600">sua marca</b><br>feita com intenção, desde 2019 ✦</div>
+      <div style="display:flex;gap:14px;padding:16px 8px 18px">${['#6225d8', '#dd34a8', '#f2cf7a', '#3d1c46'].map((c) => `<div style="width:58px;height:58px;border-radius:50%;border:3px solid #e4d6e6;background:${c}"></div>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
         ${tiles.map((c, i) => `<div style="aspect-ratio:4/5;background:${c};display:grid;place-items:center;text-align:center;line-height:.9">${tileTxt[i]}</div>`).join('')}
       </div>
     </div>
   </div>
-  <div class="papel" style="left:90px;top:720px;width:470px;padding:40px 40px 42px;border-radius:8px;transform:rotate(-2deg)">
+  ${cur(730, 690, 'emi')}
+  <div class="papel" style="left:90px;top:700px;width:470px;padding:40px 40px 42px;border-radius:8px;transform:rotate(-2deg);z-index:6">
     <div class="fita" style="left:140px;top:-24px;transform:rotate(-4deg)"></div>
     <div style="font:600 20px/1 Poppins;letter-spacing:.12em;color:var(--violeta)">O TESTE DO PRINT</div>
     <div class="apoio" style="color:${T};margin-top:20px;font-size:26px">antes de postar, coloca a arte <b>do lado das últimas 6.</b> destoou? ajusta a cor e a fonte, não a ideia.</div>
   </div>
-  <div class="abs" style="left:90px;top:1000px;z-index:8">${pill('feed não é mural. é vitrine.', 'var(--manteiga)', T, -2)}</div>
+  <div class="abs" style="left:90px;top:1010px;z-index:8">${pill('feed não é mural. é vitrine.', 'var(--manteiga)', T, -2)}</div>
+  ${img('bengala', 260, 940, 110, -78, 7)}
   `);
 
 /* ───────── 4 · desejo nº 3: quem fez? ───────── */
-fundo(3, 'var(--lavanda-2)', `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.12"></div>`);
+fundo(3, 'var(--lavanda-2)', `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.12"></div>` +
+  retícula('#c9b2d0', [[930, 760, 250, 14]]));
 const bolha = (txt, eu, x, y, w) => `<div class="abs" style="left:${x}px;top:${y}px;max-width:${w}px;z-index:6;background:${eu ? 'var(--violeta)' : 'var(--ivory)'};color:${eu ? 'var(--ivory)' : T};font:500 25px/1.3 Poppins;padding:20px 26px;border-radius:${eu ? '30px 30px 8px 30px' : '30px 30px 30px 8px'};box-shadow:0 12px 24px rgba(42,20,51,.14)">${txt}</div>`;
 lamina(3, `
   ${cab('lista de desejos 2027', 'desejo nº 3', '3/5', 'rgba(42,20,51,.55)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--violeta)">desejo clientes que perguntam</div>
   <div class="abs anton" style="left:92px;top:244px;font-size:218px;color:${T};white-space:nowrap">quem fez?</div>
-  <div class="abs serif" style="left:90px;top:500px;font-size:92px;color:var(--plum)">e não <i style="color:var(--pink);text-decoration:line-through;text-decoration-thickness:6px">“quanto é?”</i></div>
-  <div class="abs" style="left:90px;top:680px;font:500 18px/1 Poppins;letter-spacing:.08em;color:#8a7392">DIRECT · AGORA</div>
-  ${bolha('oi!! vi o post novo de vocês. quem fez essa identidade? 😍', false, 90, 720, 560)}
-  ${bolha('foi a @itsemsdesign 💜', true, 540, 860, 450)}
-  <div class="card" style="left:90px;top:1000px;width:900px;background:${T};padding:36px 44px 38px;color:var(--ivory)">
+  <div class="abs serif" style="left:90px;top:452px;font-size:92px;color:var(--plum)">e não <i style="color:var(--pink);text-decoration:line-through;text-decoration-thickness:6px">“quanto é?”</i></div>
+  ${sel(74, 262, 925, 184, 'var(--violeta)')}
+  ${cur(640, 438, 'seu cliente', 'var(--violeta)')}
+  <div class="abs" style="left:90px;top:640px;font:500 18px/1 Poppins;letter-spacing:.08em;color:#8a7392">DIRECT · AGORA</div>
+  ${bolha('oi!! vi o post novo de vocês. quem fez essa identidade? 😍', false, 90, 680, 560)}
+  ${bolha('foi a @itsemsdesign 💜', true, 540, 820, 450)}
+  <div class="card" style="left:90px;top:960px;width:900px;background:${T};padding:36px 44px 38px;color:var(--ivory)">
     <div style="font:600 20px/1 Poppins;letter-spacing:.12em;color:var(--manteiga)">COMO CHEGAR LÁ</div>
     <div class="apoio" style="margin-top:18px">mostra o <b>processo</b>, não só a arte pronta. quem entende o caminho não pechincha o destino.</div>
   </div>
@@ -161,52 +182,67 @@ lamina(3, `
 
 /* ───────── 5 · desejo nº 4: antes de janeiro ───────── */
 fundo(4, 'radial-gradient(120% 90% at 70% 30%, #7b4df2 0%, #6225d8 50%, #4a1aa8 100%)',
-  retícula('#8a63f5', [[1000, 1200, 260, 20]]));
-const tarefa = (txt, on) => `<div class="item" style="padding:20px 0;border-bottom:2px dashed rgba(42,20,51,.16)"><span class="chk${on ? ' on' : ''}"></span><div class="apoio" style="color:${T};font-size:26px">${txt}</div></div>`;
+  retícula('#8a63f5', [[120, 1150, 220, -6]]));
+const tarefa = (txt, on, ult) => `<div class="item" style="padding:20px 0${ult ? ' 6px' : ''};${ult ? '' : 'border-bottom:2px dashed rgba(42,20,51,.16)'}"><span class="chk${on ? ' on' : ''}"></span><div class="apoio" style="color:${T};font-size:26px">${txt}</div></div>`;
 lamina(4, `
   ${cab('lista de desejos 2027', 'desejo nº 4', '4/5', 'rgba(255,251,222,.7)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--manteiga)">desejo um ano que já comece organizado</div>
-  <div class="abs anton" style="left:92px;top:246px;font-size:176px;color:var(--ivory)">antes de</div>
-  <div class="abs anton" style="left:92px;top:400px;font-size:176px;color:var(--ivory)">janeiro<span style="color:var(--pink)">:</span></div>
-  <div class="papel" style="left:150px;top:600px;width:800px;padding:30px 52px 26px;border-radius:10px;transform:rotate(1.5deg)">
-    <div class="fita" style="left:300px;top:-26px;transform:rotate(3deg)"></div>
+  <div class="abs anton" style="left:92px;top:250px;font-size:176px;color:var(--ivory)">antes de</div>
+  <div class="abs anton" style="left:92px;top:404px;font-size:176px;color:var(--ivory)">janeiro<span style="color:var(--pink)">:</span></div>
+  ${img('biscoitos', 690, 250, 270, 10, 7)}
+  <div class="papel" style="left:130px;top:660px;width:820px;padding:30px 52px 26px;border-radius:10px;transform:rotate(1.5deg)">
+    <div class="fita" style="left:310px;top:-26px;transform:rotate(3deg)"></div>
     ${tarefa('atualizar a <b>bio e o link</b> (ainda tem promoção de julho aí?)', true)}
     ${tarefa('arquivar os posts que <b>não têm mais a cara</b> da marca', true)}
     ${tarefa('refazer as <b>capas dos destaques</b>', false)}
     ${tarefa('juntar logo, fontes e cores <b>numa pasta só</b>', false)}
-    <div class="item" style="padding:20px 0 6px"><span class="chk"></span><div class="apoio" style="color:${T};font-size:26px">escolher <b>3 assuntos</b> pra falar o ano inteiro</div></div>
+    ${tarefa('escolher <b>3 assuntos</b> pra falar o ano inteiro', false, true)}
   </div>
-  ${img('biscoitos', 765, 420, 200, 14, 7)}
   <div class="abs" style="left:90px;top:1186px;z-index:8">${pill('salva pra fazer no recesso', 'var(--manteiga)', T, -1.5)}</div>
   `);
 
 /* ───────── 6 · desejo nº 5: descansar ───────── */
-fundo(5, 'var(--ivory)', `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.14"></div>`);
+fundo(5, 'var(--ivory)', `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:multiply;opacity:.14"></div>` +
+  retícula('#e4d6e6', [[930, 300, 260, 18]]));
 lamina(5, `
   ${cab('lista de desejos 2027', 'desejo nº 5', '5/5', 'rgba(42,20,51,.55)')}
   <div class="abs kicker" style="left:90px;top:170px;color:var(--pink)">e, por último, desejo que você</div>
   <div class="abs anton" style="left:92px;top:250px;font-size:240px;color:var(--violeta)">descanse</div>
-  <div class="abs serif" style="left:90px;top:490px;font-size:96px;color:${T}">de <i>verdade.</i></div>
-  <div class="card" style="left:90px;top:660px;width:640px;background:#fff;padding:0;overflow:hidden;transform:rotate(-2deg);z-index:5">
-    <div style="background:var(--lavanda-2);padding:20px 30px;display:flex;justify-content:space-between;font:500 19px/1 Poppins;color:#6b5873"><span>resposta automática</span><span>• • •</span></div>
-    <div style="padding:26px 30px 32px">
-      <div style="font:400 19px/1.5 Poppins;color:#8a7392">de: <b style="color:${T};font-weight:600">sua marca</b><br>assunto: <b style="color:${T};font-weight:600">fora do escritório 🎄</b></div>
-      <div class="apoio" style="color:${T};margin-top:18px;font-size:25px">oi! tô de férias até <b>06/01</b>, pensando em nada. se for urgente, espera um pouquinho que dá. 💜</div>
+  <div class="abs serif" style="left:90px;top:472px;font-size:96px;color:${T}">de <i>verdade</i></div>
+  <!-- notebook -->
+  <div class="abs" style="left:110px;top:640px;width:860px;z-index:5">
+    <div style="background:#1c1022;border-radius:30px 30px 0 0;padding:22px 22px 26px;box-shadow:0 30px 50px rgba(42,20,51,.3)">
+      <div style="height:470px;border-radius:8px;background:#f6f1f7;overflow:hidden;display:flex">
+        <div style="width:180px;background:var(--lavanda-2);padding:22px 18px;font:500 16px/2.1 Poppins;color:#6b5873">
+          <div style="display:flex;gap:7px;margin-bottom:14px">${['#dd34a8', '#f2cf7a', '#7b4df2'].map((c) => `<i style="width:13px;height:13px;border-radius:50%;background:${c}"></i>`).join('')}</div>
+          <div style="background:var(--violeta);color:var(--ivory);border-radius:8px;padding:0 10px;font-weight:600">entrada</div><div style="padding:0 10px">enviados</div><div style="padding:0 10px">rascunhos</div><div style="padding:0 10px">férias 🌴</div>
+        </div>
+        <div style="flex:1;padding:28px 34px;background:#fff">
+          <div style="display:flex;justify-content:space-between;font:600 17px/1 Poppins;color:var(--pink);letter-spacing:.06em"><span>RESPOSTA AUTOMÁTICA</span><span style="color:#b9a9bf">• • •</span></div>
+          <div style="font:400 18px/1.6 Poppins;color:#8a7392;margin-top:18px">de: <b style="color:${T};font-weight:600">sua marca</b><br>assunto: <b style="color:${T};font-weight:600">fora do escritório 🎄</b></div>
+          <div style="height:2px;background:#eee4ef;margin:18px 0"></div>
+          <div class="apoio" style="color:${T};font-size:25px">oi! tô de férias até <b>06/01</b>, pensando em nada.<br>se for urgente, espera um pouquinho que dá. 💜</div>
+          <div style="margin-top:22px;display:inline-block;font:600 17px/1 Poppins;color:var(--ivory);background:var(--violeta);padding:12px 18px;border-radius:999px">ativada ✓</div>
+        </div>
+      </div>
     </div>
+    <div style="height:30px;margin:0 -50px;background:linear-gradient(#d9cfdc,#b9aebd);border-radius:0 0 30px 30px;position:relative;box-shadow:0 24px 30px rgba(42,20,51,.25)"><i style="position:absolute;left:50%;top:0;width:150px;height:12px;margin-left:-75px;background:#a79caa;border-radius:0 0 12px 12px"></i></div>
   </div>
-  ${img('pantufas', 600, 880, 370, -8, 7)}
-  <div class="abs apoio" style="left:90px;top:1080px;width:560px;color:${T};font-size:25px">marca forte não é a que posta todo dia. é a que <b>dá pra reconhecer</b> mesmo quando some uma semana.</div>
+  ${cur(620, 980, 'emi')}
+  <div class="abs" style="left:690px;top:560px;width:290px;padding:30px 26px;background:var(--manteiga);transform:rotate(5deg);z-index:7;box-shadow:0 18px 26px rgba(42,20,51,.25);font:400 21px/1.36 Poppins;color:${T}">
+    marca forte não é a que posta todo dia. é a que <b style="font-weight:600">dá pra reconhecer</b> mesmo quando some uma semana.
+  </div>
   `);
 
 /* ───────── 7 · enquete ───────── */
 fundo(6, 'radial-gradient(120% 90% at 30% 20%, #5b216c 0%, #3d1c46 60%, #2a1433 100%)',
   retícula('#5b216c', [[120, 150, 300, -10], [960, 1250, 280, 14]]));
-const opc = (n, txt, sel) => `<div style="display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:18px;background:${sel ? 'var(--violeta)' : 'rgba(98,37,216,.08)'};color:${sel ? 'var(--ivory)' : T}"><span class="num" style="background:${sel ? 'var(--ivory)' : 'var(--violeta)'};color:${sel ? 'var(--violeta)' : 'var(--ivory)'}">${n}</span><span style="font:500 25px/1.2 Poppins">${txt}</span></div>`;
+const opc = (n, txt, s) => `<div style="display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:18px;background:${s ? 'var(--violeta)' : 'rgba(98,37,216,.08)'};color:${s ? 'var(--ivory)' : T}"><span class="num" style="background:${s ? 'var(--ivory)' : 'var(--violeta)'};color:${s ? 'var(--violeta)' : 'var(--ivory)'}">${n}</span><span style="font:500 25px/1.2 Poppins">${txt}</span></div>`;
 lamina(6, `
   ${cab('@itsemsdesign', 'lista de desejos 2027', 'enquete', 'rgba(255,251,222,.6)')}
   <div class="abs serif" style="left:90px;top:170px;font-size:120px;color:var(--ivory)">qual desses<br>você <i style="color:var(--manteiga)">quer</i><br>pra 2027?</div>
-  ${img('estrela', 790, 150, 180, 12, 6)}
-  <div class="card" style="left:90px;top:560px;width:640px;background:var(--ivory);padding:26px 24px 26px;transform:rotate(-1.5deg)">
+  ${img('estrela', 590, 130, 360, 14, 6)}
+  <div class="card" style="left:90px;top:560px;width:660px;background:var(--ivory);padding:26px 24px 26px;transform:rotate(-1.5deg)">
     <div style="font:600 18px/1 Poppins;letter-spacing:.1em;color:#8a7392;padding:0 6px">ENQUETE · VOTA NOS COMENTÁRIOS</div>
     <div style="display:grid;gap:10px;margin-top:18px">
       ${opc(1, 'ser reconhecida de longe', false)}
@@ -216,15 +252,12 @@ lamina(6, `
       ${opc(5, 'descansar de verdade', false)}
     </div>
   </div>
-  ${img('presente', 640, 830, 320, 8, 7)}
+  ${cur(660, 790, 'você')}
+  ${img('presente', 625, 800, 340, 8, 7)}
   <div class="abs" style="left:90px;top:1100px;display:flex;gap:14px;z-index:8">${pill('comenta o número', 'var(--pink)', 'var(--ivory)', -1.5)}${pill('ou me chama na dm', 'var(--ivory)', T, 1)}</div>
   <img class="abs" src="assets/selo-ems.png" style="left:900px;top:1130px;width:90px;z-index:8">
   ${handle(90, 1206)}
   `);
-
-/* pontes entre as lâminas: o pinho da capa entra na 2, a bengala atravessa 3|4, o biscoito sobra pra 6 */
-ponte(`<img class="obj" src="natal/recortes/pinho.png" style="left:${W - 150}px;top:1060px;width:300px;transform:rotate(-12deg);z-index:6">`);
-ponte(`<img class="obj" src="natal/recortes/bengala.png" style="left:${2 * W + 880}px;top:930px;width:150px;transform:rotate(-24deg);z-index:6">`);
 
 document.getElementById('graos').innerHTML = `<div class="abs" style="inset:0;background-image:var(--tx-grao);background-size:300px;mix-blend-mode:overlay;opacity:.14"></div>`;
 </script>
