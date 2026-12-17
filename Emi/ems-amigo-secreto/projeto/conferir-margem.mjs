@@ -5,7 +5,7 @@ import http from 'node:http'; import path from 'node:path'; import fs from 'node
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const server = http.createServer((req, res) => { const p = path.join(dir, decodeURIComponent(new URL(req.url, 'http://x').pathname)); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); } fs.createReadStream(p).pipe(res); }).listen(0);
-const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 8640, height: 1350 } });
+const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 7560, height: 1350 } });
 await pg.goto(`http://127.0.0.1:${server.address().port}/carrossel.html`); await pg.waitForFunction(() => window.READY === true);
 const r = await pg.evaluate(() => {
   const out = [];
