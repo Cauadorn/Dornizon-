@@ -22,7 +22,7 @@ Ligação nos cortes: estrela em retícula (1|2, 2|3, 3|4, 4|5) e o ingresso atr
 
 ## Legenda
 
-toda cliente minha tem camarim. 🎤
+toda cliente minha tem camarim.
 
 rider é a lista que a diva manda antes do show. aqui é o contrário: a lista é do que você recebe sem precisar pedir.
 
@@ -30,6 +30,6 @@ contrato antes de começar, conversa antes de abrir o figma, cada etapa aprovada
 
 qual item do rider você mais sente falta quando contrata alguém?
 
-↳ identidade visual, social media e site: dm aberta
+↳ identidade visual, social media e site: dm aberta 🎤
 
 #identidadevisual #brandingdesign #designgrafico #socialmedia #branding
