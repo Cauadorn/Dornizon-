@@ -26,6 +26,8 @@ body { width: 6480px; height: 1350px; overflow: hidden; font-family: var(--sans)
 .lamina > * { position: absolute; }
 .z1 { z-index: 1; } .z2 { z-index: 2; } .z3 { z-index: 3; } .z4 { z-index: 4; } .z5 { z-index: 5; }
 .obj { display: block; filter: drop-shadow(10px 14px 18px rgba(42,20,51,.35)); }
+/* contorno fino de adesivo, para o objeto que passa por cima de outras coisas */
+.obj.contorno { filter: drop-shadow(2px 0 0 var(--ivory)) drop-shadow(-2px 0 0 var(--ivory)) drop-shadow(0 2px 0 var(--ivory)) drop-shadow(0 -2px 0 var(--ivory)) drop-shadow(10px 14px 18px rgba(42,20,51,.35)); }
 
 /* tipografia: apertada, gigante, com falha de impressão */
 .serif { font-family: var(--serif); font-weight: 400; line-height: .8; letter-spacing: -.035em; white-space: nowrap; }
@@ -139,12 +141,12 @@ const L = [
     <p class="lead z4" style="left:0;width:1080px;text-align:center;top:160px"><b>promessa</b> é pra academia.</p>
     <h1 class="poster falha z4" style="left:0;width:1080px;text-align:center;top:240px;font-size:270px">MARCA É</h1>
     <h1 class="serif falha z4" style="left:0;width:1080px;text-align:center;top:470px;font-size:300px"><em>agenda</em></h1>
-    ${obj('04-agenda-aberta', 90, 645, 600, 'z3')}
+    ${obj('04-agenda-aberta', 100, 700, 560, 'z3 contorno')}
     <p class="apoio z4" style="left:710px;top:880px;width:290px;font-size:31px">tem dia marcado,<br>tem processo<br>e <b>tem alguém<br>cuidando dela.</b></p>` },
   { fundo: 'lavanda-2', cor: 'tinta', destaque: 'violeta', mat: materia('f-amassado', 'overlay', 1) + materia('f-tela', 'soft-light', .5), html: `
     <span class="pilula z3" style="left:90px;top:140px;background:var(--tinta);color:var(--ivory);transform:rotate(-2deg)">agora me conta:</span>
     <h1 class="serif falha z3" style="left:84px;top:250px;font-size:146px">qual meta<br>da sua lista<br>já vai pro<br>terceiro <em>ano?</em></h1>
-    ${obj('05-bolinho', 640, 640, 320, 'z3')}
+    ${obj('05-bolinho', 600, 540, 385, 'z3')}
     <p class="lead z3" style="left:90px;top:860px;width:460px;font-size:40px">comenta aqui embaixo. <b>prometo não julgar.</b></p>
     ${g('xoxo', 90, 1030, 230, 'pink', -4, 'z5', 63)}` },
   { fundo: 'violeta', cor: 'ivory', destaque: 'manteiga', mat: materia('f-tela', 'overlay', .85) + materia('f-papel', 'soft-light', .7), html: `
