@@ -287,7 +287,7 @@ function selecionaTinta() {
   const r = document.createRange(); r.selectNodeContents(el.querySelector('i'));
   const x0 = r.getBoundingClientRect().left - lam.left;
   const p = 8, L = x0 - m.actualBoundingBoxLeft - p, R = x0 + m.actualBoundingBoxRight + p;
-  const Tp = bl - m.actualBoundingBoxAscent - p, B = bl + m.actualBoundingBoxDescent + p;
+  const Tp = bl - m.actualBoundingBoxAscent - p, B = bl + p;  // como a caixa de texto do figma: fecha na linha de base e o g passa por baixo
   el.closest('.lam').insertAdjacentHTML('beforeend', sel(Math.round(L), Math.round(Tp), Math.round(R - L), Math.round(B - Tp)) + cur(Math.round(R) - 14, Math.round(B) - 14, 'emi'));
 }
 Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))])
