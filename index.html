@@ -64,7 +64,10 @@ ul{margin:0;padding:0;list-style:none}
 .drawer a{display:block;padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:500;font-size:17px}
 .drawer a:hover{background:var(--mint-50)}
 @media(min-width:960px){.nav .links{display:flex}.nav .btn{margin-left:8px}.menu-btn,.drawer{display:none!important}}
-@media(max-width:400px){.nav{padding-left:16px;gap:8px}.nav .logo img{height:30px}.nav .btn .t-long{display:none}}
+@media(max-width:599px){.nav .btn .t-long{display:none}}
+@media(max-width:400px){.nav{padding-left:16px;gap:8px}.nav .logo img{height:30px}}
+.nav .btn{white-space:nowrap;flex:none}
+form input,form select,form textarea{min-width:0;max-width:100%;box-sizing:border-box}
 
 /* hero */
 .hero{padding-top:12px}
@@ -419,7 +422,7 @@ h1,h2,h3,summary,.pill{text-wrap:balance}p,li,blockquote,span,b{text-wrap:pretty
      <div><h3>Agende sua consulta</h3><p class="sub">Leva menos de 1 minuto.</p></div>
      <label class="f" for="nome">Nome completo *<input id="nome" type="text" autocomplete="name" placeholder="Seu nome" required></label>
      <label class="f" for="whats">WhatsApp *<input id="whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required></label>
-     <label class="f" for="nasc">Data de nascimento *<input id="nasc" type="date" required></label>
+     <label class="f" for="nasc">Data de nascimento *<input id="nasc" type="text" inputmode="numeric" autocomplete="bday" placeholder="DD/MM/AAAA" maxlength="10" pattern="\d{2}/\d{2}/\d{4}" required></label>
      <fieldset><legend>Tem sua receita anterior? *</legend><div class="radios"><label><input type="radio" name="rec" value="Sim" required>Sim</label><label><input type="radio" name="rec" value="Não">Não</label></div></fieldset>
      <label class="lgpd" for="lgpd"><input id="lgpd" type="checkbox" required><span>Autorizo o uso dos meus dados pessoais e de saúde para avaliação médica e emissão de prescrição (LGPD) e concordo com a <a href="https://renovereceitas.com/politica-de-privacidade/">Política de Privacidade</a> e os <a href="https://renovereceitas.com/termos-e-condicoes-de-uso/">Termos e Condições de Uso</a>. *</span></label>
      <p class="sub" id="err" role="alert" style="color:#9a3b2c" hidden>Preencha todos os campos marcados com * para continuar.</p>
@@ -492,13 +495,13 @@ const setMenu=o=>{dr.hidden=!o;mb.setAttribute('aria-expanded',o);mb.setAttribut
 mb.onclick=()=>setMenu(dr.hidden);dr.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden){setMenu(false);mb.focus()}});
 const form=document.getElementById('form');
+document.getElementById('nasc').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v});
 form.addEventListener('submit',ev=>{ev.preventDefault();
  const nome=document.getElementById('nome').value.trim(),w=document.getElementById('whats').value.trim(),n=document.getElementById('nasc').value,r=form.querySelector('input[name=rec]:checked'),l=document.getElementById('lgpd').checked;
  const err=document.getElementById('err');
- if(!nome||!w||!n||!r||!l){err.hidden=false;return}
+ if(!nome||!w||!/^\d{2}\/\d{2}\/\d{4}$/.test(n)||!r||!l){err.hidden=false;return}
  err.hidden=true;
- const [y,m,d]=n.split('-');
- const msg=`Olá! Acessei o site do Renove Receitas e quero agendar uma consulta.\nNome: ${nome}\nWhatsApp: ${w}\nNascimento: ${d}/${m}/${y}\nTenho a receita anterior: ${r.value}`;
+ const msg=`Olá! Acessei o site do Renove Receitas e quero agendar uma consulta.\nNome: ${nome}\nWhatsApp: ${w}\nNascimento: ${n}\nTenho a receita anterior: ${r.value}`;
  document.getElementById('okw').href='https://wa.me/5511993829015?text='+encodeURIComponent(msg);
  document.getElementById('fields').hidden=true;document.getElementById('ok').hidden=false;
 });
