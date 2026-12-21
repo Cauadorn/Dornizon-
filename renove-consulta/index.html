@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Renove Consulta | Consulta médica online a partir de R$ 69,90</title>
+<meta name="description" content="Agende sua consulta médica online com médicos credenciados pelo CRM, a partir de R$ 69,90. Atendimento pelo WhatsApp ou ligação, em até 1 hora, válido em todo o Brasil.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--sage-500:#2CC6CC;--sage-600:#14A3AA;--sage-700:#0E7C83;--sage-800:#0A6268;--mint-100:#D9F3F4;--mint-50:#EEF9FA;--offwhite:#F8FCFC;--surface:#fff;--ink:#1F2D3D;--muted:#4A5A6C;--line:#CDE5E8;
+--r-lg:32px;--r-md:24px;--r-sm:16px;
+--shadow:0 1px 2px rgba(31,45,61,.05),0 24px 48px -28px rgba(31,45,61,.28);
+--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px;overflow-x:clip}
+body{margin:0;background:var(--offwhite);color:var(--ink);font:400 16px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;letter-spacing:-.025em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+@media(min-width:900px){:root{--gut:max(32px,env(safe-area-inset-left,0px));--gutr:max(32px,env(safe-area-inset-right,0px))}}
+.sec{padding-block:clamp(48px,6.5vw,96px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-700)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sage-500);transform:rotate(45deg)}
+.h2{font-size:clamp(32px,4.4vw,56px);line-height:1.02;font-weight:800;color:var(--ink)}
+.h2 em{font-style:normal;color:var(--sage-700)}
+.lead{font-size:clamp(16px,1.35vw,18px);color:var(--muted);max-width:56ch}
+.head{display:grid;gap:14px;margin-bottom:clamp(24px,3.5vw,48px)}
+.head.split{grid-template-columns:1fr}
+@media(min-width:900px){.head.split{grid-template-columns:1.2fr 1fr;align-items:end;gap:48px}}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:6px 6px 6px 24px;border-radius:999px;background:var(--sage-700);color:#fff;font:700 16px/1.2 Roboto,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s;white-space:nowrap}
+.btn:hover{background:var(--sage-800)}
+.btn .dot{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--sage-700);flex:none;transition:transform .25s}
+.btn:hover .dot{transform:rotate(-45deg)}
+.btn .dot svg,.ico svg{width:20px;height:20px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{background:var(--mint-50)}
+.btn.ghost .dot{background:var(--mint-100)}
+.btn.white{background:#fff;color:var(--sage-800)}
+.btn.white .dot{background:var(--sage-700);color:#fff}
+.btn.sm{min-height:44px;padding:4px 4px 4px 18px;font-size:15px}
+.btn.sm .dot{width:36px;height:36px}
+:focus-visible{outline:3px solid var(--sage-500);outline-offset:3px}
+.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--mint-100);color:var(--sage-700);flex:none}
+
+/* nav flutuante */
+.top{position:sticky;top:0;z-index:50;padding:12px var(--gutr) 0 var(--gut)}
+.nav{max-width:1216px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 0 0 1px rgba(205,229,232,.9),0 12px 32px -20px rgba(31,45,61,.35)}
+.nav .logo img{height:34px;width:auto}
+.nav .links{display:none;gap:4px;margin-left:auto}
+.nav .links a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted)}
+.nav .links a:hover{background:var(--mint-50);color:var(--ink)}
+.nav .btn{margin-left:auto}
+.menu-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--mint-100);color:var(--sage-800);cursor:pointer;flex:none}
+.menu-btn svg{width:20px;height:20px}
+.drawer{max-width:1216px;margin:8px auto 0;padding:10px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.drawer a{display:block;padding:14px 16px;border-radius:14px;text-decoration:none;font-weight:500;font-size:17px}
+.drawer a:hover{background:var(--mint-50)}
+@media(min-width:960px){.nav .links{display:flex}.nav .btn{margin-left:8px}.menu-btn,.drawer{display:none!important}}
+@media(max-width:599px){.nav .btn .t-long{display:none}}
+@media(max-width:400px){.nav{padding-left:16px;gap:8px}.nav .logo img{height:30px}}
+.nav .btn{white-space:nowrap;flex:none}
+form input,form select,form textarea{min-width:0;max-width:100%;box-sizing:border-box}
+
+/* hero */
+.hero{padding-top:12px}
+.hero-card{position:relative;display:grid;gap:clamp(28px,4vw,56px);padding:clamp(28px,5vw,64px);border-radius:var(--r-lg);background:radial-gradient(120% 90% at 0% 0%,#fff 0%,var(--mint-50) 45%,var(--mint-100) 100%);overflow:hidden;isolation:isolate}
+.hero-card::after{content:"";position:absolute;inset:auto -10% -40% 30%;height:70%;background:radial-gradient(closest-side,rgba(44,198,204,.28),transparent);z-index:-1}
+@media(min-width:960px){.hero-card{grid-template-columns:1.08fr .92fr;align-items:center;min-height:min(720px,calc(100svh - 100px))}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:14px;font-weight:500;color:var(--muted)}
+.pill b{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--sage-700);color:#fff;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.pill b i{width:7px;height:7px;border-radius:50%;background:#B8F2F4;box-shadow:0 0 0 3px rgba(184,242,244,.35)}
+.hero h1{margin-top:22px;font-size:clamp(40px,6.2vw,84px);line-height:.98;font-weight:900;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.hero h1 span{color:var(--sage-700)}
+.hero .lead{margin-top:22px;font-size:clamp(17px,1.5vw,20px)}
+.hero .lead b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.selo{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35;color:var(--muted)}
+.selo img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px #fff}
+.selo b{display:block;color:var(--ink);font-size:15px}
+.rating{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.rating b{font-size:22px;color:var(--ink);letter-spacing:-.02em}
+.stars{display:flex;gap:2px;color:#E2A93B}.stars svg{width:16px;height:16px}
+.visual{position:relative}
+.visual .photo{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;background:var(--mint-100);box-shadow:var(--shadow)}
+.visual .photo img{width:100%;height:100%;object-fit:cover;object-position:62% 70%}
+.visual .cruz{position:absolute;top:-6%;right:-4%;width:clamp(96px,22%,150px);filter:drop-shadow(0 18px 24px rgba(10,98,104,.35));pointer-events:none}
+.glass{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -14px rgba(31,45,61,.4)}
+.glass b{display:block;font-size:15px;line-height:1.25}
+.glass span{font-size:13px;color:var(--muted);line-height:1.35}
+.glass .price{margin-left:auto;text-align:right;flex:none}
+.glass .price small{display:block;font-size:12px;color:var(--muted)}
+.glass .price strong{font-size:22px;letter-spacing:-.03em;color:var(--sage-800)}
+@media(min-width:960px){.visual .photo{aspect-ratio:auto;height:min(620px,calc(100svh - 200px))}.glass{left:-36px;right:auto;max-width:380px;bottom:32px}}
+@media(max-width:959px){.visual .cruz{top:-28px;right:0;width:96px}}
+@media(min-width:600px) and (max-width:959px){.visual .photo{aspect-ratio:16/11}.visual .photo img{object-position:70% 72%}.glass{right:auto;max-width:380px}}
+
+/* ticker */
+.ticker{margin-top:16px;overflow:hidden;border-radius:999px;background:var(--sage-700);color:#fff}
+.ticker ul{display:flex;gap:40px;width:max-content;padding:16px 20px;animation:tick 38s linear infinite}
+.ticker li{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;white-space:nowrap}
+.ticker li svg{width:18px;height:18px;color:#BDEBEE}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker:hover ul{animation-play-state:paused}
+
+/* especialidades */
+.esp .controls{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--sage-800);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.arrows button:hover{background:var(--mint-100)}
+.arrows svg{width:20px;height:20px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:4px var(--gutr) 24px var(--gut);margin:0 calc(-1*var(--gutr)) 0 calc(-1*var(--gut));scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+@media(min-width:1344px){.track{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
+.card-esp{scroll-snap-align:start;display:flex;flex-direction:column;border-radius:var(--r-md);background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card-esp:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.card-esp .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--mint-100)}
+.card-esp .ph img{width:100%;height:100%;object-fit:cover}
+.card-esp .n{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.9);font:700 12px/1 Roboto,Arial,sans-serif;color:var(--sage-800)}
+.card-esp .tx{display:grid;gap:8px;padding:20px 22px 24px}
+.card-esp h3{font-size:21px;line-height:1.15;font-weight:700;color:var(--ink)}
+.card-esp p{font-size:15px;color:var(--muted);line-height:1.5}
+.card-esp.more{background:var(--sage-700);color:#fff;box-shadow:none;justify-content:space-between;padding:28px 24px}
+.card-esp.more h3{color:#fff;font-size:26px}
+.card-esp.more li{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.22);font-weight:500}
+.card-esp.more li svg{width:18px;height:18px}
+
+/* bento */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.tile{position:relative;border-radius:var(--r-md);padding:24px;background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.tile .ico{margin-bottom:auto}
+.tile h3{font-size:19px;line-height:1.2;font-weight:700;color:var(--ink);margin-top:18px}
+.tile p{font-size:15px;color:var(--muted);line-height:1.45}
+.tile.big{grid-column:span 2;background:var(--sage-700);color:#fff;box-shadow:none;min-height:300px;justify-content:flex-end}
+.tile.big .num{font-size:clamp(72px,10vw,132px);line-height:.85;font-weight:900;letter-spacing:-.06em}
+.tile.big .num small{font-size:.38em;letter-spacing:-.02em;font-weight:800;margin-left:6px}
+.tile.big p{color:#E3F5F6;font-size:17px;max-width:30ch}
+.tile.big .cruz{position:absolute;top:-24px;right:-24px;width:180px;opacity:.95}
+.tile.price{grid-column:span 2;background:var(--mint-100);box-shadow:none}
+.tile.price .val{font-size:clamp(40px,4.6vw,56px);line-height:.95;font-weight:900;letter-spacing:-.05em;color:var(--sage-800)}
+.tile.photo{grid-column:span 2;padding:0;min-height:260px;justify-content:flex-end;box-shadow:none}
+.tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.tile.photo .cap{position:relative;margin:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px)}
+.tile.photo .cap b{display:block;color:var(--ink);font-size:16px}
+.tile.stat .val{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--sage-700);margin-top:auto}
+@media(max-width:959px){.bento{grid-template-columns:1fr}.tile.big,.tile.price,.tile.photo{grid-column:auto}.tile.mini{display:grid;grid-template-columns:44px 1fr;column-gap:16px;row-gap:2px;align-items:center;padding:20px}.tile.mini .ico{grid-row:span 2;margin:0}.tile.mini h3{margin:0;align-self:end}.tile.mini p{align-self:start}}
+@media(min-width:960px){
+ .tile.price{grid-column:auto}
+ .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(220px,auto)}
+ .tile.big{grid-row:span 2}
+ .tile.photo{grid-row:span 1}
+}
+
+/* como funciona */
+.steps{display:grid;gap:14px;counter-reset:s}
+@media(min-width:720px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{position:relative;padding:28px 24px;border-radius:var(--r-md);background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;gap:10px;align-content:start}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:56px;line-height:1;font-weight:900;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--sage-500);margin-bottom:18px}
+.step h3{font-size:20px;color:var(--ink)}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:719px){.step{grid-template-columns:64px 1fr;column-gap:16px;padding:22px 20px}.step::before{grid-row:span 2;font-size:44px;margin:0}}
+.step:last-child{background:var(--sage-700);box-shadow:none}
+.step:last-child::before{-webkit-text-stroke-color:#BDEBEE}
+.step:last-child h3{color:#fff}.step:last-child p{color:#E3F5F6}
+
+/* médico */
+.med-card{display:grid;gap:clamp(20px,3vw,40px);padding:clamp(14px,2vw,20px);border-radius:var(--r-lg);background:#fff;box-shadow:0 0 0 1px var(--line)}
+@media(min-width:960px){.med-card{grid-template-columns:minmax(0,.85fr) 1.15fr;align-items:center;padding-right:clamp(28px,4vw,56px)}}
+.med-card .pic{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:1/1;background:#EEEEEC}
+.med-card .pic img.doc{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.med-card .pic .crm{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.med-card .info{display:grid;gap:14px;align-content:center;padding:4px 8px 12px}
+@media(min-width:960px){.med-card .info{padding:0}}
+.med-card h2{font-size:clamp(32px,4vw,52px);line-height:1;font-weight:900;letter-spacing:-.045em;color:var(--ink)}
+.crm{display:inline-flex;width:max-content;padding:7px 14px;border-radius:999px;background:var(--mint-100);color:var(--sage-800);font-weight:700;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0}
+.nums div{padding:14px 12px;border-radius:var(--r-sm);background:var(--mint-50)}
+.nums b{display:block;font-size:clamp(18px,2vw,26px);line-height:1.05;font-weight:900;letter-spacing:-.04em;color:var(--sage-800)}
+.nums span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+
+/* depoimentos */
+.dep-grid{display:grid;gap:14px}
+@media(max-width:899px){.dep-grid{grid-auto-flow:column;grid-auto-columns:min(80vw,320px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:2px var(--gutr) 8px var(--gut);margin:0 calc(-1*var(--gutr)) 0 calc(-1*var(--gut));scrollbar-width:none}.dep-grid::-webkit-scrollbar{display:none}.dep-grid>*{scroll-snap-align:start}.score .val{font-size:64px}}
+@media(min-width:900px){.dep-grid{grid-template-columns:1.1fr 1fr 1fr 1fr}}
+.score{padding:28px 24px;border-radius:var(--r-md);background:var(--sage-700);color:#fff;display:grid;gap:10px;align-content:space-between}
+.score .val{font-size:80px;line-height:.9;font-weight:900;letter-spacing:-.06em}
+.score .stars{color:#F3C566}
+.score p{color:#E3F5F6}
+.quote{padding:28px 24px;border-radius:var(--r-md);background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:18px}
+.quote blockquote{margin:0;font-size:18px;line-height:1.45;color:var(--ink);font-weight:500}
+.quote footer{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.quote .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mint-100);color:var(--sage-800);font-weight:800;font-size:14px}
+.quote footer b{display:block;color:var(--ink)}
+
+/* agenda */
+.agenda-card{position:relative;display:grid;gap:clamp(28px,4vw,56px);padding:clamp(24px,5vw,64px);border-radius:var(--r-lg);background:var(--sage-700);color:#fff;overflow:hidden;isolation:isolate}
+@media(min-width:960px){.agenda-card{grid-template-columns:1fr 1fr;align-items:center}}
+.agenda-card h2{font-size:clamp(34px,4.6vw,60px);line-height:1;font-weight:900;letter-spacing:-.045em}
+.agenda-card .lead{color:#E3F5F6;margin-top:16px}
+.seals{display:grid;gap:10px;margin-top:28px}
+.seals li{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-sm);background:rgba(255,255,255,.1)}
+.seals .ico{background:rgba(255,255,255,.16);color:#fff}
+.seals b{display:block;font-size:15px}
+.seals span span{font-size:13px;color:#D3EEF0}
+form{background:#fff;color:var(--ink);border-radius:var(--r-md);padding:clamp(22px,3vw,36px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+form h3{font-size:26px;font-weight:800;color:var(--ink)}
+form .sub{color:var(--muted);font-size:15px}
+.f{display:grid;gap:6px;font-weight:500;font-size:14px;color:var(--ink)}
+.f input{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--offwhite);font:400 16px Roboto,Arial,sans-serif;color:var(--ink)}
+.f input:focus{border-color:var(--sage-600);outline:none;box-shadow:0 0 0 4px rgba(44,198,204,.25)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:500;font-size:14px;margin-bottom:8px;padding:0}
+.radios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radios label{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);cursor:pointer;font-weight:500}
+.radios label:has(input:checked){border-color:var(--sage-700);background:var(--mint-50)}
+.radios input,.lgpd input{accent-color:var(--sage-700);width:20px;height:20px;margin:0;flex:none}
+.lgpd{display:flex;gap:12px;font-size:13px;line-height:1.5;color:var(--muted);cursor:pointer}
+.lgpd a{color:var(--sage-800);font-weight:500}
+form .btn{width:100%;white-space:normal;text-align:left}
+.ok{display:grid;gap:14px;justify-items:start}
+.ok .ico{width:56px;height:56px;border-radius:50%}
+
+/* faq */
+.faq-grid{display:grid;gap:clamp(28px,4vw,64px)}
+@media(min-width:960px){.faq-grid{grid-template-columns:.8fr 1.2fr;align-items:start}.faq-grid .side{position:sticky;top:110px}}
+#faqmore{margin-top:6px}
+.help{margin-top:28px;padding:22px;border-radius:var(--r-md);background:var(--mint-100);display:grid;gap:10px;justify-items:start}
+.help b{font-size:18px}
+.help p{color:var(--muted)}
+details{border-radius:var(--r-sm);background:#fff;box-shadow:0 0 0 1px var(--line);margin-bottom:10px;transition:background .2s}
+details[open]{background:var(--mint-50);box-shadow:none}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;cursor:pointer;font-weight:700;font-size:17px;line-height:1.35;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E7C83' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background-color:#fff}
+details p{padding:0 20px 20px;color:var(--muted)}
+
+/* footer */
+.foot{padding-bottom:16px}
+.foot-card{border-radius:var(--r-lg);background:var(--sage-700);color:#EAF6F7;padding:clamp(28px,5vw,64px)}
+.foot-cta{display:grid;gap:20px;padding-bottom:clamp(28px,4vw,48px);margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid rgba(255,255,255,.14)}
+@media(min-width:900px){.foot-cta{grid-template-columns:1fr auto;align-items:end}}
+.foot-cta h2{font-size:clamp(32px,5vw,68px);line-height:.98;font-weight:900;letter-spacing:-.045em;color:#fff;max-width:16ch}
+.foot-cta h2 span{color:#C9EEF0}
+.fgrid{display:grid;gap:32px;grid-template-columns:1fr 1fr}
+.fgrid .brand,.fgrid .contato{grid-column:1/-1}
+@media(min-width:900px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1.2fr}.fgrid .brand,.fgrid .contato{grid-column:auto}}
+.fgrid .brand img{height:44px;width:auto;margin-bottom:16px}
+.fgrid p{font-size:14px;line-height:1.6;color:#EAF6F7;max-width:44ch}
+.fgrid h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#C9EEF0;margin-bottom:14px}
+.fgrid li a{display:inline-block;padding:6px 0;font-size:15px;text-decoration:none;color:#F0F8F9;overflow-wrap:anywhere}
+.fgrid li a:hover{text-decoration:underline}
+.aviso{margin-top:36px;font-size:13px;color:#EAF6F7}
+.legal{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:#EAF6F7}
+
+/* reveal */
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker ul{animation:none;flex-wrap:wrap;width:auto;gap:12px 28px}.ticker li[aria-hidden]{display:none}.btn,.btn .dot,.card-esp,summary::after{transition:none}}
+@media(max-width:599px){
+ .hero-card{padding:24px 20px 20px}
+ .hero h1{margin-top:16px;font-size:clamp(36px,10.5vw,44px)}
+ .hero .lead{margin-top:14px;font-size:16px}
+ .ctas{margin-top:22px;gap:10px}.ctas .btn{flex:1 1 100%}
+ .trust{margin-top:22px;padding-top:18px;gap:12px 20px}
+ .visual .photo{aspect-ratio:1/1}
+ .glass{padding:10px 12px}
+ .tile.big{min-height:0;padding:22px}.tile.big .num{font-size:76px}.tile.big .cruz{width:120px;top:-16px;right:-16px}
+ .tile.photo{min-height:200px}
+ .step{padding:18px}
+ .agenda-card{padding:24px 18px 18px}.seals{margin-top:18px;gap:8px}.seals li{padding:10px}.seals span span{display:none}
+ .foot-cta h2{font-size:34px}
+ .nums b{font-size:18px}.nums span{font-size:12px}
+}
+h1,h2,h3,summary,.pill{text-wrap:balance}p,li,blockquote,span,b{text-wrap:pretty}
+</style>
+
+<div class="top">
+ <nav class="nav" aria-label="Principal">
+  <a class="logo" href="#topo" aria-label="Renove Consulta, início"><img src="img/logo.png" alt="Renove Consulta" width="381" height="116"></a>
+  <ul class="links">
+   <li><a href="#especialidades">Especialidades</a></li>
+   <li><a href="#como-funciona">Como funciona</a></li>
+   <li><a href="#especialista">Médico responsável</a></li>
+   <li><a href="#duvidas">Dúvidas</a></li>
+  </ul>
+  <a class="btn sm" href="#agendar"><span>Agendar<span class="t-long"> consulta</span></span><span class="dot" data-i="arrow"></span></a>
+  <button class="menu-btn" type="button" id="menu" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menu"><span data-i="menu"></span></button>
+ </nav>
+ <div class="drawer" id="drawer" hidden>
+  <a href="#especialidades">Especialidades</a>
+  <a href="#como-funciona">Como funciona</a>
+  <a href="#especialista">Médico responsável</a>
+  <a href="#duvidas">Dúvidas</a>
+  <a href="https://wa.me/5511993829015?text=Ol%C3%A1!%20Acessei%20o%20site%20do%20Renove%20Consulta%20e%20quero%20agendar%20uma%20consulta">Falar no WhatsApp</a>
+ </div>
+</div>
+
+<main id="topo">
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-card">
+   <div>
+    <span class="pill"><b><i></i>Online</b>Telemedicina mais rápida do Brasil</span>
+    <h1>Agende sua consulta médica online <span>de forma simples e acessível</span></h1>
+    <p class="lead">A Renove Consulta conecta você a médicos credenciados pelo CRM, <b>a partir de R$ 69,90</b>. Atendimento pelo WhatsApp ou por ligação, sem sair de casa.</p>
+    <div class="ctas">
+     <a class="btn" href="#agendar">Agendar consulta<span class="dot" data-i="arrow"></span></a>
+     <a class="btn ghost" href="https://wa.me/5511993829015?text=Ol%C3%A1!%20Acessei%20o%20site%20do%20Renove%20Consulta%20e%20quero%20agendar%20uma%20consulta">Falar no WhatsApp<span class="dot" data-i="chat"></span></a>
+    </div>
+    <div class="trust">
+     <span class="selo"><img src="img/dr-luiz-junior-retrato.jpg" alt=""><span><b>Dr. Luiz Júnior</b>Responsável técnico · CRM-SP 172383</span></span>
+     <span class="rating"><b>+2 mil</b><span>pacientes atendidos<br>todos os meses</span></span>
+    </div>
+   </div>
+   <div class="visual">
+    <div class="photo"><img src="img/hero-telemedicina.jpg" alt="Paciente sorrindo em uma videochamada com o médico pelo celular, no sofá de casa" width="928" height="1152"></div>
+    <img class="cruz" src="img/simbolo-3d.png" alt="">
+    <div class="glass"><span class="ico" data-i="clock"></span><span><b>Avaliação em até 1 hora</b><span>Inclusive à noite e nos fins de semana</span></span></div>
+   </div>
+  </div>
+  <div class="ticker" aria-label="Benefícios"><ul id="benef"></ul></div>
+ </div>
+</section>
+
+<section class="sec esp" id="especialidades">
+ <div class="wrap">
+  <div class="head split">
+   <div style="display:grid;gap:16px"><span class="eyebrow">Especialidades</span><h2 class="h2">Atendimento médico, orientação e atenção <em>em um único lugar</em></h2></div>
+   <div style="display:grid;gap:20px"><p class="lead">Na Renove Consulta, a telemedicina é objetiva: você descreve o que está acontecendo, o médico avalia e orienta. Se houver indicação clínica, o documento é emitido com assinatura digital e enviado no canal que você escolher.</p>
+    <div class="arrows"><button type="button" id="prev" aria-label="Especialidade anterior"><span data-i="left"></span></button><button type="button" id="next" aria-label="Próxima especialidade"><span data-i="arrow"></span></button></div></div>
+  </div>
+  <div class="track" id="esp" tabindex="0" aria-label="Especialidades, role para o lado"></div>
+ </div>
+</section>
+
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap">
+  <div class="head split">
+   <div style="display:grid;gap:16px"><span class="eyebrow">Por que a Renove Consulta</span><h2 class="h2">Consultas online para quem <em>não tem plano de saúde</em></h2></div>
+   <p class="lead">Atendimento médico particular, sem convênio nem mensalidade, com valor transparente.</p>
+  </div>
+  <div class="bento">
+   <div class="tile big rv"><img class="cruz" src="img/simbolo-3d.png" alt=""><div class="num">1h<small>ou menos</small></div><p>Atendimento em até 1 hora, inclusive à noite e nos fins de semana.</p></div>
+   <div class="tile price rv"><p>Consulta a partir de</p><div class="val">R$ 69,90</div><p>Pagamento seguro à vista, por PIX ou cartão de crédito.</p></div>
+   <div class="tile mini rv"><span class="ico" data-i="shield"></span><h3>Seus dados protegidos</h3><p>Privacidade conforme a LGPD.</p></div>
+   <div class="tile photo rv"><img src="img/receita-celular.jpg" alt="Mão segurando o celular com a confirmação do atendimento" loading="lazy" width="1200" height="896"><div class="cap"><b>Resultado no seu celular</b><span style="font-size:14px;color:var(--muted)">Pelo WhatsApp, SMS ou e-mail, com assinatura digital.</span></div></div>
+   <div class="tile mini rv"><span class="ico" data-i="users"></span><h3>Médicos ativos no CRM</h3><p>Atendimento com autonomia e responsabilidade clínica.</p></div>
+   <div class="tile mini rv"><span class="ico" data-i="phoneapp"></span><h3>Plataforma digital acessível</h3><p>Agendamento facilitado, tudo pelo celular.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="como-funciona" style="padding-top:0">
+ <div class="wrap">
+  <div class="head split">
+   <div style="display:grid;gap:16px"><span class="eyebrow">Como funciona</span><h2 class="h2">Esqueça a sala de espera: <em>resolva online</em></h2></div>
+   <div style="display:grid;gap:20px;justify-items:start"><p class="lead">Em quatro passos, sem filas e sem deslocamentos.</p><a class="btn ghost" href="#agendar">Começar agora<span class="dot" data-i="arrow"></span></a></div>
+  </div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="sec" id="especialista" style="padding-top:0">
+ <div class="wrap">
+  <div class="med-card rv">
+   <div class="pic">
+    <img class="doc" src="img/dr-luiz-junior-terno.jpg" alt="Dr. Luiz Júnior, responsável técnico da Renove Consulta" loading="lazy" width="601" height="768">
+    <span class="crm">CRM-SP 172383</span>
+   </div>
+   <div class="info">
+    <span class="eyebrow">Responsável técnico</span>
+    <h2>Dr. Luiz Júnior</h2>
+    <p class="lead">Médico com +4 mil atendimentos em telemedicina e prática ambulatorial em São Paulo. Foco em cuidado responsável, orientação clara e continuidade do tratamento.</p>
+    <div class="nums">
+     <div><b>+2 mil</b><span>pacientes atendidos por mês</span></div>
+     <div><b>Até 1h</b><span>para a avaliação, inclusive à noite e nos fins de semana</span></div>
+     <div><b>Humana</b><span>análise 100%&nbsp;médica</span></div>
+    </div>
+    <div><a class="btn" href="#agendar">Agendar consulta<span class="dot" data-i="arrow"></span></a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap">
+  <div class="head split">
+   <div style="display:grid;gap:16px"><span class="eyebrow">Depoimentos</span><h2 class="h2">Mais de 2.000 atendimentos <em>online por mês</em></h2></div>
+   <div style="display:grid;gap:20px;justify-items:start"><p class="lead">Veja relatos de quem resolveu tudo sem sair de casa.</p></div>
+  </div>
+  <div class="dep-grid" id="dep">
+   <div class="score"><span class="stars" data-stars></span><div class="val" style="font-size:clamp(56px,6vw,72px)">+2 mil</div><p>pacientes atendidos online todos os meses, em todo o Brasil.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="agendar" style="padding-top:0">
+ <div class="wrap">
+  <div class="agenda-card">
+   <div>
+    <span class="eyebrow" style="color:#D3EEF0">Agende agora</span>
+    <h2 style="margin-top:16px">Comece sua consulta agora</h2>
+    <p class="lead">Preencha seus dados e siga pelo WhatsApp. Avaliação em até 1 hora, todos os dias.</p>
+    <ul class="seals">
+     <li><span class="ico" data-i="lock"></span><span><b>Segurança e privacidade LGPD</b><span>Selo de proteção de dados</span></span></li>
+     <li><span class="ico" data-i="rx"></span><span><b>Atendimento válido em todo o Brasil</b><span>Seguindo as normas brasileiras</span></span></li>
+     <li><span class="ico" data-i="steth"></span><span><b>Qualidade clínica em telemedicina</b><span>Tecnologia e inovação</span></span></li>
+    </ul>
+   </div>
+   <form id="form" novalidate>
+    <div id="fields" style="display:grid;gap:16px">
+     <div><h3>Agende sua consulta</h3><p class="sub">Leva menos de 1 minuto.</p></div>
+     <label class="f" for="nome">Nome completo *<input id="nome" type="text" autocomplete="name" placeholder="Seu nome" required></label>
+     <label class="f" for="whats">WhatsApp *<input id="whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required></label>
+     <label class="f" for="nasc">Data de nascimento *<input id="nasc" type="text" inputmode="numeric" autocomplete="bday" placeholder="DD/MM/AAAA" maxlength="10" pattern="\d{2}/\d{2}/\d{4}" required></label>
+     <fieldset><legend>É sua primeira consulta? *</legend><div class="radios"><label><input type="radio" name="rec" value="Sim" required>Sim</label><label><input type="radio" name="rec" value="Não">Não</label></div></fieldset>
+     <label class="lgpd" for="lgpd"><input id="lgpd" type="checkbox" required><span>Autorizo o uso dos meus dados pessoais e de saúde para avaliação médica e emissão de prescrição (LGPD) e concordo com a <a href="https://renoveconsulta.com/politica-de-privacidade/">Política de Privacidade</a> e os <a href="https://renoveconsulta.com/termos-de-uso/">Termos e Condições de Uso</a>. *</span></label>
+     <p class="sub" id="err" role="alert" style="color:#9a3b2c" hidden>Preencha todos os campos marcados com * para continuar.</p>
+     <button class="btn" type="submit">Enviar dados<span class="dot" data-i="arrow"></span></button>
+    </div>
+    <div class="ok" id="ok" hidden>
+     <span class="ico" data-i="check"></span>
+     <h3>Recebemos seus dados</h3>
+     <p class="sub">Para agilizar, continue a conversa com a equipe da Renove Consulta pelo WhatsApp. Sua mensagem já vai preenchida.</p>
+     <a class="btn" id="okw" href="https://wa.me/5511993829015">Continuar no WhatsApp<span class="dot" data-i="chat"></span></a>
+    </div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="duvidas" style="padding-top:0">
+ <div class="wrap faq-grid">
+  <div class="side">
+   <span class="eyebrow">Dúvidas</span>
+   <h2 class="h2" style="margin-top:16px">Perguntas <em>frequentes</em></h2>
+   <div class="help"><b>Ainda com dúvida?</b><p>Fale com a nossa equipe pelo WhatsApp: +55 11 99382-9015.</p><a class="btn sm" href="https://wa.me/5511993829015?text=Ol%C3%A1!%20Acessei%20o%20site%20do%20Renove%20Consulta%20e%20quero%20agendar%20uma%20consulta">Conversar no WhatsApp<span class="dot" data-i="chat"></span></a></div>
+  </div>
+  <div><div id="faq"></div><button type="button" class="btn ghost" id="faqmore" aria-expanded="false">Ver todas as perguntas<span class="dot" data-i="plus"></span></button></div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-card">
+   <div class="foot-cta">
+    <h2>Sua consulta médica <span>sem sair de casa.</span></h2>
+    <a class="btn white" href="#agendar">Agendar consulta · R$ 69,90<span class="dot" data-i="arrow"></span></a>
+   </div>
+   <div class="fgrid">
+    <div class="brand"><a href="#topo"><img src="img/logo-branco.png" alt="Renove Consulta" width="381" height="116"></a><p>A Renove Consulta é uma plataforma de tecnologia voltada para facilitar o acesso à saúde com agilidade, segurança e responsabilidade. Conectamos pacientes a médicos com CRM ativo, com autonomia profissional e foco em orientação clara.</p></div>
+    <div><h4>Páginas</h4><ul><li><a href="#topo">Página inicial</a></li><li><a href="#especialidades">Especialidades</a></li><li><a href="#especialista">Nossos especialistas</a></li><li><a href="#como-funciona">Como funciona</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="https://renoveconsulta.com/termos-de-uso/">Termos de uso</a></li><li><a href="https://renoveconsulta.com/politica-de-privacidade/">Política de privacidade</a></li><li><a href="https://renoveconsulta.com/politica-de-privacidade/">LGPD</a></li></ul></div>
+    <div class="contato"><h4>Contato</h4><ul><li><a href="https://wa.me/5511993829015?text=Ol%C3%A1!%20Acessei%20o%20site%20do%20Renove%20Consulta%20e%20quero%20agendar%20uma%20consulta">WhatsApp +55 11 99382-9015</a></li><li><a href="mailto:renoveconsulta@gmail.com">renoveconsulta@gmail.com</a></li></ul></div>
+   </div>
+   <p class="aviso">A Renove Consulta é uma plataforma de tecnologia que conecta pacientes a médicos. Não vendemos medicamentos. Todo atendimento médico é realizado com autonomia profissional.</p>
+   <div class="legal"><span>Renove Medicina · CNPJ 64.650.878/0001-55 · Rua Santo Antonio, 722, APT 2004, Bela Vista, São Paulo/SP, CEP 01314-000</span><span>Dr. Luiz Carlos Júnior · CRM-SP 172383</span><span>© 2026 Renove Consulta. Todos os direitos reservados.</span></div>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const P={arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',rx:'<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>',chat:'<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',phone:'<path d="M6.6 3.8l2.6.4 1.3 3.6-1.9 1.4a11 11 0 0 0 6.2 6.2l1.4-1.9 3.6 1.3.4 2.6a2 2 0 0 1-2.1 2.3A16.5 16.5 0 0 1 4.3 5.9a2 2 0 0 1 2.3-2.1z"/>',steth:'<path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0V14"/><circle cx="19.5" cy="11.5" r="2.3"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',shield:'<path d="M12 3.5l7 2.8v5.4c0 4.4-3 7.7-7 8.8-4-1.1-7-4.4-7-8.8V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',phoneapp:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',heart:'<path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/>',star:'<path fill="currentColor" stroke="none" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+const B=["Consulta médica por WhatsApp ou voz", "Médicos ativos no CRM", "Atendimento válido em todo o Brasil", "Sem filas e sem deslocamentos", "Avaliação em até 1h", "Dados protegidos conforme a LGPD"];
+const E=[["endocrinologia","Endocrinologia","Acompanhamento clínico para metabolismo, tireoide e diabetes, com plano de cuidado e orientações práticas."],["saude-mental","Saúde mental","Avaliação para ansiedade, humor e sono, com condução responsável e indicação digital quando necessária."],["emagrecimento","Emagrecimento","Estratégia baseada em histórico e objetivos, com orientação médica e opções terapêuticas quando indicadas."],["saude-do-homem","Saúde do homem","Atenção a queixas comuns e prevenção, com abordagem discreta e direcionada, incluindo libido e ejaculação precoce."],["check-up","Check-up médico","Revisão do seu histórico e sintomas, leitura de exames e direcionamento de próximos passos para prevenção."],["saude-da-mulher","Saúde da mulher","Rotina ginecológica e queixas frequentes, como infecção urinária, candidíase, menopausa e contracepção, com encaminhamento quando necessário."],["reposicao-hormonal","Reposição hormonal","Após avaliação clínica e exames, com acompanhamento periódico e foco em segurança. Não realizamos para fins estéticos ou de performance."]];
+const S=[["Envie seus dados","Conte sua necessidade pelo formulário ou WhatsApp."],["O médico analisa","Se preciso, ele faz contato por mensagem ou ligação."],["Confirme as informações","Revise os dados e siga o atendimento pelo WhatsApp."],["Receba o resultado","Quando indicado, a indicação digital chega por WhatsApp, SMS ou e-mail."]];
+const Q=[["Resolvi minha necessidade no mesmo dia. Atendimento claro e respeitoso.","E.C.","Florianópolis, SC"],["Atendido pelo celular e consegui comprar na farmácia sem complicação.","A.P.","Rio de Janeiro, RJ"],["Gostei porque foi direto ao ponto e no horário que eu precisava.","M.S.","Vitória, ES"]];
+const stars=svg('star').repeat(5);
+const F=[["Em quanto tempo sou atendido(a)?","Em até 1 hora. Atendemos também à noite e nos fins de semana."],["Atende sábado, domingo e feriado?","Sim. Plantão 24 horas, todos os dias."],["A consulta acontece em todos os casos?","Sim, pois o médico avalia cada solicitação. Dependendo do caso, ele pode conversar por mensagem ou ligação antes do resultado."],["O atendimento é válido em todo o Brasil?","Sim, o atendimento digital é válido em todo o Brasil."],["Como funciona o atendimento e qual o valor?","O atendimento é feito pelo WhatsApp e custa R$ 69,90. Se o caso exigir, o médico fala com você por mensagem ou ligação antes de concluir."],["Onde recebo meu resultado?","Você escolhe receber pelo WhatsApp, SMS ou e-mail. O resultado é online e assinado digitalmente."],["Quais formas de pagamento?","Pague à vista por PIX ou por cartão de crédito."],["E se a solicitação não for aprovada?","O médico tem autonomia para aceitar ou recusar. Se não for aprovada, nenhum valor é cobrado."],["Meus dados ficam protegidos?","Sim. Seguimos a LGPD, usando criptografia, acesso restrito e armazenamento de prontuários pelo prazo legal mínimo."],["O atendimento é por quais canais?","WhatsApp ou ligação telefônica, conforme a necessidade clínica."],["Vocês vendem medicamentos?","Não vendemos medicamentos, apenas realizamos o atendimento online e fazemos o encaminhamento."],["Qual a validade do atendimento?","Depende do diagnóstico e da regulamentação específica. Se tiver dúvida, pergunte ao médico durante o atendimento."]];
+P.plus='<path d="M12 5v14M5 12h14"/>';P.menu='<path d="M4 7h16M4 12h16M4 17h10"/>';P.x='<path d="M6 6l12 12M18 6L6 18"/>';
+const benef=B.map(t=>`<li>${svg('check')}${t}</li>`).join('');
+document.getElementById('benef').innerHTML=benef+B.map(t=>`<li aria-hidden="true">${svg('check')}${t}</li>`).join('');
+document.getElementById('esp').innerHTML=E.map(([f,t,d],i)=>`<article class="card-esp"><div class="ph"><img src="img/${f}.jpg" alt="" loading="lazy"><span class="n">${String(i+1).padStart(2,'0')}</span></div><div class="tx"><h3>${t}</h3><p>${d}</p></div></article>`).join('')+`<article class="card-esp more"><h3>Também atendemos</h3><ul>${['Clínico geral','Nutrologia','Queda capilar'].map(t=>`<li>${svg('check')}${t}</li>`).join('')}</ul></article>`;
+document.getElementById('steps').innerHTML=S.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('dep').insertAdjacentHTML('beforeend',Q.map(([q,n,c])=>`<figure class="quote" style="margin:0"><span class="stars">${stars}</span><blockquote>“${q}”</blockquote><footer><span class="av">${n.replace(/\./g,'')}</span><span><b>${n}</b>${c}</span></footer></figure>`).join(''));
+document.getElementById('faq').innerHTML=F.map(([q,a],i)=>`<details${i?'':' open'}${i>5?' hidden':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+const fm=document.getElementById('faqmore');fm.onclick=()=>{document.querySelectorAll('#faq details[hidden]').forEach(d=>d.hidden=false);fm.hidden=true;document.querySelectorAll('#faq details')[6].querySelector('summary').focus()};
+document.querySelectorAll('[data-stars]').forEach(e=>e.innerHTML=stars);
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
+const mb=document.getElementById('menu'),dr=document.getElementById('drawer');
+const setMenu=o=>{dr.hidden=!o;mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');mb.innerHTML=svg(o?'x':'menu')};
+mb.onclick=()=>setMenu(dr.hidden);dr.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden){setMenu(false);mb.focus()}});
+const form=document.getElementById('form');
+document.getElementById('nasc').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v});
+form.addEventListener('submit',ev=>{ev.preventDefault();
+ const nome=document.getElementById('nome').value.trim(),w=document.getElementById('whats').value.trim(),n=document.getElementById('nasc').value,r=form.querySelector('input[name=rec]:checked'),l=document.getElementById('lgpd').checked;
+ const err=document.getElementById('err');
+ if(!nome||!w||!/^\d{2}\/\d{2}\/\d{4}$/.test(n)||!r||!l){err.hidden=false;return}
+ err.hidden=true;
+ const msg=`Olá! Acessei o site do Renove Consulta e quero agendar uma consulta.\nNome: ${nome}\nWhatsApp: ${w}\nNascimento: ${n}\nPrimeira consulta: ${r.value}`;
+ document.getElementById('okw').href='https://wa.me/5511993829015?text='+encodeURIComponent(msg);
+ document.getElementById('fields').hidden=true;document.getElementById('ok').hidden=false;
+});
+const g=document.getElementById('esp');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const step=dir=>{const c=g.children[0];g.scrollBy({left:dir*(c.getBoundingClientRect().width+16),behavior:rm?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+}
+
+/* anti-viúva: cola as últimas palavras de cada bloco com espaço inseparável */
+(function(){const SEL='h1,h2,h3,h4,p,li,summary,blockquote,label,.glass span,.nums span,.seals b,.ticker span,footer span,.tile span,.lead,small';
+function glue(el,max){max=max||2;const nodes=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())nodes.push(n);
+ let words=0;let seenText=false;
+ for(let i=nodes.length-1;i>=0;i--){const t=nodes[i];let d=t.data;
+  for(let j=d.length-1;j>=0;j--){const c=d[j];
+   if(/\S/.test(c)&&c!=='\u00A0'){seenText=true;continue}
+   if(!seenText)continue;
+   if(c===' '||c==='\n'||c==='\t'){words++;d=d.slice(0,j)+'\u00A0'+d.slice(j+1);t.data=d;
+     // cola 1 espaço; se a última palavra for curta (<=4), cola mais um
+     const tail=el.textContent.trim().split(/\s+/).pop();
+     if(words>=max||tail.replace(/[^\wÀ-ú]/g,'').length>6&&words>=1){return}
+     seenText=false;}
+   else if(c==='\u00A0'){seenText=false}
+  }}}
+function run(){document.querySelectorAll(SEL).forEach(el=>{if(el.closest('.ticker'))return;if(el.dataset.nw||(el.textContent||'').trim().split(/\s+/).length<3)return;el.dataset.nw=1;const snap=[];{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())snap.push([n,n.data])}glue(el);const ov=()=>el.offsetWidth&&el.scrollWidth>el.clientWidth+1;if(ov()){snap.forEach(([n,d])=>n.data=d);glue(el,1);if(ov())snap.forEach(([n,d])=>n.data=d)}})}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+window.addEventListener('load',run,{once:true});})();
+</script>
