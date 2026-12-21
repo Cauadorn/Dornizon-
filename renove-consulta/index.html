@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800;900&display=swap">
 <style>
 :root{color-scheme:light;--sage-500:#2CC6CC;--sage-600:#14A3AA;--sage-700:#0E7C83;--sage-800:#0A6268;--mint-100:#D9F3F4;--mint-50:#EEF9FA;--offwhite:#F8FCFC;--surface:#fff;--ink:#1F2D3D;--muted:#4A5A6C;--line:#CDE5E8;
 --r-lg:32px;--r-md:24px;--r-sm:16px;
@@ -283,8 +283,7 @@ h1,h2,h3,summary,.pill{text-wrap:balance}p,li,blockquote,span,b{text-wrap:pretty
 
 /* --- Renove Consulta: desenho proprio --- */
 :root{--r-lg:44px;--r-md:30px;--r-sm:20px}
-body{font-family:"Nunito Sans",Roboto,Arial,sans-serif}
-h1,h2,h3,h4,.h2,.btn,.eyebrow,.pill,.nav .links a,.tile .val,.tile .num,.score .val,.nums b,.step::before{font-family:Nunito,Roboto,Arial,sans-serif}
+@media(min-width:960px){.hero-card{grid-template-columns:.92fr 1.08fr}.hero-card .visual{order:-1}.visual .cruz{right:auto;left:-2%}.glass{left:auto;right:-36px}}
 .hero-card{background:linear-gradient(160deg,#fff 0%,var(--mint-50) 42%,var(--mint-100) 100%)}
 .hero h1{letter-spacing:-.035em}
 .visual .photo{border-radius:999px 999px var(--r-md) var(--r-md)}
