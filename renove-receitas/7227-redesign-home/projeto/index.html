@@ -1,0 +1,470 @@
+<title>Renove Receitas home</title>
+<meta name="claude:search" content="Proposta de redesign da página inicial de um serviço de telemedicina para consulta online e renovação de receitas. Site institucional completo com cabeçalho, hero com cruz 3D verde-sálvia, especialidades médicas, passo a passo, médico responsável, depoimentos, formulário de agendamento, perguntas frequentes e rodapé. Visual limpo em branco e menta com títulos verdes e botões em pílula; parece uma landing page de saúde digital.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--sage-500:#7DA476;--sage-600:#6A9662;--sage-700:#557F4F;--sage-800:#46703F;--mint-100:#E2ECDE;--mint-50:#F1F6EF;--offwhite:#FAFCF9;--surface:#fff;--ink:#2E3B2C;--muted:#4A5A47;--line:#D5E2D0;--shadow:0 1px 2px rgba(46,59,44,.06),0 16px 40px -18px rgba(46,59,44,.22);--cta-shadow:0 10px 24px -10px rgba(85,127,79,.55);--gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--offwhite);color:var(--ink);font:400 16px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;color:var(--sage-700);letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,8vw,112px);padding-left:var(--gut);padding-right:var(--gutr)}
+.h-sec{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:700}
+.lead{font-size:clamp(16px,1.4vw,18px);color:var(--muted);max-width:62ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--mint-100);color:var(--sage-700);font-weight:700;font-size:14px;line-height:1.2}
+.kicker img{width:20px;height:20px}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(32px,4vw,56px)}
+.sec-head.center{justify-items:center;text-align:center}
+.sec-head.center .lead{margin-inline:auto}
+/* botão */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:6px 6px 6px 26px;border-radius:999px;background:var(--sage-700);color:#fff;font:700 16px/1.2 Roboto,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:var(--cta-shadow);transition:background .2s}
+.btn:hover{background:var(--sage-800)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sage-500);outline-offset:3px}
+.btn .dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--sage-700);flex:none;transition:transform .2s}
+.btn:hover .dot{transform:translateX(3px)}
+.btn svg{width:18px;height:18px}
+.btn.light{background:#fff;color:var(--sage-700);box-shadow:none;border:1.5px solid var(--line)}
+.btn.light .dot{background:var(--mint-100)}
+.btn.light:hover{background:var(--mint-50)}
+.btn.sm{min-height:44px;padding:4px 4px 4px 18px;font-size:15px;gap:10px}
+.btn.sm .dot{width:36px;height:36px}
+.ico{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:16px;background:var(--mint-100);color:var(--sage-700)}
+.ico svg{width:24px;height:24px}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(250,252,249,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(213,226,208,.7);padding-left:var(--gut);padding-right:var(--gutr)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--offwhite);z-index:21}
+.nav{display:flex;align-items:center;gap:32px;height:76px}
+.nav .logo img{height:40px;width:auto}
+.nav ul{display:flex;gap:28px;margin:0 0 0 auto;padding:0;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink)}
+.nav ul a:hover{color:var(--sage-700)}
+/* hero */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--mint-50) 55%,var(--mint-100) 100%);padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.025em;margin:20px 0 20px}
+.hero h1 span{font-weight:300}
+.hero .lead{font-size:clamp(17px,1.6vw,20px)}
+.hero .lead b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:36px}
+.selo{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:#fff;box-shadow:var(--shadow)}
+.selo img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.selo b{display:block;font-size:14px;line-height:1.2}
+.selo span{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
+.rating{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.stars{display:flex;gap:2px;color:var(--sage-500)}
+.stars svg{width:16px;height:16px}
+.rating b{color:var(--ink);font-size:16px}
+.visual{position:relative;aspect-ratio:1/1.02;max-width:560px;width:100%;justify-self:end}
+.visual .photo{position:absolute;inset:0 0 0 14%;border-radius:40px;overflow:hidden;background:var(--mint-100);box-shadow:var(--shadow)}
+.visual .photo img{width:100%;height:100%;object-fit:cover;object-position:40% 20%}
+.visual .cruz{position:absolute;left:-6%;bottom:-8%;width:46%;filter:drop-shadow(0 28px 30px rgba(70,112,63,.32))}
+.float{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:var(--shadow);font-size:14px;line-height:1.3}
+.float b{display:block;font-size:15px;color:var(--ink)}
+.float span{color:var(--muted)}
+.float .ico{width:40px;height:40px;border-radius:12px}
+.float .ico svg{width:20px;height:20px}
+.f1{top:8%;right:-4%}
+.f2{bottom:14%;right:6%}
+/* benefícios */
+.benef{padding-block:28px;padding-left:var(--gut);padding-right:var(--gutr);background:#fff;border-block:1px solid var(--line)}
+.benef ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin:0 auto;padding:0;list-style:none;max-width:1240px}
+.benef li{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.chk{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mint-100);color:var(--sage-700);flex:none}
+.chk svg{width:14px;height:14px}
+/* especialidades */
+.grid-esp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.esp{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.esp img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.esp div{padding:20px 22px 24px}
+.esp h3{font-size:20px;line-height:1.25;margin-bottom:8px}
+.esp p{font-size:15px;line-height:1.55;color:var(--muted)}
+.esp.more{background:var(--sage-700);color:#fff;justify-content:space-between;padding:28px;position:relative;overflow:hidden}
+.esp.more h3{color:#fff;font-size:24px;line-height:1.2}
+.esp.more p{color:rgba(255,255,255,.88)}
+.esp.more ul{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px;padding:0;list-style:none}
+.esp.more li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:500}
+.esp.more .btn{align-self:flex-start;background:#fff;color:var(--sage-700);box-shadow:none}
+.esp.more .btn .dot{background:var(--mint-100)}
+.esp.more .wm{position:absolute;right:-40px;top:-40px;width:180px;opacity:.12}
+/* tratamento */
+.trat{background:#fff}
+.trat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.trat .pic{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:5/4;background:var(--mint-100)}
+.trat .pic img{width:100%;height:100%;object-fit:cover}
+.trat .pic .tag{position:absolute;left:20px;bottom:20px;right:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.94);font-weight:700;font-size:14px;color:var(--sage-700)}
+.tag svg{width:18px;height:18px}
+.list{display:grid;gap:22px;margin:32px 0 36px;padding:0;list-style:none}
+.list li{display:flex;gap:16px;align-items:flex-start}
+.list b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.list p{color:var(--muted)}
+/* diferenciais */
+.dif .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
+.dif .sec-head{position:sticky;top:110px}
+.grid-dif{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dcard{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line)}
+.dcard p{font-size:15px;color:var(--muted);line-height:1.5}
+.dcard b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.dcard.wide{grid-column:1/-1;background:var(--mint-100);border-color:transparent}
+/* como funciona */
+.como{background:linear-gradient(180deg,var(--mint-50),var(--mint-100))}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s;position:relative}
+.step{display:grid;align-content:start;gap:12px;padding:28px 24px;border-radius:24px;background:#fff;box-shadow:var(--shadow)}
+.step .n{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--sage-500);color:#142012;font-weight:800;font-size:20px}
+.step h3{font-size:19px;line-height:1.3;margin-top:6px}
+.step p{color:var(--muted);font-size:15px}
+.canais{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.canal{display:flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.canal b{display:block;color:var(--ink)}
+.canal span{font-size:14px;color:var(--muted)}
+/* médico */
+.med .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.med .pic{position:relative;aspect-ratio:4/5;max-width:480px;width:100%}
+.med .pic .doc{position:absolute;inset:0 0 0 0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:40px;box-shadow:var(--shadow)}
+.med .pic .cruz{position:absolute;right:-10%;bottom:-6%;width:40%;filter:drop-shadow(0 24px 26px rgba(70,112,63,.32))}
+.med .crm{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--mint-100);color:var(--sage-700);font-weight:700;font-size:14px}
+.med h2{font-size:clamp(34px,4vw,52px);line-height:1.05;font-weight:800;margin-top:20px}
+.med .lead{margin:20px 0 32px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 36px;padding:24px 0;border-block:1px solid var(--line)}
+.nums b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.1;color:var(--sage-700);font-weight:800;margin-bottom:6px}
+.nums span{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+/* depoimentos */
+.dep{background:#fff}
+.grid-dep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.quote{display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:24px;background:var(--offwhite);border:1px solid var(--line)}
+.quote q{font-size:18px;line-height:1.5;color:var(--ink);quotes:"“" "”"}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.who i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sage-500);color:#142012;font-style:normal;font-weight:800;font-size:14px}
+.who b{display:block;font-size:15px}
+.who span{font-size:13px;color:var(--muted)}
+.dep .foot{display:flex;justify-content:center;margin-top:36px}
+/* formulário */
+.agenda{background:var(--sage-700);color:#fff;position:relative;overflow:hidden}
+.agenda .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;position:relative}
+.agenda h2{color:#fff;font-size:clamp(32px,4vw,50px);line-height:1.06;font-weight:800}
+.agenda .lead{color:rgba(255,255,255,.9);margin:18px 0 32px}
+.agenda .bg{position:absolute;left:-180px;bottom:-200px;width:560px;opacity:.12;pointer-events:none}
+.seals{display:grid;gap:14px;padding:0;margin:0;list-style:none}
+.seals li{display:flex;align-items:center;gap:14px}
+.seals .ico{background:rgba(255,255,255,.14);color:#fff}
+.seals b{display:block}
+.seals span{font-size:14px;color:rgba(255,255,255,.85)}
+form{display:grid;gap:16px;padding:clamp(24px,3vw,40px);border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 30px 60px -30px rgba(20,32,18,.5)}
+form h3{font-size:22px}
+form .sub{font-size:14px;color:var(--muted);margin-top:-8px}
+label.f{display:grid;gap:6px;font-weight:500;font-size:14px}
+input[type=text],input[type=tel],input[type=date]{width:100%;height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;font:400 16px Roboto,Arial,sans-serif;color:var(--ink);background:var(--offwhite)}
+input:focus{border-color:var(--sage-600);outline:none;box-shadow:0 0 0 4px var(--mint-100)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:500;font-size:14px;margin-bottom:8px;padding:0}
+.radios{display:flex;gap:10px}
+.radios label{flex:1;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-weight:500}
+.radios input{accent-color:var(--sage-700);width:18px;height:18px}
+.radios label:has(input:checked){border-color:var(--sage-700);background:var(--mint-50)}
+.lgpd{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--muted)}
+.lgpd input{accent-color:var(--sage-700);width:18px;height:18px;margin-top:2px;flex:none}
+.lgpd a{color:var(--sage-700);font-weight:500}
+form .btn{width:100%;justify-content:space-between}
+.ok{display:grid;gap:14px;text-align:left}
+.ok h3{font-size:24px}
+.ok p{color:var(--muted)}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,5vw,80px);align-items:start}
+.faq .sec-head{position:sticky;top:110px}
+.faq .help{margin-top:8px;padding:24px;border-radius:24px;background:var(--mint-100);display:grid;gap:12px;justify-items:start}
+.faq .help b{color:var(--sage-700);font-size:18px}
+.faq .help p{color:var(--muted);font-size:15px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;font-weight:700;font-size:17px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--mint-100);color:var(--sage-700);font-weight:400;font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 48px 22px 0;color:var(--muted)}
+/* rodapé */
+footer{background:var(--sage-700);color:#fff;padding-top:clamp(56px,6vw,80px);padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));padding-left:var(--gut);padding-right:var(--gutr)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.fgrid .logo img{height:52px;width:auto;margin-bottom:20px}
+.fgrid p{color:rgba(255,255,255,.88);font-size:15px;max-width:40ch}
+.fgrid h4{margin:0 0 14px;font-size:15px}
+.fgrid ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.fgrid ul a{color:rgba(255,255,255,.88);text-decoration:none;font-size:15px}
+.fgrid ul a:hover{color:#fff;text-decoration:underline}
+.aviso{margin-top:48px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.55}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:rgba(255,255,255,.85)}
+/* barra fixa mobile */
+.mbar{display:none}
+@media (max-width:1080px){
+ .grid-esp{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nav ul{display:none}
+ .nav .btn{margin-left:auto}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+ .hero .wrap,.trat .wrap,.dif .wrap,.med .wrap,.agenda .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+ .visual{justify-self:center;max-width:460px}
+ .dif .sec-head,.faq .sec-head{position:static}
+ .grid-esp{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid-dep{grid-template-columns:minmax(0,1fr)}
+ .med .pic{max-width:420px;justify-self:center;width:88%;margin-right:6%}
+}
+@media (max-width:600px){
+ .nav{height:64px}.nav .logo img{height:34px}
+ .nav .btn{display:none}
+ .visual{aspect-ratio:1/1.05}
+ .f1{right:0;top:4%}.f2{right:2%;bottom:8%}
+ .float{padding:10px 14px 10px 10px;font-size:13px}
+ .grid-esp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*var(--gut)) calc(-1*var(--gutr));padding:4px var(--gutr) 24px var(--gut);scroll-padding-inline:var(--gut)}
+ .grid-esp>*{flex:0 0 78%;scroll-snap-align:start}
+ .grid-dif,.steps{grid-template-columns:minmax(0,1fr)}
+ .dcard.wide{grid-column:auto}
+ .nums{grid-template-columns:minmax(0,1fr);gap:14px}
+ .nums>div{display:flex;align-items:baseline;gap:12px}
+ .nums b{margin:0;min-width:5.4em}
+ .benef ul{justify-content:flex-start;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ details p{padding-right:0}
+ .ctas .btn{width:100%;justify-content:space-between}
+ .mbar{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .mbar .btn{width:100%;justify-content:space-between}
+ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+.esp-nav{display:none}
+@media (max-width:600px){.esp-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:-8px}.esp-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--sage-700);display:grid;place-items:center;cursor:pointer}.esp-nav svg{width:18px;height:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn .dot,summary::after{transition:none}}
+</style>
+
+<header>
+ <nav class="nav wrap" aria-label="Principal">
+  <a class="logo" href="#topo" aria-label="Renove Receitas, início"><img src="img/logo-renove-verde.png" alt="Renove Receitas" width="512" height="226"></a>
+  <ul>
+   <li><a href="#especialidades">Especialidades</a></li>
+   <li><a href="#como-funciona">Como funciona</a></li>
+   <li><a href="#especialista">Médico responsável</a></li>
+   <li><a href="#duvidas">Dúvidas</a></li>
+  </ul>
+  <a class="btn sm" href="https://tintim.link/whatsapp/4164f05f-8c65-474c-ac23-c77c15112088/fd49a8a8-56af-4550-96d1-9f0bb7a998a5">Renove já<span class="dot" data-i="arrow"></span></a>
+ </nav>
+</header>
+
+<main id="topo">
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <span class="kicker"><img src="img/simbolo-sage.png" alt="">Telemedicina prática e segura</span>
+   <h1>Consulta online e renovação de receitas <span>sem filas e sem deslocamentos</span></h1>
+   <p class="lead">Atendimento rápido, <b>a partir de R$ 69,90</b>. Fale com o médico, receba orientação e a prescrição digital no seu celular.</p>
+   <div class="ctas">
+    <a class="btn" href="#form">Agendar consulta<span class="dot" data-i="arrow"></span></a>
+    <a class="btn light" href="https://wa.me/5511993829015?text=Ol%C3%A1!%20Acessei%20o%20site%20do%20Renove%20Receitas%20e%20quero%20agendar%20uma%20consulta">Falar no WhatsApp<span class="dot" data-i="chat"></span></a>
+   </div>
+   <div class="trust">
+    <span class="selo"><img src="img/dr-luiz-junior-retrato.jpg" alt=""><span><b>Dr. Luiz Júnior</b><span>Responsável técnico · CRM-SP 172383</span></span></span>
+    <span class="rating"><span class="stars" data-stars></span><b>4.9</b>/5.0 no Google</span>
+   </div>
+  </div>
+  <div class="visual">
+   <div class="photo"><img src="img/medica.jpg" alt="Médica sorrindo com um tablet, pronta para a consulta online"></div>
+   <img class="cruz" src="img/cruz-3d-sage.png" alt="">
+   <div class="float f1"><span class="ico" data-i="clock"></span><span><b>Avaliação em até 1h</b><span>inclusive à noite</span></span></div>
+   <div class="float f2"><span class="ico" data-i="rx"></span><span><b>Receita digital</b><span>válida em todo o Brasil</span></span></div>
+  </div>
+ </div>
+</section>
+
+<div class="benef">
+ <ul id="benef"></ul>
+</div>
+
+<section class="band" id="especialidades">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 class="h-sec">Consultas, prescrição e orientação médica em um só lugar</h2>
+   <p class="lead">Com a telemedicina, você fala com o médico, recebe orientação clínica e prescrição eletrônica quando indicada. Tudo online, sem filas e direto no seu celular.</p>
+  </div>
+  <div class="esp-nav"><button type="button" id="prev" aria-label="Anterior"><span data-i="left"></span></button><button type="button" id="next" aria-label="Próxima"><span data-i="arrow"></span></button></div>
+  <div class="grid-esp" id="esp"></div>
+ </div>
+</section>
+
+<section class="trat band">
+ <div class="wrap">
+  <div class="pic">
+   <img src="img/paciente-smartphone.jpg" alt="Homem sorrindo enquanto conversa com o médico pelo celular, no sofá de casa">
+   <div class="tag"><span><span data-i="phone"></span>Telefone</span><span><span data-i="chat"></span>WhatsApp</span></div>
+  </div>
+  <div>
+   <h2 class="h-sec">Receba um tratamento elaborado só para você</h2>
+   <ul class="list">
+    <li><span class="ico" data-i="steth"></span><div><b>Cuidado sob medida.</b><p>O médico analisa seu histórico e indica a melhor conduta.</p></div></li>
+    <li><span class="ico" data-i="check"></span><div><b>Orientações objetivas.</b><p>Você sai sabendo o que fazer e quando retornar.</p></div></li>
+    <li><span class="ico" data-i="rx"></span><div><b>Zero complicação.</b><p>Prescrição digital enviada no seu WhatsApp, SMS ou e-mail.</p></div></li>
+   </ul>
+   <a class="btn" href="#form">Começar tratamento<span class="dot" data-i="arrow"></span></a>
+  </div>
+ </div>
+</section>
+
+<section class="dif band">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 class="h-sec">A solução online para saúde mais completa do Brasil</h2>
+   <p class="lead">Atendimento médico de verdade, com a praticidade de resolver tudo pelo celular.</p>
+   <div><a class="btn" href="#form">Agendar consulta<span class="dot" data-i="arrow"></span></a></div>
+  </div>
+  <div class="grid-dif" id="dif"></div>
+ </div>
+</section>
+
+<section class="como band" id="como-funciona">
+ <div class="wrap">
+  <div class="sec-head center">
+   <span class="kicker">Como funciona</span>
+   <h2 class="h-sec">Deixe a sala de espera no passado e faça tudo online</h2>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="canais">
+   <div class="canal"><span class="ico" data-i="phone"></span><span><b>Telefone</b><span>Atendimento por ligação quando for mais conveniente.</span></span></div>
+   <div class="canal"><span class="ico" data-i="chat"></span><span><b>Mensagem</b><span>Continue pelo WhatsApp com acompanhamento quando indicado.</span></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="med band" id="especialista">
+ <div class="wrap">
+  <div class="pic">
+   <img class="doc" src="img/dr-luiz-junior-terno-recorte.png" alt="Dr. Luiz Júnior, responsável técnico da Renove">
+   <img class="cruz" src="img/cruz-3d-sage.png" alt="">
+  </div>
+  <div>
+   <span class="kicker">Responsável técnico</span>
+   <h2>Dr. Luiz Júnior</h2>
+   <span class="crm">CRM-SP 172383</span>
+   <p class="lead">Médico com +4 mil atendimentos em telemedicina e prática ambulatorial em São Paulo. Foco em cuidado responsável, orientação clara e continuidade do tratamento.</p>
+   <div class="nums">
+    <div><b>+2 mil</b><span>pacientes atendidos por mês</span></div>
+    <div><b>Até 1 hora</b><span>após a consulta, você recebe sua receita</span></div>
+    <div><b>Humanizada</b><span>avaliação feita por médico, sem automações</span></div>
+   </div>
+   <a class="btn" href="#form">Agendar consulta<span class="dot" data-i="arrow"></span></a>
+  </div>
+ </div>
+</section>
+
+<section class="dep band">
+ <div class="wrap">
+  <div class="sec-head center">
+   <span class="rating"><span class="stars" data-stars></span><b>4.9</b>/5.0</span>
+   <h2 class="h-sec">+ de 2000 pacientes atendidos online mensalmente</h2>
+   <p class="lead">Veja o que nossos pacientes dizem sobre o atendimento</p>
+  </div>
+  <div class="grid-dep" id="dep"></div>
+  <div class="foot"><a class="btn light" href="https://g.page/r/CfbzSz7Nbb11EAI/review">Veja mais depoimentos<span class="dot" data-i="arrow"></span></a></div>
+ </div>
+</section>
+
+<section class="agenda band" id="agendar">
+ <img class="bg" src="img/simbolo-sage.png" alt="">
+ <div class="wrap">
+  <div>
+   <h2>Comece sua consulta agora</h2>
+   <p class="lead">Preencha seus dados e siga pelo WhatsApp. Avaliação em até 1 hora, todos os dias.</p>
+   <ul class="seals">
+    <li><span class="ico" data-i="lock"></span><span><b>Segurança e privacidade LGPD</b><span>Selo de proteção de dados</span></span></li>
+    <li><span class="ico" data-i="rx"></span><span><b>Prescrição eletrônica válida em todo o Brasil</b><span>Certificação médica</span></span></li>
+    <li><span class="ico" data-i="steth"></span><span><b>Qualidade clínica em telemedicina</b><span>Tecnologia e inovação</span></span></li>
+   </ul>
+  </div>
+  <form id="form" novalidate>
+   <div id="fields" style="display:grid;gap:16px">
+    <h3>Agende sua consulta</h3>
+    <p class="sub">Leva menos de 1 minuto.</p>
+    <label class="f" for="nome">Nome completo *<input id="nome" type="text" autocomplete="name" placeholder="Nome completo" required></label>
+    <label class="f" for="whats">WhatsApp *<input id="whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="WhatsApp (com DDD)" required></label>
+    <label class="f" for="nasc">Data de nascimento *<input id="nasc" type="date" required></label>
+    <fieldset><legend>Tem sua receita anterior? *</legend><div class="radios"><label><input type="radio" name="rec" id="rec-s" value="Sim" required>Sim</label><label><input type="radio" name="rec" id="rec-n" value="Não">Não</label></div></fieldset>
+    <label class="lgpd" for="lgpd"><input id="lgpd" type="checkbox" required><span>Autorizo o uso dos meus dados pessoais e de saúde para avaliação médica e emissão de prescrição (LGPD) e concordo com a <a href="https://renovereceitas.com/politica-de-privacidade/">Política de Privacidade</a> e os <a href="https://renovereceitas.com/termos-e-condicoes-de-uso/">Termos e Condições de Uso</a>. *</span></label>
+    <p class="sub" id="err" role="alert" style="color:#9a3b2c;margin:0" hidden>Preencha todos os campos marcados com * para continuar.</p>
+    <button class="btn" type="submit">Enviar<span class="dot" data-i="arrow"></span></button>
+   </div>
+   <div class="ok" id="ok" hidden>
+    <span class="ico" data-i="check"></span>
+    <h3>Recebemos seus dados</h3>
+    <p>Para agilizar, continue a conversa com a equipe da Renove pelo WhatsApp. Sua mensagem já vai preenchida.</p>
+    <a class="btn" id="okw" href="https://wa.me/5511993829015">Continuar no WhatsApp<span class="dot" data-i="chat"></span></a>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="faq band" id="duvidas">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2 class="h-sec">Perguntas frequentes</h2>
+   <div class="help"><b>Ainda com dúvida?</b><p>Fale com a nossa equipe pelo WhatsApp: +55 11 99382-9015.</p><a class="btn sm light" href="https://wa.me/5511993829015?text=Ol%C3%A1!%20Acessei%20o%20site%20do%20Renove%20Receitas%20e%20quero%20agendar%20uma%20consulta">Conversar no WhatsApp<span class="dot" data-i="chat"></span></a></div>
+  </div>
+  <div id="faq"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="#topo"><img src="img/logo-renove-branco.png" alt="Renove Receitas" width="512" height="226"></a><p>A Renove é uma plataforma de tecnologia dedicada ao acesso à saúde de forma ágil, segura e responsável. Conectamos pacientes a profissionais certificados, garantindo ética médica e conveniência.</p></div>
+   <div><h4>Páginas</h4><ul><li><a href="#topo">Página inicial</a></li><li><a href="#especialidades">Especialidades</a></li><li><a href="#especialista">Nossos especialistas</a></li><li><a href="#como-funciona">Como funciona</a></li></ul></div>
+   <div><h4>Legal</h4><ul><li><a href="https://renovereceitas.com/termos-e-condicoes-de-uso/">Termos de uso</a></li><li><a href="https://renovereceitas.com/politica-de-privacidade/">Política de privacidade</a></li><li><a href="https://renovereceitas.com/politica-de-privacidade/">LGPD</a></li></ul></div>
+   <div><h4>Contato</h4><ul><li><a href="https://wa.me/5511993829015?text=Ol%C3%A1!%20Acessei%20o%20site%20do%20Renove%20Receitas%20e%20quero%20agendar%20uma%20consulta">WhatsApp +55 11 99382-9015</a></li><li><a href="https://www.instagram.com/renovereceitas/">Instagram @renovereceitas</a></li><li><a href="mailto:renovereceitas@gmail.com">renovereceitas@gmail.com</a></li></ul></div>
+  </div>
+  <p class="aviso">A Renove Receitas é uma plataforma de tecnologia que conecta pacientes a médicos. Não vendemos medicamentos. Todo atendimento médico é realizado com autonomia profissional.</p>
+  <div class="legal"><span>Renove Medicina · CNPJ 64.650.878/0001-55 · Rua Santo Antonio, 722, APT 2004, Bela Vista, São Paulo/SP, CEP 01314-000</span><span>Dr. Luiz Carlos Júnior · CRM-SP 172383</span><span>© 2026 Renove. Todos os direitos reservados.</span></div>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn" href="#form">Agendar consulta · R$ 69,90<span class="dot" data-i="arrow"></span></a></div>
+
+<script>
+{
+const P={arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',rx:'<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>',chat:'<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',phone:'<path d="M6.6 3.8l2.6.4 1.3 3.6-1.9 1.4a11 11 0 0 0 6.2 6.2l1.4-1.9 3.6 1.3.4 2.6a2 2 0 0 1-2.1 2.3A16.5 16.5 0 0 1 4.3 5.9a2 2 0 0 1 2.3-2.1z"/>',steth:'<path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0V14"/><circle cx="19.5" cy="11.5" r="2.3"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',shield:'<path d="M12 3.5l7 2.8v5.4c0 4.4-3 7.7-7 8.8-4-1.1-7-4.4-7-8.8V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',phoneapp:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',heart:'<path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/>',star:'<path fill="currentColor" stroke="none" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+const B=["Consulta médica por WhatsApp ou voz","Médicos ativos no CRM","Receitas válidas em todo o Brasil","Sem filas e sem deslocamentos","Avaliação em até 1h","Dados protegidos conforme a LGPD"];
+document.getElementById('benef').innerHTML=B.map(t=>`<li><span class="chk">${svg('check')}</span>${t}</li>`).join('');
+const E=[["endocrinologia","Endocrinologia","Avaliação de diabetes, tireoide e metabolismo com orientação clínica e plano de cuidado."],["saude-mental","Saúde mental","Acompanhamento de ansiedade, depressão e insônia com avaliação clínica e prescrição digital quando necessária."],["emagrecimento","Emagrecimento","Avaliação clínica, metas realistas e indicação das melhores terapias disponíveis e eficazes."],["saude-do-homem","Saúde do homem","Cuidados clínicos gerais, queixas urológicas comuns e prevenção. Ejaculação precoce e baixa libido."],["check-up","Check-up médico","Revisão do histórico, sintomas e exames para prevenção e rastreio."],["saude-da-mulher","Saúde da mulher","Atenção à contracepção, menopausa, candidíase, infecção urinária e rotinas de prevenção. Exames ginecológicos."],["reposicao-hormonal","Reposição hormonal","Indicação após avaliação clínica e exames, com acompanhamento periódico. Não realizamos para fins estéticos ou de performance."]];
+document.getElementById('esp').innerHTML=E.map(([f,t,d])=>`<article class="esp"><img src="img/${f}.jpg" alt="" loading="lazy"><div><h3>${t}</h3><p>${d}</p></div></article>`).join('')+`<article class="esp more"><img class="wm" src="img/simbolo-sage.png" alt=""><div style="padding:0"><h3>Também atendemos</h3><ul><li>Clínico geral</li><li>Nutrologia</li><li>Queda capilar</li></ul></div><a class="btn sm" href="#form">Agendar consulta<span class="dot">${svg('arrow')}</span></a></article>`;
+const D=[["clock","Atendimento em até 1h,","inclusive à noite e fins de semana."],["rx","Prescrição eletrônica","aceita em farmácias em todo o Brasil."],["shield","Seus dados protegidos.","Privacidade conforme a LGPD."],["heart","Experiência em consultas online.","Fluxo simples e humanizado."],["phoneapp","Passo a passo direto no celular.","Sem filas e sem deslocamentos."],["users","Milhares de pacientes","já atendidos online."],["card","Pagamento seguro à vista","por PIX ou por cartão de crédito."]];
+document.getElementById('dif').innerHTML=D.map(([i,b,t],n)=>`<div class="dcard${n==6?' wide':''}"><span class="ico">${svg(i)}</span><div><b>${b}</b><p>${t}</p></div></div>`).join('');
+const S=[["Envie seus dados","Descreva sua necessidade pelo formulário ou WhatsApp."],["O médico avalia","Ele analisa seu caso e pode falar por mensagens ou voz."],["Confirme as informações","Revise os dados e prossiga pelo WhatsApp."],["Receba a prescrição","Prescrição digital no WhatsApp, SMS ou e-mail."]];
+document.getElementById('steps').innerHTML=S.map(([t,d],i)=>`<div class="step"><span class="n">${i+1}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+const Q=[["Consegui renovar minha receita em até 1 hora. Atendimento atencioso.","V.C.","São Paulo, SP"],["Resolvi sem sair de casa. A prescrição chegou no celular.","M.F.","Rio de Janeiro, RJ"],["Consulta objetiva e rápida. Fui atendida à noite no meu horário.","E.S.","Belo Horizonte, MG"]];
+const stars=svg('star').repeat(5);
+document.querySelectorAll('[data-stars]').forEach(e=>e.innerHTML=stars);
+document.getElementById('dep').innerHTML=Q.map(([q,n,c])=>`<figure class="quote" style="margin:0"><span class="stars">${stars}</span><q>${q}</q><figcaption class="who"><i>${n.replace(/\./g,'')}</i><span><b>${n}</b><span>${c}</span></span></figcaption></figure>`).join('');
+const F=[["Em quanto tempo serei atendido?","Em até 1 hora. Atendemos também à noite e nos fins de semana."],["Funciona aos sábados, domingos e feriados?","Sim. Plantão 24 horas, todos os dias."],["Preciso ter a receita anterior para renovar?","Ajuda na análise, mas não é obrigatório. Se não tiver, informe medicamentos, dosagens e o motivo do uso."],["A consulta é obrigatória em todos os casos?","Sim, pois o médico avalia cada solicitação. Dependendo do caso, pode conversar por mensagem ou ligação antes de emitir a receita."],["A receita digital tem validade nacional?","Sim. A prescrição eletrônica assinada é válida em farmácias de todo o Brasil."],["Como funciona a renovação de receitas?","O atendimento é feito pelo WhatsApp e custa R$ 69,90. Se o caso exigir, o médico fala com você por mensagem ou ligação antes de concluir."],["Como receberei a prescrição?","Você escolhe receber pelo WhatsApp, SMS ou e-mail. A prescrição é eletrônica e assinada digitalmente."],["Como utilizo minha prescrição digital?","Apresente no celular. A receita digital é aceita em farmácias de todo o Brasil, sem precisar imprimir."],["Quais métodos de pagamento são aceitos?","Pague à vista por PIX ou por cartão de crédito."],["Quais tipos de receita não podem ser renovadas?","Receitas que exigem receituário azul ou amarelo, que hoje são físicas, começarão a ser emitidas via digital. A expectativa, baseada no Ministério da Saúde, é que essa mudança ocorra gradualmente. Consulte a disponibilidade da receita digital com o médico atendente."],["E se minha renovação não for aprovada?","O médico tem autonomia para aceitar ou recusar. Se não for aprovada, nenhum valor é cobrado."],["Meus dados são protegidos?","Sim. Seguimos a LGPD, usando criptografia, acesso restrito e armazenamento de prontuários pelo prazo legal mínimo."],["Quais canais posso usar para o atendimento?","WhatsApp ou ligação telefônica, conforme a necessidade clínica."],["O serviço vende medicamentos?","Não. Prestamos atendimento médico e emitimos prescrição quando indicada. A compra do medicamento é feita diretamente na farmácia."],["Qual é o tempo de validade da receita?","Depende do medicamento e da regulamentação específica. Se tiver dúvida, pergunte ao médico durante o atendimento."],["Como devo enviar minha receita antiga ou documentos?","Pelo formulário do site ou pelo WhatsApp. Envie fotos nítidas ou PDF legível para agilizar a análise."]];
+document.getElementById('faq').innerHTML=F.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
+const form=document.getElementById('form');
+form.addEventListener('submit',ev=>{ev.preventDefault();
+ const nome=document.getElementById('nome').value.trim(),w=document.getElementById('whats').value.trim(),n=document.getElementById('nasc').value,r=form.querySelector('input[name=rec]:checked'),l=document.getElementById('lgpd').checked;
+ const err=document.getElementById('err');
+ if(!nome||!w||!n||!r||!l){err.hidden=false;return}
+ err.hidden=true;
+ const [y,m,d]=n.split('-');
+ const msg=`Olá! Acessei o site do Renove Receitas e quero agendar uma consulta.\nNome: ${nome}\nWhatsApp: ${w}\nNascimento: ${d}/${m}/${y}\nTenho a receita anterior: ${r.value}`;
+ document.getElementById('okw').href='https://wa.me/5511993829015?text='+encodeURIComponent(msg);
+ document.getElementById('fields').hidden=true;document.getElementById('ok').hidden=false;
+});
+const g=document.getElementById('esp');
+const step=dir=>{const c=g.children[0];g.scrollBy({left:dir*(c.getBoundingClientRect().width+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
