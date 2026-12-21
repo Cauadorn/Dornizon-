@@ -11,6 +11,7 @@
   - Conteúdos de publicações [IDEX] `1a24fRMhSA1qQNRagTA8CbXOnOL96Qo2e` → 2026 [IDEX] `1cXwvBnzyExKPcW-jCCqprUS-VoH6Eiiu`
     - 10 - Outubro `1Kel5WGvqLLFm3f-i8nQCzTKp866Zt0ko`
     - 11 - Novembro `1hfEJf1Bt1tYz7J6wKY_8xAwsgViWORFP`
+    - 12 - Dezembro `1v0uWT6e8F5MrK1CwXzGG90dzpmNAh_3_`
     - (meses novos: criar dentro de 2026 [IDEX] no padrão `MM - Mês`)
 
 ## Identidade (do manual)
@@ -21,6 +22,12 @@
 - **Tom**: B2B, para parceiros/correspondentes. Institucional, moderno, direto. Assinatura de legenda: "IDEX. Crédito simples, inteligente e estratégico."
 
 ## Referências recentes (atualizar a cada arte nova)
+
+- #7476 PDF - Regulamento atualizado - Campanha Punta Cana (apresentação 16:9, 7 lâminas, 1920x1080) · pasta `1kxR2Q_-U9CXGJkQFhHePf8U8Y5apegIQ` · projeto `idex/7476-regulamento-punta-cana/`
+  - Campanha "IDEX te leva Punta Cana": período agora **01/09/2026 a 30/06/2027**, 14 vagas (1 superintendente, 3 gerentes regionais, 5 comerciais, 5 parceiros), meta mínima R$ 3 mi com seguro.
+  - Logo "IDex Brasil" completo (símbolo + Brasil) não está no DS: foi extraído do PDF da campanha → `idex/7476-.../projeto/assets/logo-idex-brasil.png`.
+  - Render 3D em alta do DS (`render-3d-glass-blocks`, 5504x3072) funciona como hero de capa com máscara de degradê à esquerda.
+  - Apresentação: cards `#1C1833` + card de destaque `#50299F`, palavra-chave em badge roxo, grade 60px só perto da luz. Nada de card branco (DS é só dark).
 
 - Atenção, parceiro: pausa temporária nos serviços CLT (comunicado, feed + story) · pasta `1jJJEwyLu7fp3oLlMRVvxlRA3a-dgCM9j`
   - Estrutura: logo IDex no topo · "Atenção, parceiro!" · título · bloco de datas · lista "Serviços impactados" · frase de ação · "Dúvidas? Fale com seu Comercial!"
