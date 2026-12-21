@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Renove Receitas · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#4E7A47}a:hover{color:#3B5E35}
+h1,h2,h3{font-family:Roboto,system-ui,sans-serif;letter-spacing:-0.025em}
+.rr-nav{display:flex}
+@media (max-width:860px){.rr-nav{display:none}}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details[open] .rr-plus{transform:rotate(45deg)}
+.rr-card img{transition:transform .5s ease}.rr-card:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.rr-card img{transition:none}}
+</style>
+</helmet>
+
+<div style="font-family: Roboto, system-ui, sans-serif; color: #1F3320; background: #FFFFFF; width: 100%; overflow: hidden">
+
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #E6ECE3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#topo" aria-label="Renove Receitas, início" style="display: flex"><img src="/_blob/9519437ef67ef5ca8856d009246465f3" alt="Renove Receitas" style="height: 44px; width: auto"></a>
+<nav class="rr-nav" style="align-items: center; gap: 32px; font-size: 15px; font-weight: 500">
+<a href="#especialidades" style="color: #3A4A38; text-decoration: none">Especialidades</a>
+<a href="#como-funciona" style="color: #3A4A38; text-decoration: none">Como funciona</a>
+<a href="#medico" style="color: #3A4A38; text-decoration: none">Médico responsável</a>
+<a href="#duvidas" style="color: #3A4A38; text-decoration: none">Dúvidas</a>
+</nav>
+<a href="#consulta" style="background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 999px; white-space: nowrap; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar consulta</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="topo" style="background: #F4F7F2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #DCE5D8; color: #4E7A47; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7DA476"></span>Médicos online agora · inclusive à noite e fins de semana</span>
+<h1 style="margin: 0; font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; font-weight: 800; color: #1F3320">Renove sua receita com um médico, <span style="color: #4E7A47">sem sair de casa.</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #56654F; max-width: 520px">Consulta online por WhatsApp ou ligação e prescrição digital válida em qualquer farmácia do Brasil. Sem filas, sem sala de espera.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<a href="#consulta" style="background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 18px 30px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">Começar minha consulta <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#como-funciona" style="color: #1F3320; text-decoration: none; font-weight: 600; font-size: 17px; padding: 18px 24px; border-radius: 999px; border: 1.5px solid #CAD6C5; background: #FFFFFF">Como funciona</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Roboto, sans-serif; font-size: 26px; font-weight: 700">R$ 69,90</span><span style="font-size: 14px; color: #56654F">a partir de, por consulta</span></div>
+<div style="width: 1px; background: #D6E0D2"></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Roboto, sans-serif; font-size: 26px; font-weight: 700">até 1h</span><span style="font-size: 14px; color: #56654F">para receber a receita</span></div>
+<div style="width: 1px; background: #D6E0D2"></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Roboto, sans-serif; font-size: 26px; font-weight: 700">+2 mil</span><span style="font-size: 14px; color: #56654F">pacientes por mês</span></div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; position: relative">
+<div style="position: relative; aspect-ratio: 1080 / 920; border-radius: 32px; overflow: hidden; background: #E6EBE2">
+<img src="/_blob/2a753b2ca554159ff828bb8c9a2b2502" alt="Cruz da Renove em 3D ao lado de um celular com uma médica em videochamada" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="position: absolute; left: -24px; top: 56px; background: #FFFFFF; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 18px 40px rgba(31,51,32,0.14)">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #E7F0E3; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 14l2 2 4-4"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Receita enviada</span><span style="font-size: 13px; color: #56654F">no seu WhatsApp · há 2 min</span></div>
+</div>
+<div style="position: absolute; right: 20px; bottom: 20px; background: rgba(255,255,255,0.96); border-radius: 18px; padding: 12px 16px 12px 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 18px 40px rgba(31,51,32,0.14)">
+<img src="/_blob/14a3a14b439aaa017b14539a4b7c60e4" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Dr. Luiz Júnior</span><span style="font-size: 13px; color: #56654F">Responsável técnico · CRM-SP 172383</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAIXA DE CONFIANÇA -->
+<section style="border-bottom: 1px solid #E6ECE3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 32px; font-size: 15px; font-weight: 500; color: #3A4A38">
+<span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Médicos com CRM ativo</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Receita válida em todo o Brasil</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Dados protegidos pela LGPD</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Pagamento por PIX ou cartão</span>
+</div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7A47">Especialidades</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Consulta, prescrição e orientação médica em um só lugar.</h2>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: #56654F">Você fala com o médico, recebe orientação clínica e, quando indicada, a prescrição eletrônica direto no celular.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+<a href="#consulta" class="rr-card" style="position: relative; height: 380px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; background: #1F3320"><img src="/_blob/a5da05a783f4af6fe94a7ecb4cd220ce" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%"><div style="position: relative; padding: 24px; padding-top: 72px; background: linear-gradient(180deg, rgba(22,38,21,0) 0%, rgba(22,38,21,0.78) 38%, rgba(22,38,21,0.92) 100%); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Saúde Mental</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E9F0E6">Ansiedade, depressão e insônia, com avaliação clínica e prescrição digital quando necessária.</p></div></a>
+<a href="#consulta" class="rr-card" style="position: relative; height: 380px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; background: #1F3320"><img src="/_blob/cc1d538fe0e8d94eee1d43c5882218f4" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: relative; padding: 24px; padding-top: 72px; background: linear-gradient(180deg, rgba(22,38,21,0) 0%, rgba(22,38,21,0.78) 38%, rgba(22,38,21,0.92) 100%); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Emagrecimento</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E9F0E6">Avaliação clínica, metas realistas e indicação das terapias mais eficazes disponíveis.</p></div></a>
+<a href="#consulta" class="rr-card" style="position: relative; height: 380px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; background: #1F3320"><img src="/_blob/cabc641dca4bd6034d5031c5c1f65c4f" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: relative; padding: 24px; padding-top: 72px; background: linear-gradient(180deg, rgba(22,38,21,0) 0%, rgba(22,38,21,0.78) 38%, rgba(22,38,21,0.92) 100%); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Endocrinologia</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E9F0E6">Diabetes, tireoide e metabolismo, com orientação clínica e plano de cuidado.</p></div></a>
+<a href="#consulta" class="rr-card" style="position: relative; height: 380px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; background: #1F3320"><img src="/_blob/f587d7f018106ab211b09f7d1f4e0989" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: relative; padding: 24px; padding-top: 72px; background: linear-gradient(180deg, rgba(22,38,21,0) 0%, rgba(22,38,21,0.78) 38%, rgba(22,38,21,0.92) 100%); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Saúde do Homem</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E9F0E6">Queixas urológicas comuns, ejaculação precoce, baixa libido e prevenção.</p></div></a>
+<a href="#consulta" class="rr-card" style="position: relative; height: 380px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; background: #1F3320"><img src="/_blob/7d585f7578f510fbe84a49660666f74d" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: relative; padding: 24px; padding-top: 72px; background: linear-gradient(180deg, rgba(22,38,21,0) 0%, rgba(22,38,21,0.78) 38%, rgba(22,38,21,0.92) 100%); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Check-up Médico</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E9F0E6">Revisão do histórico, sintomas e exames para prevenção e rastreio.</p></div></a>
+<a href="#consulta" class="rr-card" style="position: relative; height: 380px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; background: #1F3320"><img src="/_blob/f6e648bc159c6aa6c0f625733c24554f" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: relative; padding: 24px; padding-top: 72px; background: linear-gradient(180deg, rgba(22,38,21,0) 0%, rgba(22,38,21,0.78) 38%, rgba(22,38,21,0.92) 100%); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Clínico Geral</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E9F0E6">Renovação de receitas de uso contínuo e orientação para o dia a dia.</p></div></a>
+<a href="#consulta" class="rr-card" style="position: relative; height: 380px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; background: #1F3320"><img src="/_blob/059f5b2e082716b51ab075dceb446e5a" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: relative; padding: 24px; padding-top: 72px; background: linear-gradient(180deg, rgba(22,38,21,0) 0%, rgba(22,38,21,0.78) 38%, rgba(22,38,21,0.92) 100%); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Reposição Hormonal</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E9F0E6">Após avaliação e exames, com acompanhamento. Não fazemos para fins estéticos.</p></div></a>
+<div style="height: 380px; box-sizing: border-box; border-radius: 24px; background: #E7F0E3; padding: 28px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Também atendemos</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #FFFFFF; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500">Saúde da Mulher</span>
+<span style="background: #FFFFFF; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500">Nutrologia</span>
+<span style="background: #FFFFFF; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500">Queda Capilar</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4A38">Não achou o que procura? Conte sua necessidade e o médico avalia o seu caso.</p>
+</div>
+<a href="#consulta" style="align-self: flex-start; color: #4E7A47; font-weight: 600; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px">Falar com um médico <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" style="background: #F4F7F2; color: #1F3320">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 72px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7A47">Como funciona</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Deixe a sala de espera no passado. Tudo em 4 passos.</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px">
+<li style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #D9E3D4"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #4E7A47; color: #FFFFFF; font-family: Roboto, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Conte o que você precisa</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">Preencha o formulário ou chame no WhatsApp com seus dados e o motivo da consulta.</p></div></li>
+<li style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #D9E3D4"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #4E7A47; color: #FFFFFF; font-family: Roboto, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">O médico avalia o seu caso</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">Ele conversa com você por mensagem ou ligação, no horário que for melhor.</p></div></li>
+<li style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #D9E3D4"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #4E7A47; color: #FFFFFF; font-family: Roboto, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Confirme e pague com segurança</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">PIX ou cartão de crédito. Se a renovação não for aprovada, nada é cobrado.</p></div></li>
+<li style="display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid #D9E3D4; border-bottom: 1px solid #D9E3D4"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #4E7A47; color: #FFFFFF; font-family: Roboto, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 19px; font-weight: 600">Receba a prescrição digital</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">No WhatsApp, SMS ou e-mail. É só mostrar no celular na farmácia.</p></div></li>
+</ol>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
+<div style="width: 320px; height: 620px; box-sizing: border-box; border-radius: 44px; background: #FFFFFF; border: 10px solid #1F3320; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 70px rgba(31,51,32,0.18); color: #1F3320">
+<div style="display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #DCE5D8">
+<img src="/_blob/14a3a14b439aaa017b14539a4b7c60e4" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover">
+<div style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">Renove · Dr. Luiz</span><span style="font-size: 12px; color: #4E7A47">online</span></div>
+</div>
+<div style="align-self: flex-end; max-width: 80%; background: #DCEBD6; border-radius: 16px 16px 4px 16px; padding: 10px 12px; font-size: 14px; line-height: 1.45">Oi! Preciso renovar minha receita de uso contínuo.</div>
+<div style="align-self: flex-start; max-width: 85%; background: #F1F4EF; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.45">Olá! Me conta qual medicamento, a dose e há quanto tempo você usa?</div>
+<div style="align-self: flex-end; max-width: 80%; background: #DCEBD6; border-radius: 16px 16px 4px 16px; padding: 10px 12px; font-size: 14px; line-height: 1.45">Losartana 50 mg, uso há 2 anos. Mandei foto da receita antiga.</div>
+<div style="align-self: flex-start; max-width: 85%; background: #F1F4EF; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.45">Perfeito, avaliei seu caso. Sua receita digital está pronta:</div>
+<div style="align-self: flex-start; width: 85%; box-sizing: border-box; background: #F1F4EF; border: 1px solid #DCE5D8; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #E7F0E3; color: #4E7A47; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></span>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; font-weight: 600">Prescrição eletrônica.pdf</span><span style="font-size: 12px; color: #56654F">Assinada digitalmente</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- POR QUE A RENOVE -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7A47">Por que a Renove</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Um tratamento pensado só para você.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px">
+<div style="background: #F4F7F2; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a6 6 0 0 0 12 0V3"></path><path d="M12 15v2a4 4 0 0 0 8 0v-3"></path><circle cx="20" cy="12" r="2"></circle></svg></span><h3 style="margin: 0; font-size: 20px; font-weight: 700">Cuidado sob medida</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">O médico analisa seu histórico e indica a melhor conduta para o seu caso.</p></div>
+<div style="background: #F4F7F2; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><h3 style="margin: 0; font-size: 20px; font-weight: 700">Atendimento em até 1h</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">Inclusive à noite, aos fins de semana e feriados. Plantão todos os dias.</p></div>
+<div style="background: #F4F7F2; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 14l2 2 4-4"></path></svg></span><h3 style="margin: 0; font-size: 20px; font-weight: 700">Receita válida no Brasil todo</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">Prescrição eletrônica assinada, aceita em farmácias de todo o país, sem imprimir.</p></div>
+<div style="background: #F4F7F2; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><h3 style="margin: 0; font-size: 20px; font-weight: 700">Do jeito que você preferir</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">Por mensagem no WhatsApp ou por ligação, quando for mais conveniente.</p></div>
+<div style="background: #F4F7F2; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path></svg></span><h3 style="margin: 0; font-size: 20px; font-weight: 700">Seus dados protegidos</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">Criptografia, acesso restrito e privacidade conforme a LGPD.</p></div>
+<div style="background: #F4F7F2; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg></span><h3 style="margin: 0; font-size: 20px; font-weight: 700">Sem aprovação, sem cobrança</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #56654F">O médico tem autonomia. Se a renovação não for aprovada, você não paga nada.</p></div>
+</div>
+</div>
+</section>
+
+<!-- MÉDICO RESPONSÁVEL -->
+<section id="medico" style="background: #F4F7F2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+<div style="flex: 1 1 380px; min-width: 0; height: 520px; border-radius: 32px; overflow: hidden; background: #E1E9DC"><img src="/_blob/14a3a14b439aaa017b14539a4b7c60e4" alt="Dr. Luiz Júnior, médico responsável técnico" style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%"></div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7A47">Médico responsável</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Dr. Luiz Júnior</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4A38">Responsável técnico da Renove, com mais de 4 mil atendimentos em telemedicina e prática ambulatorial em São Paulo. Foco em cuidado responsável, orientação clara e continuidade do tratamento.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span style="background: #FFFFFF; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 600">CRM-SP 172383</span>
+<span style="background: #FFFFFF; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 600">+4 mil atendimentos online</span>
+</div>
+<a href="#consulta" style="align-self: flex-start; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 28px; border-radius: 999px">Agendar consulta</a>
+</div>
+</div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7A47">Depoimentos</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Mais de 2 mil pacientes atendidos por mês.</h2>
+</div>
+<a href="#consulta" style="color: #4E7A47; font-weight: 600; font-size: 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Ver mais depoimentos</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px">
+<figure style="margin: 0; border: 1px solid #E2E9DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px"><div style="color: #E8A317; font-size: 18px; letter-spacing: 3px" role="img" aria-label="5 de 5 estrelas">★★★★★</div><blockquote style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500">“Consegui renovar minha receita em até 1 hora. Atendimento atencioso.”</blockquote><figcaption style="font-size: 15px; color: #56654F"><strong style="color: #1F3320">V.C.</strong> · São Paulo, SP</figcaption></figure>
+<figure style="margin: 0; border: 1px solid #E2E9DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px"><div style="color: #E8A317; font-size: 18px; letter-spacing: 3px" role="img" aria-label="5 de 5 estrelas">★★★★★</div><blockquote style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500">“Resolvi sem sair de casa. A prescrição chegou no celular.”</blockquote><figcaption style="font-size: 15px; color: #56654F"><strong style="color: #1F3320">M.F.</strong> · Rio de Janeiro, RJ</figcaption></figure>
+<figure style="margin: 0; border: 1px solid #E2E9DE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px"><div style="color: #E8A317; font-size: 18px; letter-spacing: 3px" role="img" aria-label="5 de 5 estrelas">★★★★★</div><blockquote style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500">“Consulta objetiva e rápida. Fui atendida à noite, no meu horário.”</blockquote><figcaption style="font-size: 15px; color: #56654F"><strong style="color: #1F3320">E.S.</strong> · Belo Horizonte, MG</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section id="consulta" style="background: #2F4A2C; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B9D8B0">Comece agora</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Sua consulta começa em menos de 1 minuto.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C4D2C0">Preencha seus dados e um médico entra em contato pelo WhatsApp. Consulta a partir de R$ 69,90.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 16px; color: #E9F0E6">
+<span style="display: flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9D8B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Não tem a receita antiga? Tudo bem, informe o medicamento e a dose.</span>
+<span style="display: flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9D8B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Pagamento só após a avaliação médica.</span>
+<span style="display: flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9D8B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Prefere conversar direto? <a href="https://wa.me/5511993829015" style="color: #B9D8B0; font-weight: 600">Chame no WhatsApp</a></span>
+</div>
+</div>
+<form onSubmit="{{onSubmit}}" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; color: #1F3320; border-radius: 28px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 0">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #E7F0E3; color: #4E7A47; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">Recebemos seus dados!</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #56654F">Em instantes um médico vai falar com você pelo WhatsApp informado.</p>
+<button type="button" onClick="{{reset}}" style="background: none; border: none; padding: 0; color: #4E7A47; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px">Enviar outro cadastro</button>
+</div>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700">Agende sua consulta</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Nome completo<input type="text" required placeholder="Como está no documento" style="font: inherit; font-weight: 400; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D6E0D2; border-radius: 14px; background: #F8FAF7; color: #1F3320"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">WhatsApp<input type="tel" required placeholder="(11) 90000-0000" style="font: inherit; font-weight: 400; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D6E0D2; border-radius: 14px; background: #F8FAF7; color: #1F3320"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Data de nascimento<input type="text" required placeholder="dd/mm/aaaa" inputMode="numeric" style="font: inherit; font-weight: 400; font-size: 16px; padding: 14px 16px; border: 1.5px solid #D6E0D2; border-radius: 14px; background: #F8FAF7; color: #1F3320"></label>
+<fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px"><legend style="font-size: 14px; font-weight: 600; padding: 0 0 8px">Tem a receita anterior?</legend>
+<div style="display: flex; gap: 10px">
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 13px 16px; border: 1.5px solid #D6E0D2; border-radius: 14px; font-size: 16px; cursor: pointer"><input type="radio" name="receita" value="sim" style="accent-color: #4E7A47; width: 18px; height: 18px; margin: 0">Sim</label>
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 13px 16px; border: 1.5px solid #D6E0D2; border-radius: 14px; font-size: 16px; cursor: pointer"><input type="radio" name="receita" value="nao" style="accent-color: #4E7A47; width: 18px; height: 18px; margin: 0">Não</label>
+</div>
+</fieldset>
+</div>
+<label style="display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.55; color: #56654F"><input type="checkbox" required style="accent-color: #4E7A47; width: 20px; height: 20px; margin: 2px 0 0; flex: none"><span>Autorizo o uso dos meus dados pessoais e de saúde para avaliação médica e emissão de prescrição (LGPD) e concordo com a <a href="#duvidas">Política de Privacidade</a> e os <a href="#duvidas">Termos de Uso</a>.</span></label>
+<button type="submit" style="background: {{accent}}; color: #FFFFFF; border: none; font: inherit; font-weight: 600; font-size: 17px; padding: 18px; border-radius: 999px; cursor: pointer">Enviar e falar com o médico</button>
+<p style="margin: 0; font-size: 13px; color: #56654F; text-align: center">Seus dados ficam protegidos e não são compartilhados.</p>
+</div>
+</sc-if>
+</form>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas" style="background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7A47">Dúvidas frequentes</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Ficou alguma pergunta?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #56654F">Se não encontrar a resposta aqui, fale com a gente pelo WhatsApp.</p>
+<a href="https://wa.me/5511993829015" style="align-self: flex-start; color: #1F3320; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #CAD6C5">Conversar no WhatsApp</a>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column">
+<details open style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">Em quanto tempo serei atendido?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Em até 1 hora. Atendemos também à noite, aos fins de semana e feriados: o plantão funciona 24 horas, todos os dias.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">Preciso ter a receita anterior para renovar?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Ajuda na análise, mas não é obrigatório. Se não tiver, informe os medicamentos, as doses e o motivo do uso.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">A consulta é obrigatória em todos os casos?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Sim, o médico avalia cada solicitação. Dependendo do caso, ele conversa por mensagem ou ligação antes de emitir a receita.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">A receita digital vale em todo o Brasil?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Sim. A prescrição eletrônica assinada é aceita em farmácias de todo o país. Basta apresentar no celular, sem imprimir.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">Como vou receber a prescrição?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Você escolhe: WhatsApp, SMS ou e-mail. A prescrição é eletrônica e assinada digitalmente.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">Quais formas de pagamento são aceitas?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">PIX ou cartão de crédito, à vista. A consulta de renovação custa R$ 69,90.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">Quais receitas não podem ser renovadas?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Receitas de receituário azul ou amarelo ainda são físicas e devem passar a ser digitais de forma gradual, segundo o Ministério da Saúde. Confirme a disponibilidade com o médico no atendimento.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">E se a minha renovação não for aprovada?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">O médico tem autonomia para aceitar ou recusar. Se não for aprovada, nenhum valor é cobrado.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">O serviço vende medicamentos?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Não. Prestamos atendimento médico e emitimos a prescrição quando indicada. A compra é feita direto na farmácia.</p></details>
+<details style="border-bottom: 1px solid #E2E9DE; padding: 22px 0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 600">Meus dados estão protegidos?<span class="rr-plus" style="font-size: 26px; font-weight: 400; color: #4E7A47; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #56654F">Sim. Seguimos a LGPD, com criptografia, acesso restrito e armazenamento de prontuários pelo prazo legal.</p></details>
+</div>
+</div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="padding: 0 24px 112px">
+<div style="max-width: 1240px; margin: 0 auto; border-radius: 32px; background: #E7F0E3; padding: 64px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; font-weight: 700">Sua receita renovada hoje, sem sair de casa.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4A38">Atendimento em até 1h, a partir de R$ 69,90.</p>
+</div>
+<a href="#consulta" style="background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 18px 32px; border-radius: 999px">Começar minha consulta</a>
+</div>
+</section>
+
+<!-- RODAPÉ -->
+<footer style="background: #1C2C1B; color: #C4D2C0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
+<div style="flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 20px">
+<img src="/_blob/8eb6db9914052e68fe7ffdda92578972" alt="Renove Receitas" style="height: 56px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Plataforma de tecnologia que conecta pacientes a médicos certificados, com ética médica e conveniência. Não vendemos medicamentos.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="color: #FFFFFF; font-weight: 600">Navegação</span><a href="#especialidades" style="color: #C4D2C0; text-decoration: none">Especialidades</a><a href="#como-funciona" style="color: #C4D2C0; text-decoration: none">Como funciona</a><a href="#medico" style="color: #C4D2C0; text-decoration: none">Médico responsável</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="color: #FFFFFF; font-weight: 600">Legal</span><a href="#duvidas" style="color: #C4D2C0; text-decoration: none">Termos de uso</a><a href="#duvidas" style="color: #C4D2C0; text-decoration: none">Política de privacidade</a><a href="#duvidas" style="color: #C4D2C0; text-decoration: none">LGPD</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="color: #FFFFFF; font-weight: 600">Contato</span><a href="https://wa.me/5511993829015" style="color: #B9D8B0; text-decoration: none">WhatsApp</a><a href="#topo" style="color: #B9D8B0; text-decoration: none">Instagram</a><span>renovereceitas@gmail.com</span></div>
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; line-height: 1.6">
+<span>Renove Medicina · CNPJ 64.650.878/0001-55 · Rua Santo Antônio, 722, Bela Vista, São Paulo/SP<br>Responsável técnico: Dr. Luiz Carlos Júnior, CRM-SP 172383</span>
+<span>© 2026 Renove. Todos os direitos reservados.</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4E7A47","options":["#4E7A47","#5F8C55","#3B5E35","#1F3320"]},"$preview":{"width":1440,"height":7600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sent: false }; }
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#4E7A47',
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      onSubmit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
