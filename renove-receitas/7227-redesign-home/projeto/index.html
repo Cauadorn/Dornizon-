@@ -167,10 +167,9 @@ ul{margin:0;padding:0;list-style:none}
 
 /* médico */
 .med-card{display:grid;gap:clamp(20px,3vw,40px);padding:clamp(14px,2vw,20px);border-radius:var(--r-lg);background:#fff;box-shadow:0 0 0 1px var(--line)}
-@media(min-width:960px){.med-card{grid-template-columns:minmax(0,.8fr) 1.2fr;align-items:center;padding-right:clamp(28px,4vw,56px)}}
-.med-card .pic{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/3;background:#8A8584}
-@media(min-width:960px){.med-card .pic{aspect-ratio:4/4.4}}
-.med-card .pic img.doc{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+@media(min-width:960px){.med-card{grid-template-columns:minmax(0,.85fr) 1.15fr;align-items:center;padding-right:clamp(28px,4vw,56px)}}
+.med-card .pic{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:1/1;background:#EEEEEC}
+.med-card .pic img.doc{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .med-card .pic .crm{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
 .med-card .info{display:grid;gap:14px;align-content:center;padding:4px 8px 12px}
 @media(min-width:960px){.med-card .info{padding:0}}
@@ -367,7 +366,7 @@ details p{padding:0 20px 20px;color:var(--muted)}
  <div class="wrap">
   <div class="med-card rv">
    <div class="pic">
-    <img class="doc" src="img/dr-luiz-junior-retrato.jpg" alt="Dr. Luiz Júnior, responsável técnico da Renove" loading="lazy" width="900" height="705">
+    <img class="doc" src="img/dr-luiz-junior-terno.jpg" alt="Dr. Luiz Júnior, responsável técnico da Renove" loading="lazy" width="601" height="768">
     <span class="crm">CRM-SP 172383</span>
    </div>
    <div class="info">
