@@ -277,6 +277,7 @@ details p{padding:0 20px 20px;color:var(--muted)}
  .foot-cta h2{font-size:34px}
  .nums b{font-size:18px}.nums span{font-size:12px}
 }
+h1,h2,h3,summary,.pill{text-wrap:balance}p,li,blockquote,span,b{text-wrap:pretty}
 </style>
 
 <div class="top">
@@ -306,7 +307,7 @@ details p{padding:0 20px 20px;color:var(--muted)}
   <div class="hero-card">
    <div>
     <span class="pill"><b><i></i>Online</b>Telemedicina prática e segura</span>
-    <h1>Consulta online e renovação de receitas <span>sem filas e sem deslocamentos</span></h1>
+    <h1>Consulta online e renovação de receitas <span>sem sair de casa</span></h1>
     <p class="lead">Atendimento rápido, <b>a partir de R$ 69,90</b>. Fale com o médico, receba orientação e a prescrição digital no seu celular.</p>
     <div class="ctas">
      <a class="btn" href="#agendar">Agendar consulta<span class="dot" data-i="arrow"></span></a>
@@ -380,7 +381,7 @@ details p{padding:0 20px 20px;color:var(--muted)}
     <div class="nums">
      <div><b>+2 mil</b><span>pacientes atendidos por mês</span></div>
      <div><b>Até 1h</b><span>após a consulta, você recebe sua receita</span></div>
-     <div><b>Humana</b><span>avaliação feita por médico, sem automações</span></div>
+     <div><b>Humana</b><span>análise 100%&nbsp;médica</span></div>
     </div>
     <div><a class="btn" href="#agendar">Agendar consulta<span class="dot" data-i="arrow"></span></a></div>
    </div>
@@ -473,7 +474,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const B=["Consulta médica por WhatsApp ou voz","Médicos ativos no CRM","Receitas válidas em todo o Brasil","Sem filas e sem deslocamentos","Avaliação em até 1h","Dados protegidos conforme a LGPD"];
 const E=[["endocrinologia","Endocrinologia","Avaliação de diabetes, tireoide e metabolismo com orientação clínica e plano de cuidado."],["saude-mental","Saúde mental","Acompanhamento de ansiedade, depressão e insônia com avaliação clínica e prescrição digital quando necessária."],["emagrecimento","Emagrecimento","Avaliação clínica, metas realistas e indicação das melhores terapias disponíveis e eficazes."],["saude-do-homem","Saúde do homem","Cuidados clínicos gerais, queixas urológicas comuns e prevenção. Ejaculação precoce e baixa libido."],["check-up","Check-up médico","Revisão do histórico, sintomas e exames para prevenção e rastreio."],["saude-da-mulher","Saúde da mulher","Atenção à contracepção, menopausa, candidíase, infecção urinária e rotinas de prevenção. Exames ginecológicos."],["reposicao-hormonal","Reposição hormonal","Indicação após avaliação clínica e exames, com acompanhamento periódico. Não realizamos para fins estéticos ou de performance."]];
 const S=[["Envie seus dados","Descreva sua necessidade pelo formulário ou WhatsApp."],["O médico avalia","Ele analisa seu caso e pode falar por mensagens ou voz."],["Confirme as informações","Revise os dados e prossiga pelo WhatsApp."],["Receba a prescrição","Prescrição digital no WhatsApp, SMS ou e-mail."]];
-const Q=[["Consegui renovar minha receita em até 1 hora. Atendimento atencioso.","V.C.","São Paulo, SP"],["Resolvi sem sair de casa. A prescrição chegou no celular.","M.F.","Rio de Janeiro, RJ"],["Consulta objetiva e rápida. Fui atendida à noite no meu horário.","E.S.","Belo Horizonte, MG"]];
+const Q=[["Consegui renovar minha receita em até 1 hora. Fui muito bem atendido.","V.C.","São Paulo, SP"],["Resolvi sem sair de casa. A prescrição chegou no celular.","M.F.","Rio de Janeiro, RJ"],["Consulta objetiva e rápida. Fui atendida à noite no meu horário.","E.S.","Belo Horizonte, MG"]];
 const stars=svg('star').repeat(5);
 const F=[["Em quanto tempo serei atendido?","Em até 1 hora. Atendemos também à noite e nos fins de semana."],["Funciona aos sábados, domingos e feriados?","Sim. Plantão 24 horas, todos os dias."],["Preciso ter a receita anterior para renovar?","Ajuda na análise, mas não é obrigatório. Se não tiver, informe medicamentos, dosagens e o motivo do uso."],["A consulta é obrigatória em todos os casos?","Sim, pois o médico avalia cada solicitação. Dependendo do caso, pode conversar por mensagem ou ligação antes de emitir a receita."],["A receita digital tem validade nacional?","Sim. A prescrição eletrônica assinada é válida em farmácias de todo o Brasil."],["Como funciona a renovação de receitas?","O atendimento é feito pelo WhatsApp e custa R$ 69,90. Se o caso exigir, o médico fala com você por mensagem ou ligação antes de concluir."],["Como receberei a prescrição?","Você escolhe receber pelo WhatsApp, SMS ou e-mail. A prescrição é eletrônica e assinada digitalmente."],["Como utilizo minha prescrição digital?","Apresente no celular. A receita digital é aceita em farmácias de todo o Brasil, sem precisar imprimir."],["Quais métodos de pagamento são aceitos?","Pague à vista por PIX ou por cartão de crédito."],["Quais tipos de receita não podem ser renovadas?","Receitas que exigem receituário azul ou amarelo, que hoje são físicas, começarão a ser emitidas via digital. A expectativa, baseada no Ministério da Saúde, é que essa mudança ocorra gradualmente. Consulte a disponibilidade da receita digital com o médico atendente."],["E se minha renovação não for aprovada?","O médico tem autonomia para aceitar ou recusar. Se não for aprovada, nenhum valor é cobrado."],["Meus dados são protegidos?","Sim. Seguimos a LGPD, usando criptografia, acesso restrito e armazenamento de prontuários pelo prazo legal mínimo."],["Quais canais posso usar para o atendimento?","WhatsApp ou ligação telefônica, conforme a necessidade clínica."],["O serviço vende medicamentos?","Não. Prestamos atendimento médico e emitimos prescrição quando indicada. A compra do medicamento é feita diretamente na farmácia."],["Qual é o tempo de validade da receita?","Depende do medicamento e da regulamentação específica. Se tiver dúvida, pergunte ao médico durante o atendimento."],["Como devo enviar minha receita antiga ou documentos?","Pelo formulário do site ou pelo WhatsApp. Envie fotos nítidas ou PDF legível para agilizar a análise."]];
 P.plus='<path d="M12 5v14M5 12h14"/>';P.menu='<path d="M4 7h16M4 12h16M4 17h10"/>';P.x='<path d="M6 6l12 12M18 6L6 18"/>';
@@ -508,4 +509,23 @@ document.getElementById('prev').onclick=()=>step(-1);document.getElementById('ne
 g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 }
+
+/* anti-viúva: cola as últimas palavras de cada bloco com espaço inseparável */
+(function(){const SEL='h1,h2,h3,h4,p,li,summary,blockquote,label,.glass span,.nums span,.seals b,.ticker span,footer span,.tile span,.lead,small';
+function glue(el,max){max=max||2;const nodes=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())nodes.push(n);
+ let words=0;let seenText=false;
+ for(let i=nodes.length-1;i>=0;i--){const t=nodes[i];let d=t.data;
+  for(let j=d.length-1;j>=0;j--){const c=d[j];
+   if(/\S/.test(c)&&c!=='\u00A0'){seenText=true;continue}
+   if(!seenText)continue;
+   if(c===' '||c==='\n'||c==='\t'){words++;d=d.slice(0,j)+'\u00A0'+d.slice(j+1);t.data=d;
+     // cola 1 espaço; se a última palavra for curta (<=4), cola mais um
+     const tail=el.textContent.trim().split(/\s+/).pop();
+     if(words>=max||tail.replace(/[^\wÀ-ú]/g,'').length>6&&words>=1){return}
+     seenText=false;}
+   else if(c==='\u00A0'){seenText=false}
+  }}}
+function run(){document.querySelectorAll(SEL).forEach(el=>{if(el.closest('.ticker'))return;if(el.dataset.nw||(el.textContent||'').trim().split(/\s+/).length<3)return;el.dataset.nw=1;const snap=[];{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())snap.push([n,n.data])}glue(el);const ov=()=>el.offsetWidth&&el.scrollWidth>el.clientWidth+1;if(ov()){snap.forEach(([n,d])=>n.data=d);glue(el,1);if(ov())snap.forEach(([n,d])=>n.data=d)}})}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+window.addEventListener('load',run,{once:true});})();
 </script>
