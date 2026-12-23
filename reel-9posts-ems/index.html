@@ -7,9 +7,9 @@
 @font-face{font-family:Pop;font-weight:600;src:url(assets/fonts/Poppins-SemiBold.ttf)}
 @font-face{font-family:Anton;src:url(assets/fonts/Anton-Regular.ttf)}
 :root{--ivory:#fffbde;--ivory2:#f4edcb;--tinta:#2a1433;--ameixa:#3d1c46;--plum:#5b216c;--violeta:#6225d8;--violeta2:#7b4df2;--lav:#c0a5c4;--lav2:#e4d6e6;--wine:#9e122c;--pink:#dd34a8;--mant:#f2cf7a}
-*{box-sizing:border-box;margin:0}body{background:#111}
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Pop;color:var(--tinta)}
-#stage.vazado{background:transparent}.vazado #fundo{display:none}
+#stage.vazado{background:transparent}.vazado #fundo,.vazado>.grao{display:none}
 .a,#stage>*{position:absolute}
 i{font-family:Instr;font-style:italic;font-weight:400}
 #fundo{left:-40px;top:-70px;width:1160px;height:2060px;background:url(assets/fundo.jpg) center/cover}
